@@ -1,0 +1,28 @@
+{
+ "status": "PASS",
+ "criteria": {
+  "prior_art_gap_evidence": true,
+  "full_equivalence_found": false,
+  "min_benchmarks_with_source_target_metadata": 1,
+  "n_eligible": 5
+ },
+ "evidence": {
+  "eligible": [
+   "uci_adult",
+   "uci_bank_marketing",
+   "uci_default_credit",
+   "uci_gas_sensor_drift",
+   "wilds_civilcomments_v1.0"
+  ],
+  "eligible_with_natural_split": [
+   "uci_bank_marketing",
+   "uci_gas_sensor_drift",
+   "wilds_civilcomments_v1.0"
+  ],
+  "failed": {},
+  "prior_art_limitations": "Five works plus two web searches; absence of E5-E9 there is weak evidence of a gap, not proof. Overlapping-bag LLP and partial-identification literature (plan R4) are the most likely homes of E7-type results and were NOT read; K7 must audit them. Krijthe&Loog read as 2016 preprint, not the 2017 journal version. Supplements of R2/R3 not fully read. Graph rank/bridge/cut facts are standard flow/transportation-polytope facts and are not claimed novel. No acceptance/novelty claim follows.",
+  "sources_read": 5
+ },
+ "decision": "K0 PASS: no full equivalence in the 5 works read (gap = graph-budgeted transported-moment certificate; weak evidence, see limitations); 5 benchmark(s) locked: ['uci_adult', 'uci_bank_marketing', 'uci_default_credit', 'uci_gas_sensor_drift', 'wilds_civilcomments_v1.0'].",
+ "job": "K0"
+}

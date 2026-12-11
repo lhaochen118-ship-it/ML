@@ -1,0 +1,25 @@
+[{"stream_name":"stdout","time":1.176007351,"data":"KQ_START 2026-12-11T17:13:06Z cpus 4\n"}
+,{"stream_name":"stderr","time":1.187024942,"data":"/kaggle/src/script.py:16: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":1.187059777,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode=\"r:gz\").extractall(src)\n"}
+,{"stream_name":"stdout","time":6.674193889,"data":"pip rc 0 \n"}
+,{"stream_name":"stdout","time":8.794666167,"data":"JOB_START K0 2026-12-11T17:13:14Z workers=4\n"}
+,{"stream_name":"stdout","time":8.794709477,"data":"[stage] 17:13:14 prior_art (+0.0s)\n"}
+,{"stream_name":"stdout","time":8.796193769,"data":"[stage] 17:13:14 benchmark uci_adult (+0.0s)\n"}
+,{"stream_name":"stdout","time":9.481018835,"data":"[k0] uci_adult: locked \n"}
+,{"stream_name":"stdout","time":9.481078056,"data":"[stage] 17:13:14 benchmark uci_bank_marketing (+0.7s)\n"}
+,{"stream_name":"stdout","time":10.029761497,"data":"[k0] uci_bank_marketing: locked \n"}
+,{"stream_name":"stdout","time":10.029815082,"data":"[stage] 17:13:15 benchmark uci_default_credit (+1.2s)\n"}
+,{"stream_name":"stdout","time":12.29117345,"data":"[k0] uci_default_credit: locked \n"}
+,{"stream_name":"stdout","time":12.291215635,"data":"[stage] 17:13:17 benchmark uci_gas_sensor_drift (+3.5s)\n"}
+,{"stream_name":"stdout","time":14.995653435,"data":"[k0] uci_gas_sensor_drift: locked \n"}
+,{"stream_name":"stdout","time":14.995699762,"data":"[stage] 17:13:20 benchmark wilds_civilcomments_v1.0 (+6.2s)\n"}
+,{"stream_name":"stdout","time":32.880508103,"data":"[k0] wilds_civilcomments_v1.0: locked \n"}
+,{"stream_name":"stdout","time":40.604824685,"data":"JOB_DONE K0 gate=PASS elapsed=31.81s\n"}
+,{"stream_name":"stdout","time":41.352437685,"data":"KQ_EXIT 0\n"}
+,{"stream_name":"stderr","time":44.539191382,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":44.539244482,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":44.938802847,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":44.938846967,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":46.308731559,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":47.069197193,"data":"[NbConvertApp] Writing 332121 bytes to __results__.html\n"}
+]

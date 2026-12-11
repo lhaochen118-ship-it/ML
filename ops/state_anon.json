@@ -1,0 +1,233 @@
+{
+ "canary-P1": {
+  "avoid": [
+   "k01"
+  ],
+  "decision": "canary ok",
+  "elapsed_s": 6.49,
+  "finished_at": 1797008854.6322749,
+  "kaggle_state": "COMPLETE",
+  "kind": "cpu",
+  "owner": "k05",
+  "pushed_at": 1797008814.9614131,
+  "queue_cancels": {
+   "k01": 1
+  },
+  "shape": "cpu",
+  "slug": "ml-canary-p1",
+  "status": "PASS",
+  "track": "canary",
+  "tries": 2,
+  "wave": 1
+ },
+ "canary-P2": {
+  "avoid": [
+   "k02"
+  ],
+  "decision": "canary ok",
+  "elapsed_s": 9.3,
+  "finished_at": 1797008861.0792584,
+  "kaggle_state": "COMPLETE",
+  "kind": "cpu",
+  "owner": "k05",
+  "pushed_at": 1797008818.8783937,
+  "queue_cancels": {
+   "k02": 1
+  },
+  "shape": "cpu",
+  "slug": "ml-canary-p2",
+  "status": "PASS",
+  "track": "canary",
+  "tries": 2,
+  "wave": 1
+ },
+ "canary-P3": {
+  "avoid": [
+   "k03"
+  ],
+  "decision": "canary ok",
+  "elapsed_s": 11.23,
+  "finished_at": 1797008867.2893708,
+  "kaggle_state": "COMPLETE",
+  "kind": "cpu",
+  "owner": "k05",
+  "pushed_at": 1797008822.4803123,
+  "queue_cancels": {
+   "k03": 1
+  },
+  "shape": "cpu",
+  "slug": "ml-canary-p3",
+  "status": "PASS",
+  "track": "canary",
+  "tries": 2,
+  "wave": 1
+ },
+ "canary-P4": {
+  "avoid": [
+   "k04"
+  ],
+  "decision": "canary ok",
+  "elapsed_s": 9.84,
+  "finished_at": 1797008873.3203573,
+  "kaggle_state": "COMPLETE",
+  "kind": "cpu",
+  "owner": "k05",
+  "pushed_at": 1797008826.2286968,
+  "queue_cancels": {
+   "k04": 1
+  },
+  "shape": "cpu",
+  "slug": "ml-canary-p4",
+  "status": "PASS",
+  "track": "canary",
+  "tries": 2,
+  "wave": 1
+ },
+ "canary-P5": {
+  "decision": "canary ok",
+  "elapsed_s": 7.68,
+  "finished_at": 1797007926.768046,
+  "kaggle_state": "COMPLETE",
+  "kind": "cpu",
+  "owner": "k05",
+  "pushed_at": 1797007877.2336376,
+  "shape": "cpu",
+  "slug": "ml-canary-p5",
+  "status": "PASS",
+  "track": "canary",
+  "tries": 1,
+  "wave": 1
+ },
+ "canary-P6": {
+  "decision": "canary ok",
+  "elapsed_s": 10.06,
+  "finished_at": 1797007932.9718745,
+  "kaggle_state": "COMPLETE",
+  "kind": "cpu",
+  "owner": "k06",
+  "pushed_at": 1797007881.1372058,
+  "shape": "cpu",
+  "slug": "ml-canary-p6",
+  "status": "PASS",
+  "track": "canary",
+  "tries": 1,
+  "wave": 1
+ },
+ "canary-P7": {
+  "decision": "canary ok",
+  "elapsed_s": 7.39,
+  "finished_at": 1797007939.1001616,
+  "kaggle_state": "COMPLETE",
+  "kind": "cpu",
+  "owner": "k07",
+  "pushed_at": 1797007884.6933534,
+  "shape": "cpu",
+  "slug": "ml-canary-p7",
+  "status": "PASS",
+  "track": "canary",
+  "tries": 1,
+  "wave": 1
+ },
+ "canary-P8": {
+  "decision": "canary ok",
+  "elapsed_s": 8.0,
+  "finished_at": 1797007945.1702123,
+  "kaggle_state": "COMPLETE",
+  "kind": "cpu",
+  "owner": "k08",
+  "pushed_at": 1797007888.2942932,
+  "shape": "cpu",
+  "slug": "ml-canary-p8",
+  "status": "PASS",
+  "track": "canary",
+  "tries": 1,
+  "wave": 1
+ },
+ "canary-P9": {
+  "avoid": [
+   "k09"
+  ],
+  "decision": "canary ok",
+  "elapsed_s": 8.94,
+  "finished_at": 1797008879.719335,
+  "kaggle_state": "COMPLETE",
+  "kind": "cpu",
+  "owner": "k05",
+  "pushed_at": 1797008829.9665241,
+  "queue_cancels": {
+   "k09": 1
+  },
+  "shape": "cpu",
+  "slug": "ml-canary-p9",
+  "status": "PASS",
+  "track": "canary",
+  "tries": 2,
+  "wave": 1
+ },
+ "cisir-J0": {
+  "kind": "cpu",
+  "owner": "k06",
+  "pushed_at": 1797009190.4308996,
+  "shape": "cpu",
+  "slug": "ml-cisir-j0",
+  "status": "PUSHED",
+  "track": "cisir",
+  "tries": 1,
+  "wave": 1
+ },
+ "cisir-J1": {
+  "kind": "cpu",
+  "owner": "k05",
+  "pushed_at": 1797009178.9296546,
+  "shape": "cpu",
+  "slug": "ml-cisir-j1",
+  "status": "PUSHED",
+  "track": "cisir",
+  "tries": 1,
+  "wave": 1
+ },
+ "gcmr-K0": {
+  "kind": "cpu",
+  "owner": "k05",
+  "pushed_at": 1797009182.7383323,
+  "shape": "cpu",
+  "slug": "ml-gcmr-k0",
+  "status": "PUSHED",
+  "track": "gcmr",
+  "tries": 1,
+  "wave": 1
+ },
+ "gcmr-K1": {
+  "kind": "cpu",
+  "owner": "k05",
+  "pushed_at": 1797009171.433504,
+  "shape": "cpu",
+  "slug": "ml-gcmr-k1",
+  "status": "PUSHED",
+  "track": "gcmr",
+  "tries": 1,
+  "wave": 1
+ },
+ "srrg-A1": {
+  "kind": "cpu",
+  "owner": "k05",
+  "pushed_at": 1797009175.120214,
+  "shape": "cpu",
+  "slug": "ml-srrg-a1",
+  "status": "PUSHED",
+  "track": "srrg",
+  "tries": 1,
+  "wave": 1
+ },
+ "srrg-A5": {
+  "kind": "cpu",
+  "owner": "k05",
+  "pushed_at": 1797009186.6569917,
+  "shape": "cpu",
+  "slug": "ml-srrg-a5",
+  "status": "PUSHED",
+  "track": "srrg",
+  "tries": 1,
+  "wave": 1
+ }
+}

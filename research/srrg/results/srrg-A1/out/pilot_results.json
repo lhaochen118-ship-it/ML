@@ -1,0 +1,290 @@
+{
+ "noiseless": {
+  "raw_split": {
+   "subspace_error": {
+    "mean": 0.013398340342669764,
+    "sd": 0.002433852732267146
+   },
+   "relative_matrix_error": {
+    "mean": 0.09337134210797349,
+    "sd": 0.00430391935670608
+   }
+  },
+  "ridge_split": {
+   "subspace_error": {
+    "mean": 0.004093415991673837,
+    "sd": 0.0008763384700024527
+   },
+   "relative_matrix_error": {
+    "mean": 0.012212103921621776,
+    "sd": 0.001707557560673053
+   }
+  },
+  "cross_unaligned": {
+   "subspace_error": {
+    "mean": 0.004084623381110912,
+    "sd": 0.0008661896880047072
+   },
+   "relative_matrix_error": {
+    "mean": 0.012093851346540334,
+    "sd": 0.001699435543194223
+   }
+  },
+  "shared_raw": {
+   "subspace_error": {
+    "mean": 4.303677253768705e-16,
+    "sd": 2.1526953138054399e-16
+   },
+   "relative_matrix_error": {
+    "mean": 2.987376636675899e-16,
+    "sd": 7.538324863309582e-17
+   }
+  },
+  "shared_cross": {
+   "subspace_error": {
+    "mean": 4.34783281211444e-16,
+    "sd": 1.901522227171516e-16
+   },
+   "relative_matrix_error": {
+    "mean": 2.9975659950112085e-16,
+    "sd": 7.348313355635606e-17
+   }
+  },
+  "shared_pooled": {
+   "subspace_error": {
+    "mean": 4.2664234907681387e-16,
+    "sd": 1.7630529006263174e-16
+   },
+   "relative_matrix_error": {
+    "mean": 2.858517996635435e-16,
+    "sd": 7.883869730005316e-17
+   }
+  },
+  "shared_oracle_debias": {
+   "subspace_error": {
+    "mean": 4.2664234907681387e-16,
+    "sd": 1.7630529006263174e-16
+   },
+   "relative_matrix_error": {
+    "mean": 2.858517996635435e-16,
+    "sd": 7.883869730005316e-17
+   }
+  }
+ },
+ "isotropic": {
+  "raw_split": {
+   "subspace_error": {
+    "mean": 0.08139692363198359,
+    "sd": 0.014398206337142538
+   },
+   "relative_matrix_error": {
+    "mean": 0.2582222221274898,
+    "sd": 0.03621343087214429
+   }
+  },
+  "ridge_split": {
+   "subspace_error": {
+    "mean": 0.07782864424766106,
+    "sd": 0.014103313873670425
+   },
+   "relative_matrix_error": {
+    "mean": 0.1800158376031654,
+    "sd": 0.025737236631244564
+   }
+  },
+  "cross_unaligned": {
+   "subspace_error": {
+    "mean": 0.07817687395586863,
+    "sd": 0.01412361546449413
+   },
+   "relative_matrix_error": {
+    "mean": 0.1272739814591353,
+    "sd": 0.020297134333563283
+   }
+  },
+  "shared_raw": {
+   "subspace_error": {
+    "mean": 0.07927430863569335,
+    "sd": 0.014403190955227138
+   },
+   "relative_matrix_error": {
+    "mean": 0.18365677651713355,
+    "sd": 0.026337143434372597
+   }
+  },
+  "shared_cross": {
+   "subspace_error": {
+    "mean": 0.07958296056067189,
+    "sd": 0.014374341462736235
+   },
+   "relative_matrix_error": {
+    "mean": 0.12936833647959234,
+    "sd": 0.02073160616589326
+   }
+  },
+  "shared_pooled": {
+   "subspace_error": {
+    "mean": 0.06678582382056956,
+    "sd": 0.01235121445931628
+   },
+   "relative_matrix_error": {
+    "mean": 0.11725124689747596,
+    "sd": 0.017673921090141462
+   }
+  },
+  "shared_oracle_debias": {
+   "subspace_error": {
+    "mean": 0.0668191936736184,
+    "sd": 0.01242537978707327
+   },
+   "relative_matrix_error": {
+    "mean": 0.10633690379891231,
+    "sd": 0.016654846199495362
+   }
+  }
+ },
+ "anisotropic": {
+  "raw_split": {
+   "subspace_error": {
+    "mean": 0.9933204126018204,
+    "sd": 0.005033319814336743
+   },
+   "relative_matrix_error": {
+    "mean": 6.413170188908448,
+    "sd": 1.0261634804435151
+   }
+  },
+  "ridge_split": {
+   "subspace_error": {
+    "mean": 0.21121997979722973,
+    "sd": 0.04474259648602916
+   },
+   "relative_matrix_error": {
+    "mean": 0.6134530279841693,
+    "sd": 0.0903960232605341
+   }
+  },
+  "cross_unaligned": {
+   "subspace_error": {
+    "mean": 0.16418123966400175,
+    "sd": 0.03126543743213028
+   },
+   "relative_matrix_error": {
+    "mean": 0.2946508211793889,
+    "sd": 0.0436897294742739
+   }
+  },
+  "shared_raw": {
+   "subspace_error": {
+    "mean": 0.2123443867000942,
+    "sd": 0.043500229495676904
+   },
+   "relative_matrix_error": {
+    "mean": 0.6133949431011818,
+    "sd": 0.09056096425634787
+   }
+  },
+  "shared_cross": {
+   "subspace_error": {
+    "mean": 0.16736740613688228,
+    "sd": 0.03055454488498027
+   },
+   "relative_matrix_error": {
+    "mean": 0.29544318648846735,
+    "sd": 0.04291541870574804
+   }
+  },
+  "shared_pooled": {
+   "subspace_error": {
+    "mean": 0.16099818001313854,
+    "sd": 0.031887947581338866
+   },
+   "relative_matrix_error": {
+    "mean": 0.31697778551531086,
+    "sd": 0.047624544969529475
+   }
+  },
+  "shared_oracle_debias": {
+   "subspace_error": {
+    "mean": 0.14713213868109695,
+    "sd": 0.028110611475640406
+   },
+   "relative_matrix_error": {
+    "mean": 0.22998588459815966,
+    "sd": 0.03688355838557517
+   }
+  }
+ },
+ "high_noise": {
+  "raw_split": {
+   "subspace_error": {
+    "mean": 0.9989287786440528,
+    "sd": 0.0007962832827029699
+   },
+   "relative_matrix_error": {
+    "mean": 25.50753192223241,
+    "sd": 4.108462774976221
+   }
+  },
+  "ridge_split": {
+   "subspace_error": {
+    "mean": 0.8125601528973347,
+    "sd": 0.08173824206208366
+   },
+   "relative_matrix_error": {
+    "mean": 2.3188630647394715,
+    "sd": 0.3562639746534175
+   }
+  },
+  "cross_unaligned": {
+   "subspace_error": {
+    "mean": 0.3631622752386247,
+    "sd": 0.07739201004765313
+   },
+   "relative_matrix_error": {
+    "mean": 0.8767227317556351,
+    "sd": 0.1403860046943872
+   }
+  },
+  "shared_raw": {
+   "subspace_error": {
+    "mean": 0.8053589910461114,
+    "sd": 0.08660316579976804
+   },
+   "relative_matrix_error": {
+    "mean": 2.320976567768167,
+    "sd": 0.3595584994824134
+   }
+  },
+  "shared_cross": {
+   "subspace_error": {
+    "mean": 0.3740461209615242,
+    "sd": 0.07574570396361872
+   },
+   "relative_matrix_error": {
+    "mean": 0.8762311424286828,
+    "sd": 0.13672038275271028
+   }
+  },
+  "shared_pooled": {
+   "subspace_error": {
+    "mean": 0.435329456808124,
+    "sd": 0.10009337685521395
+   },
+   "relative_matrix_error": {
+    "mean": 1.0514285912404906,
+    "sd": 0.1683804733198174
+   }
+  },
+  "shared_oracle_debias": {
+   "subspace_error": {
+    "mean": 0.3006087035736781,
+    "sd": 0.06205210748735731
+   },
+   "relative_matrix_error": {
+    "mean": 0.5909692757544609,
+    "sd": 0.09523204098118224
+   }
+  }
+ }
+}

@@ -1,0 +1,16 @@
+KQ_START 2026-12-11T17:13:00Z cpus 4
+/kaggle/src/script.py:16: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode="r:gz").extractall(src)
+JOB_START A1 2026-12-11T17:13:01Z workers=4
+[stage] 17:13:01 hash_check (+0.0s)
+[stage] 17:13:01 pilot_rerun seeds=100 (+0.0s)
+[stage] 17:13:08 identity_checks (+7.7s)
+[stage] 17:13:08 mc_checks reps=20000 (+7.7s)
+JOB_DONE A1 gate=PASS elapsed=19.04s
+KQ_EXIT 0
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 337990 bytes to __results__.html

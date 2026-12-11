@@ -1,0 +1,31 @@
+{
+ "status": "PASS",
+ "criteria": {
+  "all_correctness_tests_pass": true,
+  "pilot_mean_abs_dev_max": 1e-06,
+  "runtime_excluded": true,
+  "pilot_integrity_sha256": true
+ },
+ "evidence": {
+  "tests": {
+   "check_pair_vs_grouped_gemm": true,
+   "check_batched_permutation_moments": true,
+   "check_basis_orthogonality": true,
+   "check_parseval_truncation": true,
+   "check_population_identification": true,
+   "check_serialization_and_fallback": true,
+   "check_permutation_equivariance": true,
+   "check_core_matches_pilot_select": true,
+   "check_pvalue_and_split": true
+  },
+  "n_tests": 9,
+  "n_failed": 0,
+  "summary_max_abs_dev": 2.220446049250313e-16,
+  "row_max_abs_dev": 4.440892098500626e-16,
+  "integrity_ok": true,
+  "recorded_mean_seconds": 0.007762239412487778,
+  "rerun_mean_seconds": 0.015056912154165047
+ },
+ "decision": "J1 PASS: correctness tests pass and pilot reproduced within 1e-6; J2 may start",
+ "job": "J1"
+}

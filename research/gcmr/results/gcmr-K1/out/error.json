@@ -1,0 +1,6 @@
+{
+ "job": "K1",
+ "traceback": "Traceback (most recent call last):\n  File \"/kaggle/working/src/research/shared/jobio.py\", line 136, in run\n    verdict = main(cfg, out)\n  File \"/kaggle/working/src/research/gcmr/code/k1_correctness.py\", line 360, in main\n    spec = find_spec(cfg)\n  File \"/kaggle/working/src/research/gcmr/code/k1_correctness.py\", line 32, in find_spec\n    raise FileNotFoundError(\"research/gcmr/spec (pilot.py + SHA256SUMS) not found\")\nFileNotFoundError: research/gcmr/spec (pilot.py + SHA256SUMS) not found\n",
+ "elapsed_s": 0.0026166439056396484,
+ "stage": "spec"
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cisir.J1" tests="9" failures="0" errors="0" time="1.124">
+  <testcase classname="cisir.J1" name="check_pair_vs_grouped_gemm" time="0.021">
+  </testcase>
+  <testcase classname="cisir.J1" name="check_batched_permutation_moments" time="0.017">
+  </testcase>
+  <testcase classname="cisir.J1" name="check_basis_orthogonality" time="0.010">
+  </testcase>
+  <testcase classname="cisir.J1" name="check_parseval_truncation" time="0.001">
+  </testcase>
+  <testcase classname="cisir.J1" name="check_population_identification" time="0.000">
+  </testcase>
+  <testcase classname="cisir.J1" name="check_serialization_and_fallback" time="0.021">
+  </testcase>
+  <testcase classname="cisir.J1" name="check_permutation_equivariance" time="0.007">
+  </testcase>
+  <testcase classname="cisir.J1" name="check_core_matches_pilot_select" time="1.045">
+  </testcase>
+  <testcase classname="cisir.J1" name="check_pvalue_and_split" time="0.000">
+  </testcase>
+</testsuite>

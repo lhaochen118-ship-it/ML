@@ -1,0 +1,29 @@
+{
+ "job": "A1",
+ "status": "PASS",
+ "cfg": {
+  "job": "A1",
+  "commit": "1015442",
+  "plan_id": "srrg-A1",
+  "out": "/kaggle/working/out",
+  "deps_out": {}
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "workers": 4,
+  "kaggle": true,
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "pandas": "2.3.3",
+  "catboost": "1.2.10",
+  "openml": null,
+  "cvxpy": "1.6.7"
+ },
+ "commit": "1015442",
+ "started_utc": "2026-12-11T17:13:01Z",
+ "elapsed_s": 19.04,
+ "peak_rss_mb": 262.1
+}

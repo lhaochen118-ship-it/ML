@@ -1,0 +1,63 @@
+{
+ "status": "PASS",
+ "criteria": {
+  "identity_max_err_lt": 1e-09,
+  "reproduction_tolerance": "|a-b| <= 1e-09 + 1e-06*|b| (mean,sd)",
+  "oracle_not_worse_matrix_mse": "Gaussian homoskedastic fixed-design MC and 3 noisy pilot regimes",
+  "mc_unbiasedness": "H02 raw bias, H03 cross, oracle: |z| <= 3 SE on preselected entries",
+  "pilot_files_sha256": [
+   "e7708b9b12afb0d7e607f727fd4f9c69c7ff1eb7ecc66f1f78aeeb7c2401ba28",
+   "65e9c4bbc8d28799285d5c84239387ce250d89ccc6795a4cec971f6b7e23b9bd"
+  ]
+ },
+ "evidence": {
+  "checks": {
+   "identity_ok": true,
+   "reproduction_ok": true,
+   "oracle_not_worse": true,
+   "mc_unbiasedness_ok": true,
+   "pilot_hash_ok": true
+  },
+  "identity_max_err": 1.4566126083082054e-13,
+  "reproduction_max_scaled_dev": 4.821632300247234e-08,
+  "oracle_vs_cross_pilot": {
+   "isotropic": {
+    "mse_oracle": 0.019439210991917647,
+    "mse_cross": 0.028954548022626724,
+    "mse_hc3": 0.019905074492935982,
+    "mean_diff": -0.009515337030709082,
+    "se_diff": 0.0005932406945495384,
+    "oracle_not_worse": true
+   },
+   "anisotropic": {
+    "mse_oracle": 0.09293381708665133,
+    "mse_cross": 0.15209729722353107,
+    "mse_hc3": 0.10181599090407119,
+    "mean_diff": -0.05916348013687978,
+    "se_diff": 0.00222333502294683,
+    "oracle_not_worse": true
+   },
+   "high_noise": {
+    "mse_oracle": 0.6039650026578149,
+    "mse_cross": 1.3212827681229578,
+    "mse_hc3": 0.7478474641109571,
+    "mean_diff": -0.7173177654651429,
+    "se_diff": 0.02039717982764928,
+    "oracle_not_worse": true
+   }
+  },
+  "n_seeds_per_regime": 100,
+  "smoke": false,
+  "hashes": {
+   "ref/pilot.py": "e7708b9b12afb0d7e607f727fd4f9c69c7ff1eb7ecc66f1f78aeeb7c2401ba28",
+   "ref/pilot_results.json": "65e9c4bbc8d28799285d5c84239387ce250d89ccc6795a4cec971f6b7e23b9bd"
+  },
+  "evidence_paths": [
+   "a1.json",
+   "a1_per_seed.csv",
+   "pilot_results.json"
+  ]
+ },
+ "decision": "A1 PASS: implementation exact, pilot reproduced, oracle Rao-Blackwell ceiling holds; A2/A3 may start",
+ "job": "A1"
+}
