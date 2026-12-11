@@ -8,7 +8,7 @@
   "finished_at": 1797008854.6322749,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797008814.9614131,
   "queue_cancels": {
    "k01": 1
@@ -29,7 +29,7 @@
   "finished_at": 1797008861.0792584,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797008818.8783937,
   "queue_cancels": {
    "k02": 1
@@ -50,7 +50,7 @@
   "finished_at": 1797008867.2893708,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797008822.4803123,
   "queue_cancels": {
    "k03": 1
@@ -71,7 +71,7 @@
   "finished_at": 1797008873.3203573,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797008826.2286968,
   "queue_cancels": {
    "k04": 1
@@ -89,7 +89,7 @@
   "finished_at": 1797007926.768046,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797007877.2336376,
   "shape": "cpu",
   "slug": "ml-canary-p5",
@@ -104,7 +104,7 @@
   "finished_at": 1797007932.9718745,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k06",
+  "owner": "k??",
   "pushed_at": 1797007881.1372058,
   "shape": "cpu",
   "slug": "ml-canary-p6",
@@ -119,7 +119,7 @@
   "finished_at": 1797007939.1001616,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k07",
+  "owner": "k??",
   "pushed_at": 1797007884.6933534,
   "shape": "cpu",
   "slug": "ml-canary-p7",
@@ -134,7 +134,7 @@
   "finished_at": 1797007945.1702123,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k08",
+  "owner": "k??",
   "pushed_at": 1797007888.2942932,
   "shape": "cpu",
   "slug": "ml-canary-p8",
@@ -152,7 +152,7 @@
   "finished_at": 1797008879.719335,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797008829.9665241,
   "queue_cancels": {
    "k09": 1
@@ -170,7 +170,7 @@
   "finished_at": 1797009301.0154562,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k06",
+  "owner": "k??",
   "pushed_at": 1797009190.4308996,
   "shape": "cpu",
   "slug": "ml-cisir-j0",
@@ -185,7 +185,7 @@
   "finished_at": 1797009282.88947,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797009178.9296546,
   "shape": "cpu",
   "slug": "ml-cisir-j1",
@@ -200,7 +200,7 @@
   "finished_at": 1797009373.814567,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797009309.319488,
   "shape": "cpu",
   "slug": "ml-cisir-j2",
@@ -215,7 +215,7 @@
   "finished_at": 1797009479.5678878,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797009391.6294243,
   "shape": "cpu",
   "slug": "ml-cisir-j3",
@@ -225,13 +225,43 @@
   "tries": 1,
   "wave": 1
  },
+ "cisir-J4": {
+  "reason": "dep cisir-J3 = FAIL",
+  "status": "SKIPPED",
+  "track": "cisir",
+  "wave": 2
+ },
+ "cisir-J5": {
+  "reason": "dep cisir-J3 = FAIL",
+  "status": "SKIPPED",
+  "track": "cisir",
+  "wave": 2
+ },
+ "cisir-J6": {
+  "reason": "dep cisir-J4 = SKIPPED",
+  "status": "SKIPPED",
+  "track": "cisir",
+  "wave": 2
+ },
+ "cisir-J7": {
+  "reason": "dep cisir-J3 = FAIL",
+  "status": "SKIPPED",
+  "track": "cisir",
+  "wave": 2
+ },
+ "cisir-J8": {
+  "reason": "dep cisir-J6 = SKIPPED",
+  "status": "SKIPPED",
+  "track": "cisir",
+  "wave": 2
+ },
  "gcmr-K0": {
   "decision": "K0 PASS: no full equivalence in the 5 works read (gap = graph-budgeted transported-moment certificate; weak evidence, see limitations); 5 benchmark(s) locked: ['uci_adult', 'uci_bank_marketing', 'uci_default_credit', 'uci_gas_sensor_drift', 'wilds_civilcomments_v1.0'].",
   "elapsed_s": 31.81,
   "finished_at": 1797009290.15748,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797009182.7383323,
   "shape": "cpu",
   "slug": "ml-gcmr-k0",
@@ -247,7 +277,7 @@
   "infra": 0,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797009304.756691,
   "shape": "cpu",
   "slug": "ml-gcmr-k1",
@@ -263,7 +293,7 @@
   "finished_at": 1797009487.136327,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797009437.3150184,
   "shape": "cpu",
   "slug": "ml-gcmr-k2",
@@ -278,7 +308,7 @@
   "finished_at": 1797009683.6122282,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797009441.3257697,
   "shape": "cpu",
   "slug": "ml-gcmr-k3",
@@ -294,7 +324,7 @@
   "finished_at": 1797009273.8011565,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797009175.120214,
   "shape": "cpu",
   "slug": "ml-srrg-a1",
@@ -309,7 +339,7 @@
   "finished_at": 1797009380.8741558,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797009313.1359723,
   "shape": "cpu",
   "slug": "ml-srrg-a2",
@@ -324,7 +354,7 @@
   "finished_at": 1797009387.8088996,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797009317.0311575,
   "shape": "cpu",
   "slug": "ml-srrg-a3",
@@ -345,7 +375,7 @@
   "finished_at": 1797009366.19478,
   "kaggle_state": "COMPLETE",
   "kind": "cpu",
-  "owner": "k05",
+  "owner": "k??",
   "pushed_at": 1797009186.6569917,
   "shape": "cpu",
   "slug": "ml-srrg-a5",
@@ -354,5 +384,35 @@
   "track": "srrg",
   "tries": 1,
   "wave": 1
+ },
+ "srrg-B1": {
+  "reason": "dep srrg-A2 = FAIL",
+  "status": "SKIPPED",
+  "track": "srrg",
+  "wave": 2
+ },
+ "srrg-B2": {
+  "reason": "dep srrg-A4 = SKIPPED",
+  "status": "SKIPPED",
+  "track": "srrg",
+  "wave": 2
+ },
+ "srrg-B3": {
+  "reason": "dep srrg-A4 = SKIPPED",
+  "status": "SKIPPED",
+  "track": "srrg",
+  "wave": 2
+ },
+ "srrg-C1": {
+  "reason": "dep srrg-B1 = SKIPPED",
+  "status": "SKIPPED",
+  "track": "srrg",
+  "wave": 2
+ },
+ "srrg-C2": {
+  "reason": "dep srrg-C1 = SKIPPED",
+  "status": "SKIPPED",
+  "track": "srrg",
+  "wave": 2
  }
 }
