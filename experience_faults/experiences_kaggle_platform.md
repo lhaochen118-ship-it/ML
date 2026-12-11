@@ -248,3 +248,8 @@
   - Trên tài khoản RTX, chỉ đẩy job RTX. T4 chỉ dùng tài khoản T4-only (t01).
   - Launcher phải tự huỷ job QUEUED quá 35 phút rồi đổi lane: CPU/T4 → RTX, RTX → tài khoản khác.
   - Khi báo cáo, luôn kiểm tra thời gian QUEUED của từng job, không chỉ đếm số job.
+
+<!-- Repo ML -->
+### ML-20261211-1 — QR-A01 lặp lại trên repo ML: 5/9 tài khoản kẹt hàng đợi CPU > 15 phút, 4/9 chạy ngay
+- **Nguồn:** canary `ops/kq.py` 11/12/2026 16:51–17:07 UTC (`$ML_WORK/events.log`): job CPU 1 dòng (jobio + pmap) đẩy lên k01–k09. k05–k08 COMPLETE sau < 1 phút; k01–k04, k09 vẫn QUEUED ở phút 15. Các tài khoản dùng chung với dự án Quantization (đa số đang giữ 2 phiên GPU của QA), nhưng k05–k07 cũng có 2 phiên GPU mà CPU vẫn chạy ngay → không phải do slot GPU.
+- **Quy tắc:** giữ chính sách probe của launcher: tài khoản chưa chứng minh chỉ nhận 1 job/loại; CPU QUEUED > 15 phút (chưa chứng minh) / > 30 phút (đã chứng minh) → huỷ, cách ly tài khoản 2 h, chuyển job. Không đẩy hàng loạt lên tài khoản chưa chứng minh. Thử lại tài khoản bị cách ly sau 2 h (tự động).

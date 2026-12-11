@@ -158,3 +158,8 @@
 ### QL-A67 — Job T4 ×2 chia biến thể ra `w0/`, `w1/`: script phân tích chỉ đọc thư mục gốc nên bỏ sót cả job
 - **Nguồn:** V17, `analyze_v17.py`, 11/12/2026 11:55 UTC. `v17-t-l32-*` (T4 ×2) có `results.jsonl`, `nll_*`, `alloc_*` nằm trong `w0/` và `w1/`; bảng E03 không có L32 mà không báo gì (cùng kiểu lỗi im lặng với QL-A66).
 - **Quy tắc:** mọi hàm đọc kết quả phải tìm cả `w0/`, `w1/` (một hàm `_find` dùng chung). Sau phân tích, đếm số ô so với số job DONE.
+
+<!-- Repo ML -->
+### ML-20261211-2 — Kết quả pilot dùng SLSQP đổi theo phiên bản scipy (GCMR K1)
+- **Nguồn:** `research/gcmr/IMPLEMENTATION_NOTES.md`, 11/12/2026: scipy 1.18.1 replay pilot lệch 2/240 dòng (one-view SLSQP từ "solver failure" thành "ok", diff 0.0498); môi trường pin (numpy 2.3.5, scipy 1.17.0, pandas 2.2.3) replay diff 0.0.
+- **Quy tắc:** replay một pilot phải chạy trong đúng môi trường đã pin (cài trong job), bản native chỉ báo cáo. Code mới tránh solver phi tuyến nhạy phiên bản khi có lời giải LP/đóng; ghi phiên bản thư viện vào meta.json (jobio làm sẵn).
