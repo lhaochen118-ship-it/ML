@@ -1,0 +1,281 @@
+"""GCMR K0: novelty audit (part a, done by the agent offline -> prior_art_*.{md,json}) + benchmark lock (part b).
+
+Part b runs on a Kaggle CPU session with internet: downloads every pre-registered candidate benchmark, records URL,
+sha256 (archive + extracted member), sizes, schema, binary label definition, source/target (domain) metadata and
+locked split index hashes -> benchmark_manifest.json. Nothing is selected by target performance; no data is faked.
+Gate (registry K0): clear gap evidence (no full equivalence) AND >= 1 benchmark with source/target metadata locked.
+"""
+import os, sys, io, json, time, shutil, hashlib, tarfile, zipfile, tempfile, urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+for _p in (HERE, HERE.parent.parent / "shared"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+import jobio  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+SPLIT_SEED = 20261211
+UA = "Mozilla/5.0 (research benchmark lock; python urllib)"
+CANDIDATES = [
+    {"name": "uci_adult", "url": "https://archive.ics.uci.edu/static/public/2/adult.zip", "parser": "adult",
+     "role": "K4 controlled coupling shift (registry)"},
+    {"name": "uci_bank_marketing", "url": "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip",
+     "parser": "bank", "role": "K4 controlled shift (registry); chronological domain metadata"},
+    {"name": "uci_default_credit", "url":
+     "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip", "parser": "default_credit",
+     "role": "K6 independent locked dataset (registry)"},
+    {"name": "uci_gas_sensor_drift", "url":
+     "https://archive.ics.uci.edu/static/public/224/gas+sensor+array+drift+dataset.zip", "parser": "gas",
+     "role": "K5 natural shift candidate: sensor data with domain/time (10 batches, 36 months) and two views"},
+    {"name": "wilds_civilcomments_v1.0", "url":
+     "https://worksheets.codalab.org/rest/bundles/0x8cd3de0634154aeaad2ee6eb96723c6e/contents/blob/",
+     "parser": "civilcomments", "role": "K5 natural shift candidate named in the plan (identity-group metadata)"},
+]
+K5_PREFERENCE = ["wilds_civilcomments_v1.0", "uci_gas_sensor_drift"]   # plan order; first eligible (K5 checks CPU
+#                                                                        feasibility of two fixed encoders/views)
+
+
+# ------------------------------------------------------------------------------------------------- download
+def download(url, dest, timeout=60, max_bytes=3 * 2 ** 30, tries=3):
+    last = None
+    for k in range(tries):
+        try:
+            h = hashlib.sha256()
+            n = 0
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=timeout) as r, open(str(dest) + ".part", "wb") as f:
+                while True:
+                    chunk = r.read(1 << 20)
+                    if not chunk:
+                        break
+                    n += len(chunk)
+                    if n > max_bytes:
+                        raise IOError(f"download exceeds {max_bytes} bytes")
+                    h.update(chunk)
+                    f.write(chunk)
+            if n == 0:
+                raise IOError("empty download")
+            os.replace(str(dest) + ".part", dest)
+            return {"sha256": h.hexdigest(), "bytes": n, "attempts": k + 1}
+        except Exception as e:  # noqa: BLE001
+            last = f"{type(e).__name__}: {e}"
+            time.sleep(3 * (k + 1))
+    raise IOError(f"download failed after {tries} tries: {last}")
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+# ---------------------------------------------------------------------------------------------------- parsers
+ADULT_COLS = ["age", "workclass", "fnlwgt", "education", "education-num", "marital-status", "occupation",
+              "relationship", "race", "sex", "capital-gain", "capital-loss", "hours-per-week", "native-country",
+              "income"]
+
+
+def p_adult(path):
+    z = zipfile.ZipFile(path)
+    files = {}
+    parts = []
+    for fn, skip in (("adult.data", 0), ("adult.test", 1)):
+        raw = z.read(fn)
+        files[fn] = sha(raw)
+        d = pd.read_csv(io.BytesIO(raw), header=None, names=ADULT_COLS, skiprows=skip, skipinitialspace=True,
+                        na_values="?")
+        d = d.dropna(subset=["income"])
+        d["source_file"] = fn
+        parts.append(d)
+    df = pd.concat(parts, ignore_index=True)
+    df["y"] = df.income.str.contains(">50K").astype(int)
+    return df, files, {"label": "income contains '>50K'", "domain_meta": ["sex", "race", "native-country",
+                                                                          "source_file"],
+                       "natural_split": None,
+                       "note": "controlled-shift dataset (K4): shifts are generated by label-cell resampling"}
+
+
+def p_bank(path):
+    z = zipfile.ZipFile(path)
+    inner = zipfile.ZipFile(io.BytesIO(z.read("bank-additional.zip")))
+    raw = inner.read("bank-additional/bank-additional-full.csv")
+    df = pd.read_csv(io.BytesIO(raw), sep=";")
+    df["y"] = (df["y"] == "yes").astype(int)
+    df["time_index"] = np.arange(len(df))       # UCI doc: rows ordered by date (May 2008 - Nov 2010)
+    q = np.minimum(4 * df.time_index.values // len(df), 3)
+    df["time_quarter"] = q
+    nat = {"definition": "chronological quarters of row order (UCI: ordered by date); source domains = Q0,Q1; "
+                         "target domains = Q2,Q3", "source": np.where(q <= 1)[0], "target": np.where(q >= 2)[0]}
+    return df, {"bank-additional.zip": sha(z.read("bank-additional.zip")),
+                "bank-additional-full.csv": sha(raw)}, {
+        "label": "y == 'yes'", "domain_meta": ["time_index", "time_quarter", "month", "euribor3m"],
+        "natural_split": nat}
+
+
+def p_default_credit(path):
+    z = zipfile.ZipFile(path)
+    name = [n for n in z.namelist() if n.endswith(".xls")][0]
+    raw = z.read(name)
+    files = {name: sha(raw)}
+    df = pd.read_excel(io.BytesIO(raw), header=1)          # needs xlrd
+    ycol = [c for c in df.columns if "default" in str(c).lower()][0]
+    df["y"] = df[ycol].astype(int)
+    return df, files, {"label": f"'{ycol}' == 1", "domain_meta": ["SEX", "EDUCATION", "MARRIAGE", "AGE"],
+                       "natural_split": None, "note": "K6 locked dataset; K6 checks cell mass before locking"}
+
+
+def p_gas(path):
+    z = zipfile.ZipFile(path)
+    rows, files = [], {}
+    for b in range(1, 11):
+        fn = [n for n in z.namelist() if n.endswith(f"batch{b}.dat")][0]
+        raw = z.read(fn)
+        files[fn] = sha(raw)
+        for line in raw.decode().strip().splitlines():
+            tok = line.split()
+            cls = int(tok[0].split(";")[0])
+            feats = np.zeros(128)
+            for t in tok[1:]:
+                i, v = t.split(":")
+                feats[int(i) - 1] = float(v)
+            rows.append([b, cls, *feats])
+    df = pd.DataFrame(rows, columns=["batch", "gas_class"] + [f"f{i}" for i in range(1, 129)])
+    src = df.batch <= 5
+    pos_cls = int(df[src].gas_class.value_counts().idxmax())   # source-only rule (no target information)
+    df["y"] = (df.gas_class == pos_cls).astype(int)
+    nat = {"definition": "source domains = batches 1-5, target domains = batches 6-10 (time order); views = "
+                         "sensors 1-8 (f1-f64) vs sensors 9-16 (f65-f128)",
+           "source": np.where(src)[0], "target": np.where(~src)[0]}
+    return df, files, {"label": f"gas_class == {pos_cls} (most frequent class in source batches 1-5)",
+                       "domain_meta": ["batch"], "natural_split": nat}
+
+
+def p_civilcomments(path):
+    with tarfile.open(path, "r:*") as tf:
+        m = [x for x in tf.getmembers() if x.name.endswith("all_data_with_identities.csv")][0]
+        raw = tf.extractfile(m).read()
+    files = {m.name: sha(raw)}
+    df = pd.read_csv(io.BytesIO(raw), index_col=0)
+    df["y"] = (df["toxicity"] >= .5).astype(int)
+    ident = [c for c in ["male", "female", "LGBTQ", "christian", "muslim", "other_religions", "black", "white"]
+             if c in df.columns]
+    nat = {"definition": "official WILDS split column: source = train, target = test; groups = identity columns "
+                         "(>= 0.5)", "source": np.where(df["split"].values == "train")[0],
+           "target": np.where(df["split"].values == "test")[0]}
+    return df.drop(columns=["comment_text"], errors="ignore"), files, {
+        "label": "toxicity >= 0.5", "domain_meta": ["split"] + ident, "natural_split": nat,
+        "note": "text is kept only in the archive; K5 must compute two fixed-encoder views on CPU"}
+
+
+def p_csv_generic(path, label_col="y", domain_col="d"):        # smoke tests only
+    raw = Path(path).read_bytes()
+    df = pd.read_csv(io.BytesIO(raw))
+    df["y"] = df[label_col].astype(int)
+    src = df[domain_col] == df[domain_col].iloc[0]
+    return df, {"file": sha(raw)}, {"label": label_col, "domain_meta": [domain_col],
+                                    "natural_split": {"definition": f"{domain_col} first value vs rest",
+                                                      "source": np.where(src)[0], "target": np.where(~src)[0]}}
+
+
+PARSERS = {"adult": p_adult, "bank": p_bank, "default_credit": p_default_credit, "gas": p_gas,
+           "civilcomments": p_civilcomments, "csv_generic": p_csv_generic}
+
+
+def idx_hash(ix):
+    return sha(np.asarray(sorted(ix), dtype=np.int64).tobytes())
+
+
+def lock(df, info):
+    n = len(df)
+    perm = np.random.default_rng(SPLIT_SEED).permutation(n)
+    a, b_ = int(.4 * n), int(.6 * n)
+    base = {"seed": SPLIT_SEED, "rule": "row permutation -> 40% D_train / 20% D_cal / 40% target pool "
+                                        "(row = person/record; disjoint)",
+            "train": {"n": a, "sha256": idx_hash(perm[:a])}, "cal": {"n": b_ - a, "sha256": idx_hash(perm[a:b_])},
+            "target_pool": {"n": n - b_, "sha256": idx_hash(perm[b_:])}}
+    nat = info.get("natural_split")
+    natd = None
+    if nat is not None:
+        natd = {"definition": nat["definition"],
+                "source": {"n": int(len(nat["source"])), "sha256": idx_hash(nat["source"]),
+                           "pos_rate": float(df.y.values[nat["source"]].mean())},
+                "target": {"n": int(len(nat["target"])), "sha256": idx_hash(nat["target"])}}
+        # target label rate deliberately NOT recorded (target labels only after freeze)
+    return base, natd
+
+
+# ------------------------------------------------------------------------------------------------------- main
+def prior_art(out):
+    v = json.loads((HERE / "prior_art_verdict.json").read_text())
+    shutil.copy2(HERE / "prior_art_matrix.md", Path(out) / "prior_art_matrix.md")
+    shutil.copy2(HERE / "prior_art_verdict.json", Path(out) / "prior_art_verdict.json")
+    ok = (v.get("full_equivalence_found") is False and len(str(v.get("gap_evidence", ""))) > 50
+          and len(v.get("sources_read", [])) >= 5)
+    return v, ok
+
+
+def main(cfg, out):
+    smoke = bool(cfg.get("smoke"))
+    jobio.stage("prior_art")
+    verdict, pa_ok = prior_art(out)
+    cands = cfg.get("candidates", CANDIDATES)
+    work = Path(tempfile.mkdtemp(prefix="gcmr_k0_"))
+    manifest = {"created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "code_commit": cfg.get("commit") or os.environ.get("ML_COMMIT"), "split_seed": SPLIT_SEED,
+                "k5_natural_preference": K5_PREFERENCE, "datasets": {}, "smoke": smoke}
+    for c in cands:
+        jobio.stage(f"benchmark {c['name']}")
+        rec = {"url": c["url"], "role": c.get("role"), "parser": c["parser"]}
+        t0 = time.time()
+        try:
+            dest = work / (c["name"] + ".bin")
+            rec["download"] = download(c["url"], dest, timeout=int(cfg.get("timeout_s", 120)))
+            kw = {k: c[k] for k in ("label_col", "domain_col") if k in c}
+            df, files, info = PARSERS[c["parser"]](dest, **kw)
+            base, nat = lock(df, info)
+            rec.update(member_sha256=files, n_rows=int(len(df)), n_cols=int(df.shape[1]),
+                       columns=[str(x) for x in df.columns][:200], label=info["label"],
+                       label_pos_rate_base_train=float(df.y.values[np.random.default_rng(SPLIT_SEED).permutation(
+                           len(df))[:int(.4 * len(df))]].mean()), domain_meta=info["domain_meta"],
+                       domain_meta_counts={m: {str(k): int(v) for k, v in df[m].value_counts().head(12).items()}
+                                           for m in info["domain_meta"] if m in df.columns and df[m].nunique() <= 50},
+                       base_split=base, natural_split=nat, note=info.get("note"))
+            rec["has_source_target_metadata"] = bool(len([m for m in info["domain_meta"] if m in df.columns]))
+            rec["eligible"] = bool(rec["has_source_target_metadata"] and set(df.y.unique()) <= {0, 1}
+                                   and df.y.nunique() == 2)
+            rec["status"] = "locked"
+        except Exception as e:  # noqa: BLE001
+            rec.update(status="failed", error=f"{type(e).__name__}: {str(e)[:500]}", eligible=False)
+        rec["seconds"] = round(time.time() - t0, 1)
+        manifest["datasets"][c["name"]] = rec
+        print(f"[k0] {c['name']}: {rec['status']} {rec.get('error', '')}", flush=True)
+    shutil.rmtree(work, ignore_errors=True)
+    eligible = [k for k, v in manifest["datasets"].items() if v.get("eligible")]
+    natural = [k for k, v in manifest["datasets"].items() if v.get("eligible") and v.get("natural_split")]
+    manifest["eligible"] = eligible
+    manifest["eligible_with_natural_split"] = natural
+    manifest["k5_natural_choice_by_rule"] = next((k for k in K5_PREFERENCE if k in natural), None)
+    jobio.dump(str(Path(out) / "benchmark_manifest.json"), manifest)
+    criteria = {"prior_art_gap_evidence": pa_ok, "full_equivalence_found": verdict.get("full_equivalence_found"),
+                "min_benchmarks_with_source_target_metadata": 1, "n_eligible": len(eligible)}
+    evidence = {"eligible": eligible, "eligible_with_natural_split": natural,
+                "failed": {k: v.get("error") for k, v in manifest["datasets"].items() if v["status"] == "failed"},
+                "prior_art_limitations": verdict.get("limitations"), "sources_read": len(verdict.get("sources_read",
+                                                                                                    []))}
+    if verdict.get("full_equivalence_found"):
+        return {"status": "FAIL", "criteria": criteria, "evidence": evidence,
+                "decision": "Full prior-art equivalence: stop algorithmic claim and pivot."}
+    if not eligible:
+        return {"status": "BLOCKED", "criteria": criteria, "evidence": evidence,
+                "decision": "No benchmark could be downloaded/parsed with source/target metadata (see failed)."}
+    status = "PASS" if pa_ok else "FAIL"
+    dec = (f"K0 PASS: no full equivalence in the 5 works read (gap = graph-budgeted transported-moment certificate; "
+           f"weak evidence, see limitations); {len(eligible)} benchmark(s) locked: {eligible}."
+           if status == "PASS" else "K0 FAIL: prior-art gap evidence insufficient.")
+    if smoke:
+        dec = "SMOKE run (local file candidates): not a real gate. " + dec
+    return {"status": status, "criteria": criteria, "evidence": evidence, "decision": dec}
+
+
+if __name__ == "__main__":
+    jobio.run(main)

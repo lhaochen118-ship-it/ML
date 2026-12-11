@@ -1,0 +1,17 @@
+[
+ {"id": "gcmr-K1", "track": "gcmr", "job": "K1", "wave": 1, "kind": "cpu",
+  "entry": "research/gcmr/code/k1_correctness.py", "code_dirs": ["research/gcmr/code", "research/gcmr/spec"],
+  "cfg": {"job": "K1"}, "deps": [], "est_min": 5, "pip": [], "prio": 1, "results_dir": "research/gcmr/results"},
+ {"id": "gcmr-K0", "track": "gcmr", "job": "K0", "wave": 1, "kind": "cpu",
+  "entry": "research/gcmr/code/k0_benchmark.py", "code_dirs": ["research/gcmr/code"],
+  "cfg": {"job": "K0", "timeout_s": 180}, "deps": [], "est_min": 6, "pip": ["xlrd"], "prio": 2,
+  "results_dir": "research/gcmr/results"},
+ {"id": "gcmr-K2", "track": "gcmr", "job": "K2", "wave": 1, "kind": "cpu",
+  "entry": "research/gcmr/code/k2_graph_budget.py", "code_dirs": ["research/gcmr/code"],
+  "cfg": {"job": "K2"}, "deps": ["gcmr-K1"], "est_min": 3, "pip": [], "prio": 3,
+  "results_dir": "research/gcmr/results"},
+ {"id": "gcmr-K3", "track": "gcmr", "job": "K3", "wave": 1, "kind": "cpu",
+  "entry": "research/gcmr/code/k3_finite_sample.py", "code_dirs": ["research/gcmr/code"],
+  "cfg": {"job": "K3"}, "deps": ["gcmr-K0", "gcmr-K1"], "est_min": 7, "pip": [], "prio": 4,
+  "results_dir": "research/gcmr/results"}
+]

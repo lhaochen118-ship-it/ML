@@ -27,7 +27,7 @@ Inherited from Quantization-AI `research/ops/kq.py` + `experiments/qlab/orchestr
   * "unknown" status never triggers a destructive action (HMM-OPS-47).
   * After every finished job: results anonymised, git add/commit/push (QL-A57: results never only in scratch).
 Usage:  ML_ACC="tok1 tok2 ..." python3 ops/kq.py loop|once|status|users|sync
-Env: ML_WORK (state dir, default scratch), ML_POLL (30), ML_NO_GIT=1 (tests), ML_KAGGLE (CLI path, tests use a mock)."""
+Env: ML_TRACKS (comma list of released tracks), ML_WORK (state dir, default scratch), ML_POLL (30), ML_NO_GIT=1 (tests), ML_KAGGLE (CLI path, tests use a mock)."""
 import os, sys, json, time, base64, io, tarfile, subprocess, threading, re, glob, hashlib, fcntl, calendar, shutil
 
 ROOT = os.environ.get("ML_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -121,7 +121,10 @@ def health_save(h):
 # ---------------------------------------------------------------- plans / state
 def load_plans():
     jobs, seen = [], set()
+    allow = os.environ.get("ML_TRACKS", "").split(",") if os.environ.get("ML_TRACKS") else None
     for p in sorted(glob.glob(os.path.join(ROOT, "research", "*", "plan_w*.json"))):
+        if allow is not None and os.path.basename(os.path.dirname(p)) not in allow:
+            continue                                 # track not released yet (code still being written/tested)
         try:
             for j in json.load(open(p)):
                 if j["id"] in seen:
@@ -508,7 +511,7 @@ def git_commit(accs, msg):
     users = [a["user"] for a in accs if a["user"]]
     toks = [a["token"] for a in accs]
     run = lambda *c: subprocess.run(["git", "-C", ROOT, *c], capture_output=True, text=True, timeout=300)
-    run("add", "research", "ops/state_anon.json")
+    run("add", *glob.glob(os.path.join(ROOT, "research", "*", "results")), "ops/state_anon.json")   # results only
     diff = run("diff", "--cached").stdout
     leak = [u for u in users if re.search(re.escape(u), diff, re.I)] + [t[-6:] for t in toks if t in diff]
     if leak:

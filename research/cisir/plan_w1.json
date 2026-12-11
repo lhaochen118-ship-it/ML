@@ -1,0 +1,85 @@
+[
+ {
+  "id": "cisir-J1",
+  "track": "cisir",
+  "job": "J1",
+  "wave": 1,
+  "kind": "cpu",
+  "entry": "research/cisir/code/run_cisir.py",
+  "code_dirs": [
+   "research/cisir/code"
+  ],
+  "cfg": {
+   "job": "J1"
+  },
+  "deps": [],
+  "est_min": 2,
+  "pip": [],
+  "prio": 1,
+  "results_dir": "research/cisir/results"
+ },
+ {
+  "id": "cisir-J0",
+  "track": "cisir",
+  "job": "J0",
+  "wave": 1,
+  "kind": "cpu",
+  "entry": "research/cisir/code/run_cisir.py",
+  "code_dirs": [
+   "research/cisir/code"
+  ],
+  "cfg": {
+   "job": "J0"
+  },
+  "deps": [],
+  "est_min": 3,
+  "pip": [],
+  "prio": 2,
+  "results_dir": "research/cisir/results",
+  "internet": true
+ },
+ {
+  "id": "cisir-J2",
+  "track": "cisir",
+  "job": "J2",
+  "wave": 1,
+  "kind": "cpu",
+  "entry": "research/cisir/code/run_cisir.py",
+  "code_dirs": [
+   "research/cisir/code"
+  ],
+  "cfg": {
+   "job": "J2"
+  },
+  "deps": [
+   "cisir-J1"
+  ],
+  "est_min": 2,
+  "pip": [],
+  "prio": 3,
+  "results_dir": "research/cisir/results"
+ },
+ {
+  "id": "cisir-J3",
+  "track": "cisir",
+  "job": "J3",
+  "wave": 1,
+  "kind": "cpu",
+  "entry": "research/cisir/code/run_cisir.py",
+  "code_dirs": [
+   "research/cisir/code"
+  ],
+  "cfg": {
+   "job": "J3"
+  },
+  "deps": [
+   "cisir-J0",
+   "cisir-J1",
+   "cisir-J2"
+  ],
+  "est_min": 3,
+  "pip": [],
+  "prio": 4,
+  "results_dir": "research/cisir/results"
+ }
+]

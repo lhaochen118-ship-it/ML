@@ -1,0 +1,444 @@
+{
+  "version": "2.0",
+  "direction": "CISIR",
+  "status": "proposed_except_pilot",
+  "budget_cpu_hours": 42,
+  "jobs": [
+    {
+      "id": "J0",
+      "wave": 1,
+      "depends": [],
+      "question": "Novelty and benchmark audit",
+      "hypotheses": [
+        "H1",
+        "H14"
+      ],
+      "setup": "Inspect full papers and code for closest structured varying-coefficient / union-dictionary model; lock dataset manifests, splits, seeds and budget.",
+      "gate": "No exact prior equivalence without a distinct testable claim; at least 2 valid dev contexts + 1 held-out candidate for J6. If absent, synthetic-only scope.",
+      "outputs": "prior_art.md, datasets.json, preregistration.json",
+      "cpu_hours": 2,
+      "failure": "STOP dependent jobs unless gate explicitly permits one repair; preserve negative results."
+    },
+    {
+      "id": "J1",
+      "wave": 1,
+      "depends": [],
+      "question": "Correctness and replicate pilot",
+      "hypotheses": [
+        "H1",
+        "H2",
+        "H3"
+      ],
+      "setup": "Run pilot once; unit tests explicit pair vs grouped GEMM, basis orthogonality and prediction serialization.",
+      "gate": "All correctness tests pass; pilot means within 1e-6 of recorded except runtime; inspect numerical deviations.",
+      "outputs": "unit_tests.xml, pilot_reproduced.json",
+      "cpu_hours": 1,
+      "failure": "STOP dependent jobs unless gate explicitly permits one repair; preserve negative results."
+    },
+    {
+      "id": "J2",
+      "wave": 1,
+      "depends": [
+        "J1"
+      ],
+      "question": "Control false discoveries",
+      "hypotheses": [
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "setup": "40 null datasets, fixed 99 within-context permutations, one supported imbalance stress; compare calibrated and raw; assess power on 12 mixed datasets.",
+      "gate": "Null any false ≤4/40 (empirical only, report binomial CI); mixed recall ≥0.80, no more than 0.10 absolute loss vs raw. If fail, one predeclared repair via independent confirmation then rerun new seeds once.",
+      "outputs": "calibration.json, power.json",
+      "cpu_hours": 5,
+      "failure": "STOP dependent jobs unless gate explicitly permits one repair; preserve negative results."
+    },
+    {
+      "id": "J3",
+      "wave": 1,
+      "depends": [
+        "J0",
+        "J1",
+        "J2"
+      ],
+      "question": "Mechanism against fair dictionary controls",
+      "hypotheses": [
+        "H7",
+        "H8",
+        "H9"
+      ],
+      "setup": "Balanced mixed at n=512,2048, plus shared/localized controls at n=2048; 12 seeds each, union elastic net/global selection/group lasso, matched term budget; nuisance residual branch only if justified.",
+      "gate": "At least 10% relative excess MSE improvement vs best fixed-basis control in mixed at one n and paired CI improvement >0; no >10% degradation in shared/localized relative to best comparator. Beat union-dictionary baseline or provide distinct verified complexity/interpretability advantage.",
+      "outputs": "mechanism.csv, model_card.md",
+      "cpu_hours": 6,
+      "failure": "STOP dependent jobs unless gate explicitly permits one repair; preserve negative results."
+    },
+    {
+      "id": "J4",
+      "wave": 2,
+      "depends": [
+        "J2",
+        "J3"
+      ],
+      "question": "Falsify with misspecification",
+      "hypotheses": [
+        "H10",
+        "H11",
+        "H12"
+      ],
+      "setup": "One n=2048 each: correlated X, arbitrary context relabeling, imbalanced groups, smooth/dense coefficient control; 12 seeds each; no factorial.",
+      "gate": "Report valid scope; no unjustified false-positive explosion (>10 percentage points vs control) in claimed scope; fallback behaves safely. If gain only on generator-matched regime, narrow claim or stop.",
+      "outputs": "stress.csv, limitations.md",
+      "cpu_hours": 6,
+      "failure": "STOP dependent jobs unless gate explicitly permits one repair; preserve negative results."
+    },
+    {
+      "id": "J5",
+      "wave": 2,
+      "depends": [
+        "J0",
+        "J3"
+      ],
+      "question": "Predictive value on development data",
+      "hypotheses": [
+        "H8",
+        "H13"
+      ],
+      "setup": "Two locked dev datasets, outer 3 group/time-aware folds when valid; fixed default or ≤2 separated settings; CatBoost, additive and union sparse baseline.",
+      "gate": "Meaningful improvement ≥3% normalized RMSE on at least one dataset vs strongest non-oracle, no >5% degradation on other; paired uncertainty and context support reported; no repeated tuning.",
+      "outputs": "development.csv, frozen_config.json",
+      "cpu_hours": 10,
+      "failure": "STOP dependent jobs unless gate explicitly permits one repair; preserve negative results."
+    },
+    {
+      "id": "J6",
+      "wave": 3,
+      "depends": [
+        "J4",
+        "J5"
+      ],
+      "question": "Confirm on untouched benchmark",
+      "hypotheses": [
+        "H13",
+        "H14"
+      ],
+      "setup": "One or more locked datasets, single frozen configuration; new synthetic seeds 100..111, no test-driven tuning.",
+      "gate": "Positive preregistered primary contrast with uncertainty; if fails, report negative result and do not expand claims.",
+      "outputs": "locked_results.csv, claim_matrix.md",
+      "cpu_hours": 8,
+      "failure": "STOP dependent jobs unless gate explicitly permits one repair; preserve negative results."
+    },
+    {
+      "id": "J7",
+      "wave": 3,
+      "depends": [
+        "J3",
+        "J4"
+      ],
+      "question": "Theory and prior equivalence check",
+      "hypotheses": [
+        "H1",
+        "H2",
+        "H14",
+        "H15"
+      ],
+      "setup": "Prove or refute oracle-style conjecture; examine equivalence with best subset/MDL/varying coefficients; complexity proof.",
+      "gate": "All claims supported or removed; no fake theorem. Distinct contribution required to pitch top-tier paper.",
+      "outputs": "proofs.md, counterexamples.md, reviewer_matrix.md",
+      "cpu_hours": 2,
+      "failure": "STOP dependent jobs unless gate explicitly permits one repair; preserve negative results."
+    },
+    {
+      "id": "J8",
+      "wave": 3,
+      "depends": [
+        "J6",
+        "J7"
+      ],
+      "question": "Scientific release and paper decision",
+      "hypotheses": [
+        "H14",
+        "H15"
+      ],
+      "setup": "Independent run manifest audit, compare preregistered gates, summarize positives/negatives; reviewer simulation.",
+      "gate": "GO paper only if distinct contribution + strong baselines + independent confirmation. Else stop or propose new pivot with evidence.",
+      "outputs": "final_report.md, reproduction.sh, paper_decision.json",
+      "cpu_hours": 2,
+      "failure": "STOP dependent jobs unless gate explicitly permits one repair; preserve negative results."
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "Conditional moments identify pairs in independent ideal model",
+      "test": "J1/J7",
+      "falsifier": "counterexample under assumptions"
+    },
+    {
+      "id": "H2",
+      "claim": "Sparse basis reduces approximation error at fixed terms",
+      "test": "J1/J7",
+      "falsifier": "Parseval check fails"
+    },
+    {
+      "id": "H3",
+      "claim": "Pilot reproducible",
+      "test": "J1",
+      "falsifier": "means differ >1e-6"
+    },
+    {
+      "id": "H4",
+      "claim": "Raw gain overselects on null",
+      "test": "J2",
+      "falsifier": "null any false near nominal"
+    },
+    {
+      "id": "H5",
+      "claim": "Max statistic reduces false selections",
+      "test": "J2",
+      "falsifier": ">4/40 any false"
+    },
+    {
+      "id": "H6",
+      "claim": "Calibration preserves mixed pair recovery",
+      "test": "J2",
+      "falsifier": "recall <.80 or loss >.10"
+    },
+    {
+      "id": "H7",
+      "claim": "Per-pair choice helps mixed structures",
+      "test": "J3",
+      "falsifier": "<10% gain vs fixed"
+    },
+    {
+      "id": "H8",
+      "claim": "Gain persists against union dictionary selection",
+      "test": "J3/J5",
+      "falsifier": "union baseline equal or better without cost tradeoff"
+    },
+    {
+      "id": "H9",
+      "claim": "No large loss in single-family regime",
+      "test": "J3",
+      "falsifier": ">10% excess MSE degradation"
+    },
+    {
+      "id": "H10",
+      "claim": "Arbitrary context relabeling threatens Walsh sparsity",
+      "test": "J4",
+      "falsifier": "no effect across stress"
+    },
+    {
+      "id": "H11",
+      "claim": "Correlation produces spurious moments",
+      "test": "J4",
+      "falsifier": "no change in false selections"
+    },
+    {
+      "id": "H12",
+      "claim": "Support-aware fallback reduces rare-context instability",
+      "test": "J4",
+      "falsifier": "worse risk or false selections"
+    },
+    {
+      "id": "H13",
+      "claim": "Predictive gain generalizes to real contexts",
+      "test": "J5/J6",
+      "falsifier": "locked performance no gain"
+    },
+    {
+      "id": "H14",
+      "claim": "Distinct contribution remains after prior audit",
+      "test": "J0/J7/J8",
+      "falsifier": "equivalent mechanism and no novel finding"
+    },
+    {
+      "id": "H15",
+      "claim": "Oracle-type trade-off can be formalized",
+      "test": "J7",
+      "falsifier": "counterexample or only generic existing bound"
+    }
+  ],
+  "backlog": [
+    {
+      "id": "I01",
+      "category": "Mechanism",
+      "idea": "Context reversal vs pooled cancellation",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I02",
+      "category": "Mechanism",
+      "idea": "Shared/local/mixed coefficient support",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I03",
+      "category": "Mechanism",
+      "idea": "Per-pair vs global dictionary",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I04",
+      "category": "Mechanism",
+      "idea": "Exact union-dictionary equivalence control",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I05",
+      "category": "Calibration",
+      "idea": "Max statistic on null",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I06",
+      "category": "Calibration",
+      "idea": "Independent confirmation split",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I07",
+      "category": "Calibration",
+      "idea": "Wild bootstrap under heteroskedasticity",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I08",
+      "category": "Calibration",
+      "idea": "False discovery rate vs familywise risk",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I09",
+      "category": "Theory",
+      "idea": "Population identifiability",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I10",
+      "category": "Theory",
+      "idea": "Finite-sample moment threshold",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I11",
+      "category": "Theory",
+      "idea": "Oracle model selection inequality",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I12",
+      "category": "Theory",
+      "idea": "Lower bound for rare context",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I13",
+      "category": "Theory",
+      "idea": "Context relabeling invariance counterexample",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I14",
+      "category": "Robustness",
+      "idea": "Correlated features and aliasing",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I15",
+      "category": "Robustness",
+      "idea": "Additive nuisance residualization",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I16",
+      "category": "Robustness",
+      "idea": "Group imbalance and support-aware fallback",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I17",
+      "category": "Robustness",
+      "idea": "Dense coefficient negative control",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I18",
+      "category": "Robustness",
+      "idea": "Smooth coefficient misspecification",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I19",
+      "category": "Representation",
+      "idea": "Weighted orthogonal context basis",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I20",
+      "category": "Representation",
+      "idea": "Graph basis for known context topology",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I21",
+      "category": "Representation",
+      "idea": "Wavelet basis for ordered contexts",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I22",
+      "category": "Representation",
+      "idea": "Low-order contrast hierarchy",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I23",
+      "category": "Representation",
+      "idea": "Unknown-context fallback",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I24",
+      "category": "Extensions",
+      "idea": "Continuous context via fixed spline basis",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I25",
+      "category": "Extensions",
+      "idea": "Classification using logistic residual and refit",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I26",
+      "category": "Extensions",
+      "idea": "Higher-order interaction with support limits",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I27",
+      "category": "Extensions",
+      "idea": "Multi-output group sparsity",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I28",
+      "category": "Efficiency",
+      "idea": "Block GEMM memory profiling",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I29",
+      "category": "Efficiency",
+      "idea": "Sparse screening via xyz when suitable",
+      "status": "not_auto_run"
+    },
+    {
+      "id": "I30",
+      "category": "Efficiency",
+      "idea": "TensorSketch only if profiler bottleneck",
+      "status": "not_auto_run"
+    }
+  ]
+}

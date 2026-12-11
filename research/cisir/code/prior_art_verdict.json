@@ -1,0 +1,30 @@
+{
+ "audit_date": "2026-12-11",
+ "exact_equivalent_found": false,
+ "component_equivalents": {
+  "model_class": "pliable lasso (Tibshirani & Friedman 2018/2020) with pair products as predictors and one-hot context as modifiers; glinternet categorical x continuous parameterisation (Lim & Hastie 2015)",
+  "per_pair_basis_selection": "library best-basis + top-k + MDL (Saito 1994); risk-based library best basis (Donoho & Johnstone 1994 via Krim et al. 1999)",
+  "calibration": "Westfall-Young max-T permutation (standard; not read here)"
+ },
+ "distinct_testable_claim": "At a matched term budget (<=8 pairs, <=32 atoms), per-interaction choice of the context basis (library best-basis on context-indexed conditional moments, max-T permutation calibrated) yields >=10% lower excess MSE than the best single fixed basis, with paired CI > 0, and does not lose to elastic net on the union dictionary or to pair-wise group lasso in mixed-structure regimes, without >10% degradation in single-structure regimes (tested by J3: H7, H8, H9).",
+ "sources_read": [
+  {"id": "S1", "title": "A Pliable Lasso", "url": "https://arxiv.org/pdf/1712.00484", "level": "full text (method + related work)"},
+  {"id": "S2", "title": "Saito 1994, library of orthonormal bases + MDL", "url": "https://www.math.ucdavis.edu/~saito/publications/saito_snssc_spie.pdf", "level": "full text (sections 2-4)"},
+  {"id": "S3", "title": "Lim & Hastie, glinternet", "url": "https://hastie.su.domains/Papers/glinternet.pdf", "level": "full text sections 3.4-3.5, 4"},
+  {"id": "S4", "title": "Krim, Tucker, Mallat & Donoho 1999, On denoising and best signal representation", "url": "https://www.di.ens.fr/~mallat/papiers/MallatKrim99.pdf", "level": "introduction"},
+  {"id": "S5", "title": "Borgonovo, Plischke & Rabitti 2022, Interactions and computer experiments", "url": "https://iris.unibocconi.it/retrieve/57b7477e-95fe-4b68-aa72-dfb8b338559f/Scandinavian%20J%20Statistics%20-%202021%20-%20Borgonovo%20-%20Interactions%20and%20computer%20experiments.pdf", "level": "abstract + first pages"},
+  {"id": "S6", "title": "xyz algorithm (JMLR 2018)", "url": "https://jmlr.csail.mit.edu/papers/v19/16-515.html", "level": "abstract only"},
+  {"id": "S7", "title": "Hierarchical kernel learning", "url": "https://arxiv.org/abs/0909.0844", "level": "abstract only"},
+  {"id": "S8", "title": "Kernel Interaction Trick (ICML 2019)", "url": "https://proceedings.mlr.press/v97/agrawal19a.html", "level": "abstract only"},
+  {"id": "S9", "title": "SKIM-FA (JMLR 2023)", "url": "https://www.jmlr.org/papers/v24/21-1403.html", "level": "abstract only"},
+  {"id": "S10", "title": "BOLT-SSI", "url": "https://arxiv.org/abs/1902.03525", "level": "abstract only"},
+  {"id": "S12", "title": "A Sparse-Group Pliable Lasso (arXiv 2608.21665)", "url": "https://arxiv.org/abs/2608.21665", "level": "abstract only"}
+ ],
+ "not_read": [
+  "S11 Xiong & Pan 2021 Stat Med doi 10.1002/sim.9204 (publisher HTTP 403; only third-party summary seen)",
+  "S13 Donoho & Johnstone 1994 C. R. Acad. Sci. (no accessible full text)",
+  "S14 Coifman & Wickerhauser 1992 (metadata only)",
+  "code repositories of xyz, glinternet, pliable (not inspected)"
+ ],
+ "limitations": "Audit covers the papers listed as read; equivalence judged at the level of model equations, not code. Absence of an exact equivalent is relative to sources read and web searches on 2026-12-11, not a proof. Every CISIR component has a direct precedent, so only an empirical/composition claim is defensible; any oracle theorem (J7) must be checked against the Donoho-Johnstone library oracle inequality, whose full text was not accessible."
+}
