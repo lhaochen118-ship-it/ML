@@ -1,0 +1,25 @@
+{
+ "status": "PASS",
+ "criteria": {
+  "no_exact_equivalent_without_distinct_claim": true,
+  "dev_datasets_min": 2,
+  "heldout_min": 1,
+  "if_datasets_absent": "PASS with scope synthetic_only (registry rule)"
+ },
+ "evidence": {
+  "exact_equivalent_found": false,
+  "distinct_testable_claim": "At a matched term budget (<=8 pairs, <=32 atoms), per-interaction choice of the context basis (library best-basis on context-indexed conditional moments, max-T permutation calibrated) yields >=10% lower excess MSE than the best single fixed basis, with paired CI > 0, and does not lose to elastic net on the union dictionary or to pair-wise group lasso in mixed-structure regimes, without >10% degradation in single-structure regimes (tested by J3: H7, H8, H9).",
+  "sources_read": 11,
+  "dev_valid": [
+   "uci_bike_sharing_hourly",
+   "uci_energy_efficiency"
+  ],
+  "heldout_valid": [
+   "uci_online_news_popularity"
+  ],
+  "scope": "synthetic_and_real",
+  "invalid": {}
+ },
+ "decision": "J0 PASS: prior-art gate ok; scope=synthetic_and_real",
+ "job": "J0"
+}

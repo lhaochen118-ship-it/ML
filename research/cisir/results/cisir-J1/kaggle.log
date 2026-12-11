@@ -1,15 +1,14 @@
-[{"stream_name":"stdout","time":1.03781485,"data":"KQ_START 2026-12-11T17:13:03Z cpus 4\n"}
-,{"stream_name":"stderr","time":1.04646149,"data":"/kaggle/src/script.py:16: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
-,{"stream_name":"stderr","time":1.046495044,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode=\"r:gz\").extractall(src)\n"}
-,{"stream_name":"stdout","time":1.206176794,"data":"JOB_START J1 2026-12-11T17:13:03Z workers=4\n"}
-,{"stream_name":"stdout","time":2.13762484,"data":"[stage] 17:13:04 unit_tests (+0.9s)\n"}
-,{"stream_name":"stdout","time":3.30813731,"data":"[stage] 17:13:05 pilot_rerun (+2.1s)\n"}
-,{"stream_name":"stdout","time":13.941367985,"data":"JOB_DONE J1 gate=PASS elapsed=12.73s\n"}
-,{"stream_name":"stdout","time":14.450063019,"data":"KQ_EXIT 0\n"}
-,{"stream_name":"stderr","time":16.992239361,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":16.992306266,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":17.276998383,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":17.277025502,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":19.136878046,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
-,{"stream_name":"stderr","time":19.731479133,"data":"[NbConvertApp] Writing 361453 bytes to __results__.html\n"}
-]
+KQ_START 2026-12-11T17:13:03Z cpus 4
+/kaggle/src/script.py:16: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode="r:gz").extractall(src)
+JOB_START J1 2026-12-11T17:13:03Z workers=4
+[stage] 17:13:04 unit_tests (+0.9s)
+[stage] 17:13:05 pilot_rerun (+2.1s)
+JOB_DONE J1 gate=PASS elapsed=12.73s
+KQ_EXIT 0
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 361453 bytes to __results__.html

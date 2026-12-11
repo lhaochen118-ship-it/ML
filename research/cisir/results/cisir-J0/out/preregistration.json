@@ -1,0 +1,281 @@
+{
+ "direction": "CISIR",
+ "version": "V2.0",
+ "locked_utc": "2026-12-11T17:13:23Z",
+ "registry_sha256": "f2fc7629a5c5c12c6a7df8d4fa3e8907adee97d84b7510237ead7dbc959b4b27",
+ "gates": {
+  "J0": "No exact prior equivalence without a distinct testable claim; at least 2 valid dev contexts + 1 held-out candidate for J6. If absent, synthetic-only scope.",
+  "J1": "All correctness tests pass; pilot means within 1e-6 of recorded except runtime; inspect numerical deviations.",
+  "J2": "Null any false \u22644/40 (empirical only, report binomial CI); mixed recall \u22650.80, no more than 0.10 absolute loss vs raw. If fail, one predeclared repair via independent confirmation then rerun new seeds once.",
+  "J3": "At least 10% relative excess MSE improvement vs best fixed-basis control in mixed at one n and paired CI improvement >0; no >10% degradation in shared/localized relative to best comparator. Beat union-dictionary baseline or provide distinct verified complexity/interpretability advantage.",
+  "J4": "Report valid scope; no unjustified false-positive explosion (>10 percentage points vs control) in claimed scope; fallback behaves safely. If gain only on generator-matched regime, narrow claim or stop.",
+  "J5": "Meaningful improvement \u22653% normalized RMSE on at least one dataset vs strongest non-oracle, no >5% degradation on other; paired uncertainty and context support reported; no repeated tuning.",
+  "J6": "Positive preregistered primary contrast with uncertainty; if fails, report negative result and do not expand claims.",
+  "J7": "All claims supported or removed; no fake theorem. Distinct contribution required to pitch top-tier paper.",
+  "J8": "GO paper only if distinct contribution + strong baselines + independent confirmation. Else stop or propose new pivot with evidence."
+ },
+ "constants": {
+  "synthetic": {
+   "p": 64,
+   "G": 8,
+   "noise_sd": 1.0,
+   "n_test": 4096,
+   "amplitudes": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "x": "Rademacher, independent",
+   "context": "balanced exact counts, independent of X"
+  },
+  "budget": {
+   "max_pairs": 8,
+   "max_terms": 32,
+   "ridge_lambda_per_n": 0.01,
+   "standardized_columns": true,
+   "families_adaptive": [
+    "walsh",
+    "local"
+   ],
+   "fixed_families": [
+    "pooled",
+    "walsh",
+    "local"
+   ]
+  },
+  "calibration": {
+   "n_perm": 99,
+   "alpha": 0.05,
+   "discovery_fraction": 0.5,
+   "split": "stratified by context",
+   "statistic": "studentised max over pairs x families x k (gain / v)",
+   "p_value": "(1 + #{T_perm >= T_obs}) / (1 + n_perm)"
+  },
+  "J2": {
+   "n": 2048,
+   "null_seeds": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239
+   ],
+   "imbalance_seeds": [
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279
+   ],
+   "mixed_seeds": [
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311
+   ],
+   "imbalance_pi": [
+    0.03,
+    0.05,
+    0.08,
+    0.12,
+    0.14,
+    0.16,
+    0.18,
+    0.24
+   ],
+   "gate": {
+    "null_any_false_max": 4,
+    "n_null": 40,
+    "mixed_recall_min": 0.8,
+    "max_recall_loss_vs_raw": 0.1
+   }
+  },
+  "J3": {
+   "seeds": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411
+   ],
+   "cells": [
+    [
+     "mixed",
+     512
+    ],
+    [
+     "mixed",
+     2048
+    ],
+    [
+     "shared",
+     2048
+    ],
+    [
+     "localized",
+     2048
+    ]
+   ],
+   "gate": {
+    "min_rel_improvement_vs_best_fixed": 0.1,
+    "paired_ci": "95% percentile bootstrap, 10000 resamples",
+    "max_rel_degradation_single_family": 0.1
+   }
+  },
+  "reserved_seeds": {
+   "J6_synthetic": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111
+   ],
+   "pilot": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  "union_elastic_net": {
+   "l1_ratio": 0.5,
+   "path_points": 100,
+   "path_ratio": 0.01,
+   "selection": "calibration-split MSE within budget"
+  },
+  "group_lasso": {
+   "groups": "pairs (G local atoms each)",
+   "path_points": 100,
+   "path_ratio": 0.02
+  },
+  "cpu_budget_hours": 42
+ },
+ "scope": "synthetic_and_real",
+ "dev_datasets": [
+  "uci_bike_sharing_hourly",
+  "uci_energy_efficiency"
+ ],
+ "heldout_datasets": [
+  "uci_online_news_popularity"
+ ],
+ "dataset_manifest_sha256": "3d42091384bbdb64f387ab44921bb9714418d5213048fcf4fe84ec32b4310649",
+ "prior_art_sha256": "ee8b3df0413d989be88788ae956f0be990bb4b04969b70d5b1f0edb2ca16ebcc",
+ "primary_contrasts": {
+  "J3": "excess MSE, CISIR vs best fixed basis (mixed), paired over 12 seeds, bootstrap 95% CI",
+  "J5": "normalized RMSE vs strongest non-oracle baseline per dev dataset, outer locked folds",
+  "J6": "normalized RMSE on the locked held-out test, single frozen config; synthetic seeds 100..111"
+ },
+ "metrics": {
+  "synthetic": [
+   "excess_mse",
+   "pair_f1"
+  ],
+  "real": [
+   "normalized_rmse",
+   "mae"
+  ],
+  "uncertainty": "paired seed bootstrap 95% CI; per-dataset differences, folds not datasets"
+ },
+ "tuning": "fixed defaults; at most 2 widely separated values only if gate allows (spec 08); no test tuning",
+ "budget_cpu_hours": 42
+}
