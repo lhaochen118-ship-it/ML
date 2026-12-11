@@ -273,13 +273,17 @@
   "wave": 1
  },
  "gcmr-K3": {
+  "decision": "K3 PASS: certificate useful under valid coupling shift, never violated on feasible labels, IID safe. Label-flip harm reported separately; no detection claim.",
+  "elapsed_s": 205.71,
+  "finished_at": 1797009683.6122282,
+  "kaggle_state": "COMPLETE",
   "kind": "cpu",
   "owner": "k05",
   "pushed_at": 1797009441.3257697,
   "shape": "cpu",
   "slug": "ml-gcmr-k3",
   "started_at": 1797009489.7793543,
-  "status": "RUNNING",
+  "status": "PASS",
   "track": "gcmr",
   "tries": 1,
   "wave": 1

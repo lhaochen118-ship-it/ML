@@ -1,0 +1,56 @@
+{
+ "status": "PASS",
+ "criteria": {
+  "valid_shift_median_cert_min": 0.002,
+  "valid_shift_cert_ok_at_some_n": true,
+  "no_violation_when_feasible": true,
+  "violation_tol": 1e-07,
+  "iid_median_degradation_max": 0.001,
+  "iid_degradation_ok_all_n": true
+ },
+ "evidence": {
+  "valid_shift_median_cert_GCMR": {
+   "1000": 0.0,
+   "12000": 0.0038801606957329805
+  },
+  "iid_median_degradation_GCMR": {
+   "1000": -0.0,
+   "12000": -0.0
+  },
+  "max_violation_feasible_labels": 0.0,
+  "n_violation_checks": 216,
+  "label_flip_GCMR": {
+   "labels_feasible": 0,
+   "changed": 13,
+   "degraded": 6,
+   "n": 24,
+   "mean_gain": -0.0020520962999666333
+  },
+  "valid_shift_mean_brier": {
+   "GCMR@1000": 0.21875548503441253,
+   "GCMR@12000": 0.17207853928644937,
+   "GCMR_catboost@1000": 0.22069915695331513,
+   "GCMR_catboost@12000": 0.17161309837845384,
+   "catboost@1000": 0.22069915695331513,
+   "catboost@12000": 0.2062102784357062,
+   "max_entropy_brier@1000": 0.24885349385075298,
+   "max_entropy_brier@12000": 0.1476786075850225,
+   "naive_bayes@1000": 0.13335879926350994,
+   "naive_bayes@12000": 0.13265035345667034,
+   "one_view@1000": 0.2181885864441292,
+   "one_view@12000": 0.18537810372104613,
+   "prior_only@1000": 0.21893443936435955,
+   "prior_only@12000": 0.20200787861394864,
+   "source@1000": 0.21944071145127478,
+   "source@12000": 0.20436139669274347
+  },
+  "catboost_seconds_max": 23.751096852000018,
+  "k0_dependency": {
+   "dir": "/kaggle/working/src/research/gcmr/results/gcmr-K0/out",
+   "gate": "PASS",
+   "benchmark_manifest_sha256": "0b38e0b1e038b1f681b687a4c7492feb1fa189883d4414ba391553a1d5427aa3"
+  }
+ },
+ "decision": "K3 PASS: certificate useful under valid coupling shift, never violated on feasible labels, IID safe. Label-flip harm reported separately; no detection claim.",
+ "job": "K3"
+}

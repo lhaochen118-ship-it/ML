@@ -1,0 +1,32 @@
+{
+ "job": "K3",
+ "status": "PASS",
+ "cfg": {
+  "job": "K3",
+  "commit": "b53e89f",
+  "plan_id": "gcmr-K3",
+  "out": "/kaggle/working/out",
+  "deps_out": {
+   "gcmr-K0": "/kaggle/working/src/research/gcmr/results/gcmr-K0/out",
+   "gcmr-K1": "/kaggle/working/src/research/gcmr/results/gcmr-K1/out"
+  }
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "workers": 4,
+  "kaggle": true,
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "pandas": "2.3.3",
+  "catboost": "1.2.10",
+  "openml": null,
+  "cvxpy": "1.6.7"
+ },
+ "commit": "b53e89f",
+ "started_utc": "2026-12-11T17:17:28Z",
+ "elapsed_s": 205.71,
+ "peak_rss_mb": 263.2
+}
