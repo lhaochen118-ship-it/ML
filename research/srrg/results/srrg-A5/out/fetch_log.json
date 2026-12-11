@@ -1,0 +1,620 @@
+[
+ {
+  "url": "https://www.openml.org/api/v1/json/study/457",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1588
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/list/task_id/363612,363613,363614,363615,363616,363618,363619,363620,363621,363623,363624,363625,363626,363627,363628,363629,363630,363631,363632,363671,363672,363673,363674,363675,363676,363677,363678,363679,363681,363682,363683,363684,363685,363686,363689,363691,363693,363694,363696,363697,363698,363699,363700,363702,363704,363705,363706,363707,363708,363711,363712",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 57002
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/study/353",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2688
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/list/task_id/361234,361235,361236,361237,361241,361242,361243,361244,361247,361249,361250,361251,361252,361253,361254,361255,361256,361257,361258,361259,361260,361261,361264,361266,361267,361268,361269,361272,361616,361617,361618,361619,361621,361622,361623",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 34842
+ },
+ {
+  "url": "https://api.github.com/repos/autogluon/tabarena/commits/main",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 30163
+ },
+ {
+  "url": "https://api.github.com/repos/autogluon/tabarena/git/trees/54351caf9dde531c3fe1a5f792969c80705ec93b?recursive=1",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 302422
+ },
+ {
+  "url": "https://raw.githubusercontent.com/autogluon/tabarena/54351caf9dde531c3fe1a5f792969c80705ec93b/packages/tabarena/src/tabarena/benchmark/task/metadata/data/curated_tabarena_dataset_metadata.csv",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 13854
+ },
+ {
+  "url": "https://raw.githubusercontent.com/autogluon/tabarena/54351caf9dde531c3fe1a5f792969c80705ec93b/packages/tabarena/src/tabarena/benchmark/task/metadata/sources/data/BeyondArena_tasks_metadata.csv",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1617756
+ },
+ {
+  "url": "https://raw.githubusercontent.com/autogluon/tabarena/54351caf9dde531c3fe1a5f792969c80705ec93b/packages/tabarena/src/tabarena/benchmark/task/metadata/sources/data/TabArena-v0.1_tasks_metadata.csv",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 229612
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/363612",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 855
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/46904",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2075
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/46904",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1198
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22125215",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 60856
+ },
+ {
+  "url": "https://www.openml.org/api_splits/get/363612/Task_363612_splits.arff",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 628167
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/363615",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 853
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/46907",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2207
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/46907",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1287
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22125218",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 99175
+ },
+ {
+  "url": "https://www.openml.org/api_splits/get/363615/Task_363615_splits.arff",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 643581
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/363625",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 872
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/46917",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2242
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/46917",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1442
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22125228",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 59971
+ },
+ {
+  "url": "https://www.openml.org/api_splits/get/363625/Task_363625_splits.arff",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 420058
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/363675",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 852
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/46931",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2223
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/46931",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1210
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22125242",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 55691
+ },
+ {
+  "url": "https://www.openml.org/api_splits/get/363675/Task_363675_splits.arff",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 555578
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/363686",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 837
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/46942",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2359
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/46942",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2542
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22125253",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1675365
+ },
+ {
+  "url": "https://www.openml.org/api_splits/get/363686/Task_363686_splits.arff",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 6141562
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/363697",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 839
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/46953",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2237
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/46953",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 164882
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22125264",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 23585433
+ },
+ {
+  "url": "https://www.openml.org/api_splits/get/363697/Task_363697_splits.arff",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2493320
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/363698",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 838
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/46954",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2310
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/46954",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1083
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22125265",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 35256
+ },
+ {
+  "url": "https://www.openml.org/api_splits/get/363698/Task_363698_splits.arff",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 368717
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/363708",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 847
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/46964",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2484
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/46964",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2106
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22125275",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 416750
+ },
+ {
+  "url": "https://www.openml.org/api_splits/get/363708/Task_363708_splits.arff",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2825521
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/361234",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 827
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/44956",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2381
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/44956",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1445
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22111820",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 200529
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/361236",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 852
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/44958",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2867
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/44958",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1604
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22111822",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 84532
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/361243",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 851
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/44965",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 3177
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/44965",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 17638
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22111829",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1182446
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/361244",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 840
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/44966",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2259
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/44966",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2318
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22111830",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 45288
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/361247",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 874
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/44969",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2978
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/44969",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2770
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22111833",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1296243
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/361249",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 832
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/44971",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1812
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/44971",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1906
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22111835",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 264672
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/361250",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 830
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/44972",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1791
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/44972",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1906
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22111836",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 84445
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/361251",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 833
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/44973",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2232
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/44973",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2103
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22111837",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2408155
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/361256",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 830
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/44978",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2931
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/features/44978",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 3345
+ },
+ {
+  "url": "https://www.openml.org/data/v1/download/22111842",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 727221
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/study/457",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 1588
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/list/task_id/363612,363613,363614,363615,363616,363618,363619,363620,363621,363623,363624,363625,363626,363627,363628,363629,363630,363631,363632,363671,363672,363673,363674,363675,363676,363677,363678,363679,363681,363682,363683,363684,363685,363686,363689,363691,363693,363694,363696,363697,363698,363699,363700,363702,363704,363705,363706,363707,363708,363711,363712",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 57002
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/study/353",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2688
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/task/list/task_id/361234,361235,361236,361237,361241,361242,361243,361244,361247,361249,361250,361251,361252,361253,361254,361255,361256,361257,361258,361259,361260,361261,361264,361266,361267,361268,361269,361272,361616,361617,361618,361619,361621,361622,361623",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 34842
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/46904",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2075
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/46907",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2207
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/46917",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2242
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/46931",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2223
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/46942",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2359
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/46954",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2310
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/46964",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2484
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/44956",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2381
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/44958",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2867
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/44966",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2259
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/44969",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2978
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/44973",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2232
+ },
+ {
+  "url": "https://www.openml.org/api/v1/json/data/44978",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 2931
+ },
+ {
+  "url": "https://pypi.org/pypi/xrfm/json",
+  "ok": true,
+  "attempt": 1,
+  "bytes": 39166
+ }
+]

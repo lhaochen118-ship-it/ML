@@ -1,0 +1,20 @@
+KQ_START 2026-12-11T17:13:10Z cpus 4
+/kaggle/src/script.py:16: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode="r:gz").extractall(src)
+JOB_START A5 2026-12-11T17:13:10Z workers=4
+[stage] 17:13:10 fetch suites (+0.0s)
+[stage] 17:13:12 tabarena github metadata (best effort) (+2.2s)
+[stage] 17:13:14 process tasks (+3.6s)
+[stage] 17:14:46 immutability re-check (+96.3s)
+[stage] 17:14:54 baseline provenance (+103.6s)
+Fitting xRFM with 1 trees and 0 iterations per tree
+Building trees:   0%|          | 0/1 [00:00<?, ?it/s]Building trees:   0%|          | 0/1 [00:00<?, ?it/s]
+Tree has no split, stopping training
+JOB_DONE A5 gate=PASS elapsed=117.29s
+KQ_EXIT 0
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 337990 bytes to __results__.html

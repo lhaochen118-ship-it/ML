@@ -1,0 +1,249 @@
+{
+ "criteria": {
+  "H": "both rot45,rot90: >=10% median rel. matrix error reduction vs unaligned cross AND true-projector median increase <= 0.02",
+  "Cross": ">=15% median reduction vs matched raw in >=2/3 anisotropic regimes AND median below pooled HC3 in >=1 regime",
+  "error_metric": "relative matrix error vs H-target mean (Hg)(Hg)^T (pilot definition)",
+  "seeds": [
+   200,
+   229
+  ],
+  "tau": 0.03,
+  "d": 12,
+  "n_per_fold": 32,
+  "noise": 1.0
+ },
+ "evidence": {
+  "keep_H": false,
+  "H_detail": {
+   "rot45": {
+    "reduction_vs_unaligned": 0.13028421681738755,
+    "true_projector_increase": 0.02290210413872895,
+    "pass": false
+   },
+   "rot90": {
+    "reduction_vs_unaligned": 0.0744440761323093,
+    "true_projector_increase": 0.06660926694761021,
+    "pass": false
+   }
+  },
+  "candidate_estimator": "unaligned_cross",
+  "matched_raw": "raw_ridge_unaligned",
+  "cross_detail": {
+   "balanced_isotropic": {
+    "reduction_vs_matched_raw": 0.3500458036805234,
+    "pass_15pct": null,
+    "cand_median": 0.11950626475015619,
+    "hc3_median": 0.1081276488855138,
+    "beats_hc3": false
+   },
+   "anisotropic": {
+    "reduction_vs_matched_raw": 0.505051610994716,
+    "pass_15pct": true,
+    "cand_median": 0.3035035915758054,
+    "hc3_median": 0.25021282704170333,
+    "beats_hc3": false
+   },
+   "rot45": {
+    "reduction_vs_matched_raw": 0.5060236610937303,
+    "pass_15pct": true,
+    "cand_median": 0.5905605092813224,
+    "hc3_median": 0.34276808961640437,
+    "beats_hc3": false
+   },
+   "rot90": {
+    "reduction_vs_matched_raw": 0.602484820500609,
+    "pass_15pct": true,
+    "cand_median": 0.991217117543624,
+    "hc3_median": 0.5593296735253237,
+    "beats_hc3": false
+   }
+  },
+  "n_aniso_regimes_ge15pct": 3,
+  "n_regimes_beating_hc3": 0,
+  "cross_pass": false,
+  "selected_candidate": "none_pooled_baseline_only",
+  "method_name": "none (SRRG stopped; pooled baseline only)",
+  "medians": {
+   "balanced_isotropic|aligned_cross": 0.12131298586872613,
+   "balanced_isotropic|unaligned_cross": 0.11950626475015619,
+   "balanced_isotropic|raw_aligned": 0.18659467984342099,
+   "balanced_isotropic|raw_ridge_unaligned": 0.18386874863934938,
+   "balanced_isotropic|oracle": 0.10795534936767717,
+   "balanced_isotropic|raw_ols": 0.2619284820852737,
+   "balanced_isotropic|pooled_hc3": 0.1081276488855138,
+   "balanced_isotropic|pooled_same_H": 0.12058568924726137,
+   "anisotropic|aligned_cross": 0.3022173575408815,
+   "anisotropic|unaligned_cross": 0.3035035915758054,
+   "anisotropic|raw_aligned": 0.6149153406419506,
+   "anisotropic|raw_ridge_unaligned": 0.6132025041757743,
+   "anisotropic|oracle": 0.24092423027212553,
+   "anisotropic|raw_ols": 6.505912547063188,
+   "anisotropic|pooled_hc3": 0.25021282704170333,
+   "anisotropic|pooled_same_H": 0.3208671967434239,
+   "rot45|aligned_cross": 0.5136197958463278,
+   "rot45|unaligned_cross": 0.5905605092813224,
+   "rot45|raw_aligned": 1.1457435958135709,
+   "rot45|raw_ridge_unaligned": 1.1955238799269274,
+   "rot45|oracle": 0.31155101876500685,
+   "rot45|raw_ols": 11.684689237462619,
+   "rot45|pooled_hc3": 0.34276808961640437,
+   "rot45|pooled_same_H": 0.47504405016914186,
+   "rot90|aligned_cross": 0.9174268749815583,
+   "rot90|unaligned_cross": 0.991217117543624,
+   "rot90|raw_aligned": 2.313579111315395,
+   "rot90|raw_ridge_unaligned": 2.4935327470812787,
+   "rot90|oracle": 0.4915611896070752,
+   "rot90|raw_ols": 22.603329948862203,
+   "rot90|pooled_hc3": 0.5593296735253237,
+   "rot90|pooled_same_H": 0.8629051163670355
+  },
+  "medians_true_projector": {
+   "balanced_isotropic|aligned_cross": 0.0768867431438732,
+   "balanced_isotropic|unaligned_cross": 0.07638196928028482,
+   "balanced_isotropic|raw_aligned": 0.07943679307408077,
+   "balanced_isotropic|raw_ridge_unaligned": 0.07808951086781477,
+   "balanced_isotropic|oracle": 0.0665734443485067,
+   "balanced_isotropic|raw_ols": 0.08069802884578611,
+   "balanced_isotropic|pooled_hc3": 0.06641994510048463,
+   "balanced_isotropic|pooled_same_H": 0.0664244277199722,
+   "anisotropic|aligned_cross": 0.1684094115567642,
+   "anisotropic|unaligned_cross": 0.1691013798017243,
+   "anisotropic|raw_aligned": 0.21757650444559146,
+   "anisotropic|raw_ridge_unaligned": 0.21423151769699256,
+   "anisotropic|oracle": 0.1522579531473878,
+   "anisotropic|raw_ols": 0.9920005335205917,
+   "anisotropic|pooled_hc3": 0.1483868853995762,
+   "anisotropic|pooled_same_H": 0.16611417254080546,
+   "rot45|aligned_cross": 0.3021007883345376,
+   "rot45|unaligned_cross": 0.2791986841958086,
+   "rot45|raw_aligned": 0.3078817263256548,
+   "rot45|raw_ridge_unaligned": 0.26339189295802223,
+   "rot45|oracle": 0.257360943420487,
+   "rot45|raw_ols": 0.9611815858277339,
+   "rot45|pooled_hc3": 0.25348342695853265,
+   "rot45|pooled_same_H": 0.2837467335634912,
+   "rot90|aligned_cross": 0.3843191027717453,
+   "rot90|unaligned_cross": 0.3177098358241351,
+   "rot90|raw_aligned": 0.38478715101846933,
+   "rot90|raw_ridge_unaligned": 0.2680353122819936,
+   "rot90|oracle": 0.2757460250853428,
+   "rot90|raw_ols": 0.9275946923281222,
+   "rot90|pooled_hc3": 0.24798445854680368,
+   "rot90|pooled_same_H": 0.37731168758878975
+  },
+  "sensitivity_true_target": {
+   "keep_H": false,
+   "cross_pass": true,
+   "selected_candidate": "cross_only_unaligned"
+  },
+  "sensitivity_true_projector": {
+   "keep_H": false,
+   "cross_pass": false,
+   "selected_candidate": "none_pooled_baseline_only"
+  },
+  "paired": {
+   "balanced_isotropic|aligned_cross/unaligned_cross": {
+    "median_ratio": 1.0114679673847382,
+    "frac_a_better": 0.03333333333333333
+   },
+   "balanced_isotropic|aligned_cross/raw_aligned": {
+    "median_ratio": 0.682028861778285,
+    "frac_a_better": 1.0
+   },
+   "balanced_isotropic|unaligned_cross/raw_ridge_unaligned": {
+    "median_ratio": 0.6814400056331349,
+    "frac_a_better": 1.0
+   },
+   "balanced_isotropic|aligned_cross/pooled_hc3": {
+    "median_ratio": 1.1710524338591473,
+    "frac_a_better": 0.0
+   },
+   "balanced_isotropic|unaligned_cross/pooled_hc3": {
+    "median_ratio": 1.1572429103283493,
+    "frac_a_better": 0.0
+   },
+   "balanced_isotropic|pooled_hc3/oracle": {
+    "median_ratio": 1.0085041679389493,
+    "frac_a_better": 0.23333333333333334
+   },
+   "anisotropic|aligned_cross/unaligned_cross": {
+    "median_ratio": 0.9913096637505259,
+    "frac_a_better": 0.6
+   },
+   "anisotropic|aligned_cross/raw_aligned": {
+    "median_ratio": 0.48218178970401754,
+    "frac_a_better": 1.0
+   },
+   "anisotropic|unaligned_cross/raw_ridge_unaligned": {
+    "median_ratio": 0.4833950465420398,
+    "frac_a_better": 1.0
+   },
+   "anisotropic|aligned_cross/pooled_hc3": {
+    "median_ratio": 1.197407451942929,
+    "frac_a_better": 0.0
+   },
+   "anisotropic|unaligned_cross/pooled_hc3": {
+    "median_ratio": 1.2130601490332658,
+    "frac_a_better": 0.0
+   },
+   "anisotropic|pooled_hc3/oracle": {
+    "median_ratio": 1.0477314823213635,
+    "frac_a_better": 0.0
+   },
+   "rot45|aligned_cross/unaligned_cross": {
+    "median_ratio": 0.8363271464988968,
+    "frac_a_better": 1.0
+   },
+   "rot45|aligned_cross/raw_aligned": {
+    "median_ratio": 0.4389897612687931,
+    "frac_a_better": 1.0
+   },
+   "rot45|unaligned_cross/raw_ridge_unaligned": {
+    "median_ratio": 0.49927245323380764,
+    "frac_a_better": 1.0
+   },
+   "rot45|aligned_cross/pooled_hc3": {
+    "median_ratio": 1.4743437751688646,
+    "frac_a_better": 0.0
+   },
+   "rot45|unaligned_cross/pooled_hc3": {
+    "median_ratio": 1.711866742093733,
+    "frac_a_better": 0.0
+   },
+   "rot45|pooled_hc3/oracle": {
+    "median_ratio": 1.06716760979245,
+    "frac_a_better": 0.0
+   },
+   "rot90|aligned_cross/unaligned_cross": {
+    "median_ratio": 0.9048819447919648,
+    "frac_a_better": 0.9
+   },
+   "rot90|aligned_cross/raw_aligned": {
+    "median_ratio": 0.38699086550284323,
+    "frac_a_better": 1.0
+   },
+   "rot90|unaligned_cross/raw_ridge_unaligned": {
+    "median_ratio": 0.3952991112077212,
+    "frac_a_better": 1.0
+   },
+   "rot90|aligned_cross/pooled_hc3": {
+    "median_ratio": 1.5962232108474883,
+    "frac_a_better": 0.0
+   },
+   "rot90|unaligned_cross/pooled_hc3": {
+    "median_ratio": 1.7792067715337039,
+    "frac_a_better": 0.0
+   },
+   "rot90|pooled_hc3/oracle": {
+    "median_ratio": 1.1024874381043355,
+    "frac_a_better": 0.0
+   }
+  },
+  "smoke": false,
+  "n_seeds": 30,
+  "evidence_paths": [
+   "a2.json",
+   "a2_per_seed.csv"
+  ]
+ }
+}

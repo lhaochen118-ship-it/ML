@@ -1,0 +1,120 @@
+{
+ "n_datasets": 12,
+ "seeds": [
+  300,
+  301,
+  302,
+  303,
+  304,
+  305,
+  306,
+  307,
+  308,
+  309,
+  310,
+  311
+ ],
+ "recall_raw": 1.0,
+ "recall_calibrated": 1.0,
+ "recall_loss": 0.0,
+ "false_pairs_raw": 0.6666666666666666,
+ "false_pairs_calibrated": 0.0,
+ "per_dataset": [
+  {
+   "seed": 300,
+   "raw_recall": 1.0,
+   "cal_recall": 1.0,
+   "raw_false_pairs": 1,
+   "cal_false_pairs": 0,
+   "cal_families": "walsh|walsh|walsh"
+  },
+  {
+   "seed": 301,
+   "raw_recall": 1.0,
+   "cal_recall": 1.0,
+   "raw_false_pairs": 0,
+   "cal_false_pairs": 0,
+   "cal_families": "walsh|walsh|local"
+  },
+  {
+   "seed": 302,
+   "raw_recall": 1.0,
+   "cal_recall": 1.0,
+   "raw_false_pairs": 0,
+   "cal_false_pairs": 0,
+   "cal_families": "walsh|walsh|local"
+  },
+  {
+   "seed": 303,
+   "raw_recall": 1.0,
+   "cal_recall": 1.0,
+   "raw_false_pairs": 3,
+   "cal_false_pairs": 0,
+   "cal_families": "walsh|walsh|local"
+  },
+  {
+   "seed": 304,
+   "raw_recall": 1.0,
+   "cal_recall": 1.0,
+   "raw_false_pairs": 0,
+   "cal_false_pairs": 0,
+   "cal_families": "walsh|walsh|local"
+  },
+  {
+   "seed": 305,
+   "raw_recall": 1.0,
+   "cal_recall": 1.0,
+   "raw_false_pairs": 0,
+   "cal_false_pairs": 0,
+   "cal_families": "walsh|walsh|local"
+  },
+  {
+   "seed": 306,
+   "raw_recall": 1.0,
+   "cal_recall": 1.0,
+   "raw_false_pairs": 1,
+   "cal_false_pairs": 0,
+   "cal_families": "walsh|walsh|local"
+  },
+  {
+   "seed": 307,
+   "raw_recall": 1.0,
+   "cal_recall": 1.0,
+   "raw_false_pairs": 1,
+   "cal_false_pairs": 0,
+   "cal_families": "walsh|walsh|local"
+  },
+  {
+   "seed": 308,
+   "raw_recall": 1.0,
+   "cal_recall": 1.0,
+   "raw_false_pairs": 0,
+   "cal_false_pairs": 0,
+   "cal_families": "walsh|walsh|local"
+  },
+  {
+   "seed": 309,
+   "raw_recall": 1.0,
+   "cal_recall": 1.0,
+   "raw_false_pairs": 0,
+   "cal_false_pairs": 0,
+   "cal_families": "walsh|walsh|walsh"
+  },
+  {
+   "seed": 310,
+   "raw_recall": 1.0,
+   "cal_recall": 1.0,
+   "raw_false_pairs": 1,
+   "cal_false_pairs": 0,
+   "cal_families": "walsh|walsh|local"
+  },
+  {
+   "seed": 311,
+   "raw_recall": 1.0,
+   "cal_recall": 1.0,
+   "raw_false_pairs": 1,
+   "cal_false_pairs": 0,
+   "cal_families": "walsh|walsh|local"
+  }
+ ]
+}

@@ -1,0 +1,1144 @@
+{
+ "manifest_version": "srrg-A5-1",
+ "created_utc": "2026-12-11T17:15:06Z",
+ "rules": {
+  "n_train_max": 10000,
+  "d_eff_max": 64,
+  "d_eff_definition": "non-constant numeric non-target features (ignore/row-id excluded); nominal features recorded but not counted (core is numeric-only)",
+  "sort": "OpenML task ID ascending",
+  "n_dev": 3,
+  "n_locked_max": 10,
+  "min_locked_for_inference": 5,
+  "supplement": "OpenML-CTR23 same rule, ascending task ID, skip same-name or >=50% row overlap with an already selected dataset",
+  "splits": "official repeat 0 3-fold if available else 3-fold seeded split (seed 0)",
+  "prefilter_n_instances": 15100,
+  "no_scores_used": true
+ },
+ "sources": {
+  "tabarena": {
+   "study_id": 457,
+   "alias": "tabarena-v0.1",
+   "name": "TabArena-v0.1 Suite",
+   "status": "in_preparation",
+   "creation_date": "2025-05-20T12:21:44",
+   "n_tasks": 51,
+   "task_ids_sha256": "ba3e1d00f5e5b82bbd9f25cf524c8af70ba47f522cbf32f7e1409b6d78ff27fd",
+   "url": "https://www.openml.org/api/v1/json/study/457"
+  },
+  "ctr23": {
+   "study_id": 353,
+   "alias": "8f0ea660163b436bbd4abd49665c7b1d",
+   "name": "OpenML-CTR23 - A curated tabular regression benchmarking suite",
+   "status": "active",
+   "creation_date": "2023-05-31T16:39:49",
+   "n_tasks": 35,
+   "task_ids_sha256": "153da1f0d1e688020218656c8f9455b264317d4d05708e243b736cc4c169ec60",
+   "url": "https://www.openml.org/api/v1/json/study/353"
+  },
+  "tabarena_github": {
+   "repo": "autogluon/tabarena",
+   "commit": "54351caf9dde531c3fe1a5f792969c80705ec93b",
+   "metadata_files_found": [
+    "packages/tabarena/src/tabarena/benchmark/task/metadata/data/curated_tabarena_dataset_metadata.csv",
+    "packages/tabarena/src/tabarena/benchmark/task/metadata/sources/data/BeyondArena_tasks_metadata.csv",
+    "packages/tabarena/src/tabarena/benchmark/task/metadata/sources/data/TabArena-v0.1_tasks_metadata.csv"
+   ],
+   "files_checked": {
+    "packages/tabarena/src/tabarena/benchmark/task/metadata/data/curated_tabarena_dataset_metadata.csv": {
+     "sha256": "b45fa1f33e7fdf992326fb638b146939d1aab09a21ecfb6af5093b0805387b2a",
+     "regression_task_ids_present": [
+      363612,
+      363615,
+      363625,
+      363631,
+      363672,
+      363675,
+      363678,
+      363686,
+      363693,
+      363697,
+      363698,
+      363705,
+      363708
+     ]
+    },
+    "packages/tabarena/src/tabarena/benchmark/task/metadata/sources/data/BeyondArena_tasks_metadata.csv": {
+     "sha256": "5158cfa427771ee76302e764aafc649aabdc675aabc21dd65a93dafb265c1208",
+     "regression_task_ids_present": []
+    },
+    "packages/tabarena/src/tabarena/benchmark/task/metadata/sources/data/TabArena-v0.1_tasks_metadata.csv": {
+     "sha256": "856b1b73ee64d11567b965c85adb5faeadd4ad4bec346f3fe6fb8a428ee968e7",
+     "regression_task_ids_present": [
+      363612,
+      363615,
+      363625,
+      363631,
+      363672,
+      363675,
+      363678,
+      363686,
+      363693,
+      363697,
+      363698,
+      363705,
+      363708
+     ]
+    }
+   },
+   "status": "ok"
+  }
+ },
+ "dev": [
+  {
+   "task_id": 363612,
+   "source": "tabarena-v0.1",
+   "dataset_id": 46904,
+   "name": "airfoil_self_noise",
+   "dataset_version": "9",
+   "version_label": "tabular-ml-iid-study-0.0.1",
+   "md5": "0737b5bf94931984f808b9149fcbb3cd",
+   "md5_verified": true,
+   "arff_sha256": "38da59c50f06bb5ece9c368d4bca1a29778255e94132c9bf04a3dfdb21123d94",
+   "arff_url": "https://www.openml.org/data/v1/download/22125215",
+   "licence": "CC BY 4.0",
+   "target": "scaled-sound-pressure",
+   "estimation_procedure_id": 32,
+   "official_folds": "3",
+   "official_repeats": "10",
+   "split_kind": "official_repeat0_3fold",
+   "split_source": {
+    "url": "https://www.openml.org/api_splits/get/363612/Task_363612_splits.arff",
+    "sha256_file": "266eb71df63f999f5eb67967aa347932d51dba412e2a7930f09c1233829a450a",
+    "repeat": 0
+   },
+   "split_sha256": "5f932b437b9c905f72dfb26a7c62528693a4e682c27c05fe93966e7601b260bd",
+   "n": 1503,
+   "n_train_per_fold": [
+    1002,
+    1002,
+    1002
+   ],
+   "n_test_per_fold": [
+    501,
+    501,
+    501
+   ],
+   "d_eff": 4,
+   "numeric_features_used": [
+    "frequency",
+    "chord-length",
+    "free-stream-velocity",
+    "suction-side-displacement-thickness"
+   ],
+   "constant_numeric_dropped": [],
+   "nominal_features": [
+    "attack-angle"
+   ],
+   "has_categorical": true,
+   "onehot_dim_nominal": 26,
+   "n_missing_numeric": 0,
+   "excluded_columns_ignore_or_rowid": [],
+   "dup_test_rows_in_train_frac": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "split_issues": [],
+   "eligible": true,
+   "ineligible_reasons": [],
+   "max_row_overlap_with_selected": 0.0,
+   "role": "dev"
+  },
+  {
+   "task_id": 363615,
+   "source": "tabarena-v0.1",
+   "dataset_id": 46907,
+   "name": "Another-Dataset-on-used-Fiat-500",
+   "dataset_version": "1",
+   "version_label": "tabular-ml-iid-study-0.0.1",
+   "md5": "b183f5dc9f223aa90af338beed7d2e08",
+   "md5_verified": true,
+   "arff_sha256": "0302b2efcdb5cb359c2cdec34c4630264f26857599fbbe19082fe349b863783b",
+   "arff_url": "https://www.openml.org/data/v1/download/22125218",
+   "licence": "CC0: Public Domain",
+   "target": "price",
+   "estimation_procedure_id": 32,
+   "official_folds": "3",
+   "official_repeats": "10",
+   "split_kind": "official_repeat0_3fold",
+   "split_source": {
+    "url": "https://www.openml.org/api_splits/get/363615/Task_363615_splits.arff",
+    "sha256_file": "b32663476ec1c81af3acd74ca0a7da597d660ad28cbabb14a12dbaeeeed86539",
+    "repeat": 0
+   },
+   "split_sha256": "5d158107999c5ed3e1764b71ef0da77096ae9290a7c36dbffa235b657cbae0a0",
+   "n": 1538,
+   "n_train_per_fold": [
+    1025,
+    1025,
+    1026
+   ],
+   "n_test_per_fold": [
+    513,
+    513,
+    512
+   ],
+   "d_eff": 6,
+   "numeric_features_used": [
+    "engine_power",
+    "age_in_days",
+    "km",
+    "previous_owners",
+    "lat",
+    "lon"
+   ],
+   "constant_numeric_dropped": [],
+   "nominal_features": [
+    "model"
+   ],
+   "has_categorical": true,
+   "onehot_dim_nominal": 2,
+   "n_missing_numeric": 0,
+   "excluded_columns_ignore_or_rowid": [],
+   "dup_test_rows_in_train_frac": [
+    0.015594541910331383,
+    0.009746588693957114,
+    0.01953125
+   ],
+   "split_issues": [],
+   "eligible": true,
+   "ineligible_reasons": [],
+   "max_row_overlap_with_selected": 0.0,
+   "role": "dev"
+  },
+  {
+   "task_id": 363625,
+   "source": "tabarena-v0.1",
+   "dataset_id": 46917,
+   "name": "concrete_compressive_strength",
+   "dataset_version": "8",
+   "version_label": "tabular-ml-iid-study-0.0.1",
+   "md5": "e90e5ac58ffc1c8f814d46ccf67f6fb9",
+   "md5_verified": true,
+   "arff_sha256": "f07503a36aa142c53a9cdee05208bf6daf3d620adc2e1f4b10732f82c9bcceea",
+   "arff_url": "https://www.openml.org/data/v1/download/22125228",
+   "licence": "CC BY 4.0",
+   "target": "ConcreteCompressiveStrength",
+   "estimation_procedure_id": 32,
+   "official_folds": "3",
+   "official_repeats": "10",
+   "split_kind": "official_repeat0_3fold",
+   "split_source": {
+    "url": "https://www.openml.org/api_splits/get/363625/Task_363625_splits.arff",
+    "sha256_file": "3f3a17de4d19bade7466313cd803f7a0f6c750dc9d54e4e77d183846b4b70a0f",
+    "repeat": 0
+   },
+   "split_sha256": "a0bf3424c1d48df15577827bb27b405d39490154c08041329d7db0c7e5f7166d",
+   "n": 1030,
+   "n_train_per_fold": [
+    686,
+    687,
+    687
+   ],
+   "n_test_per_fold": [
+    344,
+    343,
+    343
+   ],
+   "d_eff": 8,
+   "numeric_features_used": [
+    "Cement",
+    "BlastFurnaceSlag",
+    "FlyAsh",
+    "Water",
+    "Superplasticizer",
+    "CoarseAggregate",
+    "FineAggregate",
+    "Age"
+   ],
+   "constant_numeric_dropped": [],
+   "nominal_features": [],
+   "has_categorical": false,
+   "onehot_dim_nominal": 0,
+   "n_missing_numeric": 0,
+   "excluded_columns_ignore_or_rowid": [],
+   "dup_test_rows_in_train_frac": [
+    0.0377906976744186,
+    0.052478134110787174,
+    0.06705539358600583
+   ],
+   "split_issues": [],
+   "eligible": true,
+   "ineligible_reasons": [],
+   "max_row_overlap_with_selected": 0.0,
+   "role": "dev"
+  }
+ ],
+ "locked": [
+  {
+   "task_id": 363675,
+   "source": "tabarena-v0.1",
+   "dataset_id": 46931,
+   "name": "healthcare_insurance_expenses",
+   "dataset_version": "1",
+   "version_label": "tabular-ml-iid-study-0.0.1",
+   "md5": "4541ab346c53b8352f0d3b918f28693f",
+   "md5_verified": true,
+   "arff_sha256": "965d110f8c9a4b22ff49e7faf8d6705898517e6c2f01428654f0c5c7c6781306",
+   "arff_url": "https://www.openml.org/data/v1/download/22125242",
+   "licence": "Database Contents License (DbCL) v1.0",
+   "target": "charges",
+   "estimation_procedure_id": 32,
+   "official_folds": "3",
+   "official_repeats": "10",
+   "split_kind": "official_repeat0_3fold",
+   "split_source": {
+    "url": "https://www.openml.org/api_splits/get/363675/Task_363675_splits.arff",
+    "sha256_file": "494617797a4398f3051f302e9f690df8fb4b349b48958c4d417eda15414fd88b",
+    "repeat": 0
+   },
+   "split_sha256": "beabc4d168777ad4630b01ef4cb8b2818a7676ea64f725c43e0160a054577136",
+   "n": 1338,
+   "n_train_per_fold": [
+    892,
+    892,
+    892
+   ],
+   "n_test_per_fold": [
+    446,
+    446,
+    446
+   ],
+   "d_eff": 3,
+   "numeric_features_used": [
+    "age",
+    "bmi",
+    "children"
+   ],
+   "constant_numeric_dropped": [],
+   "nominal_features": [
+    "sex",
+    "smoker",
+    "region"
+   ],
+   "has_categorical": true,
+   "onehot_dim_nominal": 5,
+   "n_missing_numeric": 0,
+   "excluded_columns_ignore_or_rowid": [],
+   "dup_test_rows_in_train_frac": [
+    0.004484304932735426,
+    0.004484304932735426,
+    0.0
+   ],
+   "split_issues": [],
+   "eligible": true,
+   "ineligible_reasons": [],
+   "max_row_overlap_with_selected": 0.0,
+   "role": "locked"
+  },
+  {
+   "task_id": 363686,
+   "source": "tabarena-v0.1",
+   "dataset_id": 46942,
+   "name": "miami_housing",
+   "dataset_version": "3",
+   "version_label": "tabular-ml-iid-study-0.0.1",
+   "md5": "d36a5908e7df91e0c902ffa1e389472e",
+   "md5_verified": true,
+   "arff_sha256": "987865f813e493f32bcc21a5891b5f4830d632f409487247c74bb7ca40e34096",
+   "arff_url": "https://www.openml.org/data/v1/download/22125253",
+   "licence": "CC BY-NC-SA",
+   "target": "SALE_PRC",
+   "estimation_procedure_id": 32,
+   "official_folds": "3",
+   "official_repeats": "10",
+   "split_kind": "official_repeat0_3fold",
+   "split_source": {
+    "url": "https://www.openml.org/api_splits/get/363686/Task_363686_splits.arff",
+    "sha256_file": "ff6cf25f064b9c28fdfca54243668af27463a0f4599bf706312a3c341f7fd7d1",
+    "repeat": 0
+   },
+   "split_sha256": "9b5c7f6f84aaa4718b0f0479bd3a21e8546e98e04f1b2dd50c25169884f8d2db",
+   "n": 13776,
+   "n_train_per_fold": [
+    9184,
+    9184,
+    9184
+   ],
+   "n_test_per_fold": [
+    4592,
+    4592,
+    4592
+   ],
+   "d_eff": 14,
+   "numeric_features_used": [
+    "LATITUDE",
+    "LONGITUDE",
+    "LND_SQFOOT",
+    "TOT_LVG_AREA",
+    "SPEC_FEAT_VAL",
+    "RAIL_DIST",
+    "OCEAN_DIST",
+    "WATER_DIST",
+    "CNTR_DIST",
+    "SUBCNTR_DI",
+    "HWY_DIST",
+    "age",
+    "month_sold",
+    "structure_quality"
+   ],
+   "constant_numeric_dropped": [],
+   "nominal_features": [
+    "avno60plus"
+   ],
+   "has_categorical": true,
+   "onehot_dim_nominal": 1,
+   "n_missing_numeric": 0,
+   "excluded_columns_ignore_or_rowid": [],
+   "dup_test_rows_in_train_frac": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "split_issues": [],
+   "eligible": true,
+   "ineligible_reasons": [],
+   "max_row_overlap_with_selected": 0.0,
+   "role": "locked"
+  },
+  {
+   "task_id": 363698,
+   "source": "tabarena-v0.1",
+   "dataset_id": 46954,
+   "name": "QSAR_fish_toxicity",
+   "dataset_version": "8",
+   "version_label": "tabular-ml-iid-study-0.0.1",
+   "md5": "bb9c18d28748120f7c115f80dcd376bb",
+   "md5_verified": true,
+   "arff_sha256": "f5d7cb8ac2dd189b979378b59276c4e5068acec74a21d27c075a4414190096a5",
+   "arff_url": "https://www.openml.org/data/v1/download/22125265",
+   "licence": "CC BY 4.0",
+   "target": "LC50",
+   "estimation_procedure_id": 32,
+   "official_folds": "3",
+   "official_repeats": "10",
+   "split_kind": "official_repeat0_3fold",
+   "split_source": {
+    "url": "https://www.openml.org/api_splits/get/363698/Task_363698_splits.arff",
+    "sha256_file": "19be9685c74a063bd93423cf5dd5f5ef8243bb1965de6c6c56694dbaa9f4a0ed",
+    "repeat": 0
+   },
+   "split_sha256": "24e59504c87147bced9dbfcae393e4f437343ea0dbd5b9e346a24dffb22bb215",
+   "n": 907,
+   "n_train_per_fold": [
+    604,
+    605,
+    605
+   ],
+   "n_test_per_fold": [
+    303,
+    302,
+    302
+   ],
+   "d_eff": 6,
+   "numeric_features_used": [
+    "CIC0",
+    "SM1_Dz(Z)",
+    "GATS1i",
+    "NdsCH",
+    "NdssC",
+    "MLOGP"
+   ],
+   "constant_numeric_dropped": [],
+   "nominal_features": [],
+   "has_categorical": false,
+   "onehot_dim_nominal": 0,
+   "n_missing_numeric": 0,
+   "excluded_columns_ignore_or_rowid": [],
+   "dup_test_rows_in_train_frac": [
+    0.19801980198019803,
+    0.17880794701986755,
+    0.23841059602649006
+   ],
+   "split_issues": [],
+   "eligible": true,
+   "ineligible_reasons": [],
+   "max_row_overlap_with_selected": 0.0,
+   "role": "locked"
+  },
+  {
+   "task_id": 363708,
+   "source": "tabarena-v0.1",
+   "dataset_id": 46964,
+   "name": "wine_quality",
+   "dataset_version": "7",
+   "version_label": "tabular-ml-iid-study-0.0.1",
+   "md5": "7af23c20b22ff40a143cf47a0cd7027f",
+   "md5_verified": true,
+   "arff_sha256": "84076cebcb9229a7ef1a9b37693c92ac80cb39d384725b6cbf18123c7932289f",
+   "arff_url": "https://www.openml.org/data/v1/download/22125275",
+   "licence": "CC BY 4.0",
+   "target": "median_wine_quality",
+   "estimation_procedure_id": 32,
+   "official_folds": "3",
+   "official_repeats": "10",
+   "split_kind": "official_repeat0_3fold",
+   "split_source": {
+    "url": "https://www.openml.org/api_splits/get/363708/Task_363708_splits.arff",
+    "sha256_file": "a8d15a50fd2a7cfaf13bbe54ee2f91211a3a1406d9afb4e6642df68243250c15",
+    "repeat": 0
+   },
+   "split_sha256": "e6ec67e3c308c5d9efef91ef1ad09569a2ab39583c509c44dd7cd8baa345536f",
+   "n": 6497,
+   "n_train_per_fold": [
+    4331,
+    4331,
+    4332
+   ],
+   "n_test_per_fold": [
+    2166,
+    2166,
+    2165
+   ],
+   "d_eff": 11,
+   "numeric_features_used": [
+    "fixed_acidity",
+    "volatile_acidity",
+    "citric_acid",
+    "residual_sugar",
+    "chlorides",
+    "free_sulfur_dioxide",
+    "total_sulfur_dioxide",
+    "density",
+    "pH",
+    "sulphates",
+    "alcohol"
+   ],
+   "constant_numeric_dropped": [],
+   "nominal_features": [
+    "wine_color"
+   ],
+   "has_categorical": true,
+   "onehot_dim_nominal": 1,
+   "n_missing_numeric": 0,
+   "excluded_columns_ignore_or_rowid": [],
+   "dup_test_rows_in_train_frac": [
+    0.247460757156048,
+    0.23684210526315788,
+    0.24295612009237874
+   ],
+   "split_issues": [],
+   "eligible": true,
+   "ineligible_reasons": [],
+   "max_row_overlap_with_selected": 0.0,
+   "role": "locked"
+  },
+  {
+   "task_id": 361234,
+   "source": "openml-ctr23",
+   "dataset_id": 44956,
+   "name": "abalone",
+   "dataset_version": "15",
+   "version_label": null,
+   "md5": "81f6d8b4dce14710077ab88389254d83",
+   "md5_verified": true,
+   "arff_sha256": "148af233543e257b41b2ad79b4c3a22116be68d8f7a177a1bd108ce94402c8f4",
+   "arff_url": "https://www.openml.org/data/v1/download/22111820",
+   "licence": "CC BY 4.0",
+   "target": "rings",
+   "estimation_procedure_id": 7,
+   "official_folds": "10",
+   "official_repeats": "1",
+   "split_kind": "seeded_3fold",
+   "split_source": {
+    "seed": 0,
+    "method": "numpy default_rng(0).permutation -> array_split into 3"
+   },
+   "split_sha256": "b7e6e8b6d8df9b137495ddfd4b44622fdb40742a6c9eb6fe6779fac274f07895",
+   "n": 4177,
+   "n_train_per_fold": [
+    2784,
+    2785,
+    2785
+   ],
+   "n_test_per_fold": [
+    1393,
+    1392,
+    1392
+   ],
+   "d_eff": 7,
+   "numeric_features_used": [
+    "length",
+    "diameter",
+    "height",
+    "whole_weight",
+    "shucked_weight",
+    "cisvera_weight",
+    "shell_weight"
+   ],
+   "constant_numeric_dropped": [],
+   "nominal_features": [
+    "sex"
+   ],
+   "has_categorical": true,
+   "onehot_dim_nominal": 2,
+   "n_missing_numeric": 0,
+   "excluded_columns_ignore_or_rowid": [],
+   "dup_test_rows_in_train_frac": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "split_issues": [],
+   "eligible": true,
+   "ineligible_reasons": [],
+   "max_row_overlap_with_selected": 0.0,
+   "role": "locked"
+  },
+  {
+   "task_id": 361236,
+   "source": "openml-ctr23",
+   "dataset_id": 44958,
+   "name": "auction_verification",
+   "dataset_version": "7",
+   "version_label": null,
+   "md5": "fee9a1bd5d59943c9a83508a401821c8",
+   "md5_verified": true,
+   "arff_sha256": "f0dcaf7165b3235a6031395f2068bb7833bfbeb32c263713cf8834bd679a4d97",
+   "arff_url": "https://www.openml.org/data/v1/download/22111822",
+   "licence": "CC BY 4.0",
+   "target": "verification.time",
+   "estimation_procedure_id": 7,
+   "official_folds": "10",
+   "official_repeats": "1",
+   "split_kind": "seeded_3fold",
+   "split_source": {
+    "seed": 0,
+    "method": "numpy default_rng(0).permutation -> array_split into 3"
+   },
+   "split_sha256": "e9d18f26e57c6b890ca658f5d8fc4e088e15f9e1a59d2f914da1e4c1d6f3ef60",
+   "n": 2043,
+   "n_train_per_fold": [
+    1362,
+    1362,
+    1362
+   ],
+   "n_test_per_fold": [
+    681,
+    681,
+    681
+   ],
+   "d_eff": 5,
+   "numeric_features_used": [
+    "process.b1.capacity",
+    "process.b2.capacity",
+    "process.b3.capacity",
+    "process.b4.capacity",
+    "property.price"
+   ],
+   "constant_numeric_dropped": [],
+   "nominal_features": [
+    "property.product",
+    "property.winner"
+   ],
+   "has_categorical": true,
+   "onehot_dim_nominal": 9,
+   "n_missing_numeric": 0,
+   "excluded_columns_ignore_or_rowid": [
+    "verification.result"
+   ],
+   "dup_test_rows_in_train_frac": [
+    0.2555066079295154,
+    0.26284875183553597,
+    0.28928046989721
+   ],
+   "split_issues": [],
+   "eligible": true,
+   "ineligible_reasons": [],
+   "max_row_overlap_with_selected": 0.0,
+   "role": "locked"
+  },
+  {
+   "task_id": 361244,
+   "source": "openml-ctr23",
+   "dataset_id": 44966,
+   "name": "solar_flare",
+   "dataset_version": "7",
+   "version_label": null,
+   "md5": "f8b0a7c961d3329e1bcea52c724bd724",
+   "md5_verified": true,
+   "arff_sha256": "34f377d0c949b0a35e7b6ce5fd9854f4154842dd03e46d24cfcebe2d5c267794",
+   "arff_url": "https://www.openml.org/data/v1/download/22111830",
+   "licence": "CC BY 4.0",
+   "target": "c_class_flares",
+   "estimation_procedure_id": 7,
+   "official_folds": "10",
+   "official_repeats": "1",
+   "split_kind": "seeded_3fold",
+   "split_source": {
+    "seed": 0,
+    "method": "numpy default_rng(0).permutation -> array_split into 3"
+   },
+   "split_sha256": "e88ee2592e8908c2b7338f06d82bea9930b46df2d5320b4afb09c5830fc957fc",
+   "n": 1066,
+   "n_train_per_fold": [
+    710,
+    711,
+    711
+   ],
+   "n_test_per_fold": [
+    356,
+    355,
+    355
+   ],
+   "d_eff": 1,
+   "numeric_features_used": [
+    "evolution"
+   ],
+   "constant_numeric_dropped": [
+    "area_largest"
+   ],
+   "nominal_features": [
+    "class",
+    "largest_spot_size",
+    "spot_distribution",
+    "activity",
+    "previous_activity",
+    "complex",
+    "complex_path",
+    "area"
+   ],
+   "has_categorical": true,
+   "onehot_dim_nominal": 19,
+   "n_missing_numeric": 0,
+   "excluded_columns_ignore_or_rowid": [
+    "m_class_flares",
+    "x_class_flares"
+   ],
+   "dup_test_rows_in_train_frac": [
+    0.8735955056179775,
+    0.8845070422535212,
+    0.8676056338028169
+   ],
+   "split_issues": [],
+   "eligible": true,
+   "ineligible_reasons": [],
+   "max_row_overlap_with_selected": 0.0,
+   "role": "locked"
+  },
+  {
+   "task_id": 361247,
+   "source": "openml-ctr23",
+   "dataset_id": 44969,
+   "name": "naval_propulsion_plant",
+   "dataset_version": "7",
+   "version_label": null,
+   "md5": "27484a3481ad60205656f6b6b191996b",
+   "md5_verified": true,
+   "arff_sha256": "566a503cb6bcd1166f79346cadef9101a4be46573471b80158a6419fd0deea58",
+   "arff_url": "https://www.openml.org/data/v1/download/22111833",
+   "licence": "CC BY 4.0",
+   "target": "gt_compressor_decay_state_coefficient",
+   "estimation_procedure_id": 7,
+   "official_folds": "10",
+   "official_repeats": "1",
+   "split_kind": "seeded_3fold",
+   "split_source": {
+    "seed": 0,
+    "method": "numpy default_rng(0).permutation -> array_split into 3"
+   },
+   "split_sha256": "6d6e0802daebaa738f00238a4a5e3fae4ccdc2825789310183f2959bc397c73b",
+   "n": 11934,
+   "n_train_per_fold": [
+    7956,
+    7956,
+    7956
+   ],
+   "n_test_per_fold": [
+    3978,
+    3978,
+    3978
+   ],
+   "d_eff": 14,
+   "numeric_features_used": [
+    "lever_position",
+    "ship_speed",
+    "gas_turbine_shaft_torque",
+    "gas_turbine_rate_of_revolutions",
+    "gas_generator_rate_of_revolutions",
+    "starboard_propeller_torque",
+    "port_propeller_torque",
+    "hp_turbine_exit_temperature",
+    "gt_compressor_outlet_air_temperature",
+    "hp_turbine_exit_pressure",
+    "gt_compressor_outlet_air_pressure",
+    "gas_turbine_exhaust_gas_pressure",
+    "turbine_injecton_control",
+    "fuel_flow"
+   ],
+   "constant_numeric_dropped": [],
+   "nominal_features": [],
+   "has_categorical": false,
+   "onehot_dim_nominal": 0,
+   "n_missing_numeric": 0,
+   "excluded_columns_ignore_or_rowid": [
+    "gt_turbine_decay_state_coefficient"
+   ],
+   "dup_test_rows_in_train_frac": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "split_issues": [],
+   "eligible": true,
+   "ineligible_reasons": [],
+   "max_row_overlap_with_selected": 0.0,
+   "role": "locked"
+  },
+  {
+   "task_id": 361251,
+   "source": "openml-ctr23",
+   "dataset_id": 44973,
+   "name": "grid_stability",
+   "dataset_version": "7",
+   "version_label": null,
+   "md5": "00e8b2c1d077474945d1604a6196c496",
+   "md5_verified": true,
+   "arff_sha256": "3e3e746b09ed94fac41732fe72912302c0b0a7b9ac683abf0db721299007d6a4",
+   "arff_url": "https://www.openml.org/data/v1/download/22111837",
+   "licence": "CC BY 4.0",
+   "target": "stab",
+   "estimation_procedure_id": 7,
+   "official_folds": "10",
+   "official_repeats": "1",
+   "split_kind": "seeded_3fold",
+   "split_source": {
+    "seed": 0,
+    "method": "numpy default_rng(0).permutation -> array_split into 3"
+   },
+   "split_sha256": "3a2a0d13e4271dc293a2db70d0f192a2cd86bd770a43fed6d9222cf7abbdf674",
+   "n": 10000,
+   "n_train_per_fold": [
+    6666,
+    6667,
+    6667
+   ],
+   "n_test_per_fold": [
+    3334,
+    3333,
+    3333
+   ],
+   "d_eff": 12,
+   "numeric_features_used": [
+    "tau1",
+    "tau2",
+    "tau3",
+    "tau4",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "g1",
+    "g2",
+    "g3",
+    "g4"
+   ],
+   "constant_numeric_dropped": [],
+   "nominal_features": [],
+   "has_categorical": false,
+   "onehot_dim_nominal": 0,
+   "n_missing_numeric": 0,
+   "excluded_columns_ignore_or_rowid": [
+    "stabf"
+   ],
+   "dup_test_rows_in_train_frac": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "split_issues": [],
+   "eligible": true,
+   "ineligible_reasons": [],
+   "max_row_overlap_with_selected": 0.0,
+   "role": "locked"
+  },
+  {
+   "task_id": 361256,
+   "source": "openml-ctr23",
+   "dataset_id": 44978,
+   "name": "cpu_activity",
+   "dataset_version": "6",
+   "version_label": null,
+   "md5": "3e455191b1758673b5bf27cbce427450",
+   "md5_verified": true,
+   "arff_sha256": "ab02dc78a837a939da07fb9d95269b563d4504cb849ede1c4b7b8c02e713ed89",
+   "arff_url": "https://www.openml.org/data/v1/download/22111842",
+   "licence": "Public",
+   "target": "usr",
+   "estimation_procedure_id": 7,
+   "official_folds": "10",
+   "official_repeats": "1",
+   "split_kind": "seeded_3fold",
+   "split_source": {
+    "seed": 0,
+    "method": "numpy default_rng(0).permutation -> array_split into 3"
+   },
+   "split_sha256": "b911d252dd95581f67a40e4a9077ce78412d9f40df13ad85f01270be310b3610",
+   "n": 8192,
+   "n_train_per_fold": [
+    5461,
+    5461,
+    5462
+   ],
+   "n_test_per_fold": [
+    2731,
+    2731,
+    2730
+   ],
+   "d_eff": 21,
+   "numeric_features_used": [
+    "lread",
+    "lwrite",
+    "scall",
+    "sread",
+    "swrite",
+    "fork",
+    "exec",
+    "rchar",
+    "wchar",
+    "pgout",
+    "ppgout",
+    "pgfree",
+    "pgscan",
+    "atch",
+    "pgin",
+    "ppgin",
+    "pflt",
+    "vflt",
+    "runqsz",
+    "freemem",
+    "freeswap"
+   ],
+   "constant_numeric_dropped": [],
+   "nominal_features": [],
+   "has_categorical": false,
+   "onehot_dim_nominal": 0,
+   "n_missing_numeric": 0,
+   "excluded_columns_ignore_or_rowid": [],
+   "dup_test_rows_in_train_frac": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "split_issues": [],
+   "eligible": true,
+   "ineligible_reasons": [],
+   "max_row_overlap_with_selected": 0.0,
+   "role": "locked"
+  }
+ ],
+ "claim_level": "inferential_possible",
+ "selection_core": [
+  {
+   "task_id": 363612,
+   "dataset_id": 46904,
+   "dataset_version": "9",
+   "md5": "0737b5bf94931984f808b9149fcbb3cd",
+   "split_kind": "official_repeat0_3fold",
+   "split_sha256": "5f932b437b9c905f72dfb26a7c62528693a4e682c27c05fe93966e7601b260bd",
+   "role": "dev",
+   "source": "tabarena-v0.1"
+  },
+  {
+   "task_id": 363615,
+   "dataset_id": 46907,
+   "dataset_version": "1",
+   "md5": "b183f5dc9f223aa90af338beed7d2e08",
+   "split_kind": "official_repeat0_3fold",
+   "split_sha256": "5d158107999c5ed3e1764b71ef0da77096ae9290a7c36dbffa235b657cbae0a0",
+   "role": "dev",
+   "source": "tabarena-v0.1"
+  },
+  {
+   "task_id": 363625,
+   "dataset_id": 46917,
+   "dataset_version": "8",
+   "md5": "e90e5ac58ffc1c8f814d46ccf67f6fb9",
+   "split_kind": "official_repeat0_3fold",
+   "split_sha256": "a0bf3424c1d48df15577827bb27b405d39490154c08041329d7db0c7e5f7166d",
+   "role": "dev",
+   "source": "tabarena-v0.1"
+  },
+  {
+   "task_id": 363675,
+   "dataset_id": 46931,
+   "dataset_version": "1",
+   "md5": "4541ab346c53b8352f0d3b918f28693f",
+   "split_kind": "official_repeat0_3fold",
+   "split_sha256": "beabc4d168777ad4630b01ef4cb8b2818a7676ea64f725c43e0160a054577136",
+   "role": "locked",
+   "source": "tabarena-v0.1"
+  },
+  {
+   "task_id": 363686,
+   "dataset_id": 46942,
+   "dataset_version": "3",
+   "md5": "d36a5908e7df91e0c902ffa1e389472e",
+   "split_kind": "official_repeat0_3fold",
+   "split_sha256": "9b5c7f6f84aaa4718b0f0479bd3a21e8546e98e04f1b2dd50c25169884f8d2db",
+   "role": "locked",
+   "source": "tabarena-v0.1"
+  },
+  {
+   "task_id": 363698,
+   "dataset_id": 46954,
+   "dataset_version": "8",
+   "md5": "bb9c18d28748120f7c115f80dcd376bb",
+   "split_kind": "official_repeat0_3fold",
+   "split_sha256": "24e59504c87147bced9dbfcae393e4f437343ea0dbd5b9e346a24dffb22bb215",
+   "role": "locked",
+   "source": "tabarena-v0.1"
+  },
+  {
+   "task_id": 363708,
+   "dataset_id": 46964,
+   "dataset_version": "7",
+   "md5": "7af23c20b22ff40a143cf47a0cd7027f",
+   "split_kind": "official_repeat0_3fold",
+   "split_sha256": "e6ec67e3c308c5d9efef91ef1ad09569a2ab39583c509c44dd7cd8baa345536f",
+   "role": "locked",
+   "source": "tabarena-v0.1"
+  },
+  {
+   "task_id": 361234,
+   "dataset_id": 44956,
+   "dataset_version": "15",
+   "md5": "81f6d8b4dce14710077ab88389254d83",
+   "split_kind": "seeded_3fold",
+   "split_sha256": "b7e6e8b6d8df9b137495ddfd4b44622fdb40742a6c9eb6fe6779fac274f07895",
+   "role": "locked",
+   "source": "openml-ctr23"
+  },
+  {
+   "task_id": 361236,
+   "dataset_id": 44958,
+   "dataset_version": "7",
+   "md5": "fee9a1bd5d59943c9a83508a401821c8",
+   "split_kind": "seeded_3fold",
+   "split_sha256": "e9d18f26e57c6b890ca658f5d8fc4e088e15f9e1a59d2f914da1e4c1d6f3ef60",
+   "role": "locked",
+   "source": "openml-ctr23"
+  },
+  {
+   "task_id": 361244,
+   "dataset_id": 44966,
+   "dataset_version": "7",
+   "md5": "f8b0a7c961d3329e1bcea52c724bd724",
+   "split_kind": "seeded_3fold",
+   "split_sha256": "e88ee2592e8908c2b7338f06d82bea9930b46df2d5320b4afb09c5830fc957fc",
+   "role": "locked",
+   "source": "openml-ctr23"
+  },
+  {
+   "task_id": 361247,
+   "dataset_id": 44969,
+   "dataset_version": "7",
+   "md5": "27484a3481ad60205656f6b6b191996b",
+   "split_kind": "seeded_3fold",
+   "split_sha256": "6d6e0802daebaa738f00238a4a5e3fae4ccdc2825789310183f2959bc397c73b",
+   "role": "locked",
+   "source": "openml-ctr23"
+  },
+  {
+   "task_id": 361251,
+   "dataset_id": 44973,
+   "dataset_version": "7",
+   "md5": "00e8b2c1d077474945d1604a6196c496",
+   "split_kind": "seeded_3fold",
+   "split_sha256": "3a2a0d13e4271dc293a2db70d0f192a2cd86bd770a43fed6d9222cf7abbdf674",
+   "role": "locked",
+   "source": "openml-ctr23"
+  },
+  {
+   "task_id": 361256,
+   "dataset_id": 44978,
+   "dataset_version": "6",
+   "md5": "3e455191b1758673b5bf27cbce427450",
+   "split_kind": "seeded_3fold",
+   "split_sha256": "b911d252dd95581f67a40e4a9077ce78412d9f40df13ad85f01270be310b3610",
+   "role": "locked",
+   "source": "openml-ctr23"
+  }
+ ],
+ "manifest_sha256": "18e4338378cf9994a981f078b72e8aa337f3c1f8b9b8a918038bc635ec6dccf8",
+ "baselines": {
+  "pip_xrfm": {
+   "version_requested": "0.4.5",
+   "returncode": 0,
+   "stderr_tail": ""
+  },
+  "versions": {
+   "numpy": "2.1.3",
+   "scipy": "1.16.3",
+   "sklearn": "1.6.1",
+   "catboost": "1.2.10",
+   "xrfm": "0.4.5",
+   "torch": "2.11.0+cpu"
+  },
+  "adapter_smoke": {
+   "catboost": true,
+   "ridge": true,
+   "isotropic_krr": true,
+   "xrfm": true
+  },
+  "adapters": {
+   "catboost": [
+    {},
+    {
+     "depth": 4
+    },
+    {
+     "depth": 8
+    }
+   ],
+   "ridge": [
+    {
+     "alpha": 1.0
+    },
+    {
+     "alpha": 0.01
+    },
+    {
+     "alpha": 0.1
+    },
+    {
+     "alpha": 10.0
+    },
+    {
+     "alpha": 100.0
+    },
+    {
+     "alpha": 1000.0
+    }
+   ],
+   "krr": "srrg_core.KRR (median bandwidth, alpha in {1e-3,1e-1})"
+  }
+ },
+ "immutability_recheck": {
+  "tabarena": true,
+  "ctr23": true,
+  "md5_363612": true,
+  "md5_363615": true,
+  "md5_363625": true,
+  "md5_363675": true,
+  "md5_363686": true,
+  "md5_363698": true,
+  "md5_363708": true,
+  "md5_361234": true,
+  "md5_361236": true,
+  "md5_361244": true,
+  "md5_361247": true,
+  "md5_361251": true,
+  "md5_361256": true
+ }
+}
