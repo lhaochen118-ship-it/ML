@@ -1,0 +1,90 @@
+{
+  "nodes": [
+    "J0",
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "J5",
+    "J6",
+    "J7",
+    "J8"
+  ],
+  "edges": [
+    {
+      "from": "J1",
+      "to": "J2",
+      "condition": "PASS"
+    },
+    {
+      "from": "J0",
+      "to": "J3",
+      "condition": "PASS"
+    },
+    {
+      "from": "J1",
+      "to": "J3",
+      "condition": "PASS"
+    },
+    {
+      "from": "J2",
+      "to": "J3",
+      "condition": "PASS"
+    },
+    {
+      "from": "J2",
+      "to": "J4",
+      "condition": "PASS"
+    },
+    {
+      "from": "J3",
+      "to": "J4",
+      "condition": "PASS"
+    },
+    {
+      "from": "J0",
+      "to": "J5",
+      "condition": "PASS"
+    },
+    {
+      "from": "J3",
+      "to": "J5",
+      "condition": "PASS"
+    },
+    {
+      "from": "J4",
+      "to": "J6",
+      "condition": "PASS"
+    },
+    {
+      "from": "J5",
+      "to": "J6",
+      "condition": "PASS"
+    },
+    {
+      "from": "J3",
+      "to": "J7",
+      "condition": "PASS"
+    },
+    {
+      "from": "J4",
+      "to": "J7",
+      "condition": "PASS"
+    },
+    {
+      "from": "J6",
+      "to": "J8",
+      "condition": "PASS"
+    },
+    {
+      "from": "J7",
+      "to": "J8",
+      "condition": "PASS"
+    }
+  ],
+  "initial": [
+    "J0",
+    "J1"
+  ],
+  "policy": "start when all dependencies PASS; stop descendants on FAIL; J2 single predeclared repair only"
+}

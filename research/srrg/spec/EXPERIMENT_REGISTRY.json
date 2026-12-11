@@ -1,0 +1,147 @@
+{
+  "version": "1.1-selective",
+  "policy": "AND dependencies; gate outcomes must be machine-readable. A2 pass may select cross-only pivot; record name change. No job launched on failed mandatory dependencies. Optional B3 only with profiler trigger. No Cartesian search.",
+  "jobs": [
+    {
+      "id": "A1",
+      "wave": 1,
+      "deps": [],
+      "question": "Cơ chế có đúng về toán học và tái lập được không?",
+      "hyp": "H01–H04",
+      "design": "Chạy pilot.py đúng 4 chế độ × 100 seeds đã có; unit test WLS, H, cross, oracle; thêm HC3 trên cùng dữ liệu. Không chạy lại pilot nếu hash và môi trường khớp; chỉ tái lập một lần độc lập.",
+      "grid": "d=12, n=32 mỗi fold, tau=.03 cố định; không tuning.",
+      "gate": "Sai số identity <1e-9; tái lập số liệu; kiểm chứng oracle không thua về MSE ma trận trong mô hình Gaussian đúng. Nếu sai, sửa trước mọi job phụ thuộc.",
+      "hours": 2,
+      "output": "a1.json"
+    },
+    {
+      "id": "A2",
+      "wave": 1,
+      "deps": [
+        "A1"
+      ],
+      "question": "Căn chỉnh H có giá trị riêng hay chỉ là shrinkage?",
+      "hyp": "H05–H07",
+      "design": "4 chế độ: balanced isotropic; anisotropic; fold covariance xoay 45°; fold covariance xoay 90°. Mỗi chế độ 30 seed mới. So raw ridge, unaligned cross, aligned cross, pooled same H, HC3, oracle. Đo cả target H g và target g thật.",
+      "grid": "d=12, n=32/fold, noise=1; scale=.15 cho 3 chế độ cuối; tau=.03; không quét góc.",
+      "gate": "H: giảm ≥10% median relative matrix error vs unaligned cross trên cả hai chế độ xoay, không tăng true-projector error >2 điểm %. Cross: giảm ≥15% error vs matched raw trong ≥2/3 chế độ anisotropic và có lợi vs HC3 ít nhất một chế độ. Không đạt H thì bỏ H; không đạt Cross thì dừng hướng SRRG, chỉ giữ pooled baseline.",
+      "hours": 3,
+      "output": "a2.json"
+    },
+    {
+      "id": "A3",
+      "wave": 1,
+      "deps": [
+        "A1"
+      ],
+      "question": "Có tín hiệu giả dưới null hoặc lỗi do curvature không?",
+      "hyp": "H09–H11,H15",
+      "design": "Null, smooth sin, oscillatory sin, group-shared errors. 30 seeds/mỗi regime; null dùng 100 seeds để ước lượng activation. Group noise là negative control. Chỉ kiểm tra hai mức curvature, không sweep.",
+      "grid": "n=512,d=16,k=max(64,3d); k2=min(2k,n_fold) chỉ nếu curvature rõ. 19 permutations cho null calibration, 99 chỉ khi confirm.",
+      "gate": "Null fallback ≥90/100; không tuyên bố unbiased nếu group dependence hoặc curvature. Nếu không đạt, sửa guard đúng một vòng rồi dừng.",
+      "hours": 3,
+      "output": "a3.json"
+    },
+    {
+      "id": "A4",
+      "wave": 1,
+      "deps": [
+        "A2",
+        "A3"
+      ],
+      "question": "Lợi ích cơ chế có chuyển sang dự đoán ngoài mẫu?",
+      "hyp": "H13",
+      "design": "4 generators S1–S4, 10 seeds mỗi generator; train/val/test độc lập. Candidate thắng A2, raw local OPG KRR, isotropic KRR, pooled HC3 KRR; CatBoost và ridge là contextual baselines. Chọn candidate bằng validation, không theo test.",
+      "grid": "tau={.03,.3} chỉ nếu giữ H; metric mix eta={0,.75}; KRR alpha={1e-3,1e-1}; bandwidth=median. Tối đa 6 cấu hình theo successive one-factor, không Cartesian.",
+      "gate": "≥5% median RMSE gain vs strongest matched geometry baseline ở S2/S3 gộp; không tăng >2% median ở S1/S4; report mọi seed. Không đạt thì dừng confirm dự đoán.",
+      "hours": 6,
+      "output": "a4.json"
+    },
+    {
+      "id": "A5",
+      "wave": 1,
+      "deps": [],
+      "question": "Benchmark có công bằng và đủ khả năng tái lập?",
+      "hyp": "H14",
+      "design": "Pin TabArena regression manifest; lọc n_train≤10000, numeric d_eff≤64; sort OpenML task ID, lấy 3 dev và tối đa 10 locked tasks còn lại, tối thiểu 5 locked nếu muốn inference. Nếu thiếu, bổ sung OpenML CTR23 bằng quy tắc tương tự trước khi xem điểm. Baseline adapters và hash splits.",
+      "grid": "Không train benchmark ở job này. Mỗi dataset dùng 1 repeat official 3 folds; nếu không có thì 3-fold seeded split.",
+      "gate": "Manifest bất biến, không leakage, baseline có phiên bản; nếu thiếu tasks thì hạ claim xuống exploratory, không chọn dataset theo score.",
+      "hours": 2,
+      "output": "manifest.json"
+    },
+    {
+      "id": "B1",
+      "wave": 2,
+      "deps": [
+        "A2",
+        "A3"
+      ],
+      "question": "Lợi ích thống kê có lặp lại trên seed mới?",
+      "hyp": "H05–H07,H15",
+      "design": "Chỉ candidate thắng A2 và tối đa 3 đối chứng gần nhất (unaligned, raw/HC3, oracle). Lặp đúng 2 regime mục tiêu + 1 negative control, 60 seeds mới/regime; không tuning.",
+      "grid": "Freeze A2; seed 10000..10059; không thử biến thể mới.",
+      "gate": "Paired 95% CI của improvement >0 ở ít nhất 1 regime preregistered, true target không suy giảm đáng kể; nếu không đạt không claim cơ chế mới.",
+      "hours": 4,
+      "output": "b1.json"
+    },
+    {
+      "id": "B2",
+      "wave": 2,
+      "deps": [
+        "A4",
+        "A5"
+      ],
+      "question": "Phương pháp có hữu ích trên dữ liệu thật?",
+      "hyp": "H14",
+      "design": "3 dev tasks × 3 folds; candidate, matched raw/HC3, isotropic KRR, CatBoost, xRFM, MAVE/OPG nếu khả thi; thêm foundation model pinned nếu license/phần cứng phù hợp. Tất cả methods chung split. Chỉ chọn 1 final config trên dev.",
+      "grid": "Tối đa 6 validation configs/method, hoặc default công bố + 2 alternatives nếu phù hợp. Equal trial budget; báo time riêng.",
+      "gate": "Median normalized RMSE gain ≥3% vs strongest matched geometry baseline, không thua CatBoost/xRFM quá 10% median. Không đạt: dừng locked run; báo kết quả âm.",
+      "hours": 10,
+      "output": "b2.json"
+    },
+    {
+      "id": "B3",
+      "wave": 2,
+      "deps": [
+        "A4"
+      ],
+      "question": "Có thể giảm chi phí mà vẫn giữ lợi ích?",
+      "hyp": "H16",
+      "design": "Chỉ nếu profiler cho thấy geometry chiếm >50% wall time hoặc vượt 4GB ở d=128. So full vs rank-32 design-only PCA trên 2 synthetic regimes, n=1024, d=128 và 256, 5 seeds.",
+      "grid": "Rank=32 cố định; không thử 8/16/64 cùng lúc. Không đạt thì giữ full trong phạm vi nhỏ.",
+      "gate": "≥2x speed, RMSE không tăng >2%, không mất signal subspace rõ. Optional; không chặn B2.",
+      "hours": 3,
+      "output": "b3.json",
+      "optional": true
+    },
+    {
+      "id": "C1",
+      "wave": 3,
+      "deps": [
+        "B1",
+        "B2"
+      ],
+      "question": "Claim có đứng vững trên benchmark khóa?",
+      "hyp": "H13,H14",
+      "design": "Freeze model, preprocessing, configs; chạy locked real tasks manifest A5, 3 folds/task. Candidate + strongest matched baseline + CatBoost + xRFM + isotropic KRR; thêm foundation baseline nếu khả thi. Chạy S2/S3 locked 30 seeds mỗi regime. Không sửa sau test.",
+      "grid": "Một cấu hình/method đã khóa; không retune qua test; per-fold inner fit theo protocol.",
+      "gate": "Dataset-level paired bootstrap 95% CI của log RMSE ratio vs matched baseline <0; report wins/ties/losses, CI vs mọi baseline; nếu số task ít thì exploratory. Không claim universal SOTA.",
+      "hours": 16,
+      "output": "c1.json"
+    },
+    {
+      "id": "C2",
+      "wave": 3,
+      "deps": [
+        "C1"
+      ],
+      "question": "Novelty và kết quả có chịu được phản biện?",
+      "hyp": "H01–H16",
+      "design": "Đọc full texts gần nhất; independent rerun 2 tasks chọn trước theo ID; kiểm tra toán, leakage, seed, thời gian, negative cases. Evidence ledger và draft paper.",
+      "grid": "Không thêm sweep. Nếu lỗi nghiêm trọng, invalidates affected jobs, ghi revision trước khi rerun.",
+      "gate": "Claim gắn với evidence; nếu equivalent prior art hoặc không có lợi thế thì không submit như thuật toán mới.",
+      "hours": 4,
+      "output": "claim_ledger.md"
+    }
+  ]
+}

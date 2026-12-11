@@ -1,0 +1,113 @@
+{
+  "nodes": [
+    {
+      "id": "K0",
+      "wave": 1,
+      "requires_pass": []
+    },
+    {
+      "id": "K1",
+      "wave": 1,
+      "requires_pass": []
+    },
+    {
+      "id": "K2",
+      "wave": 1,
+      "requires_pass": [
+        "K1"
+      ]
+    },
+    {
+      "id": "K3",
+      "wave": 1,
+      "requires_pass": [
+        "K0",
+        "K1"
+      ]
+    },
+    {
+      "id": "K4",
+      "wave": 2,
+      "requires_pass": [
+        "K2",
+        "K3"
+      ]
+    },
+    {
+      "id": "K5",
+      "wave": 2,
+      "requires_pass": [
+        "K0",
+        "K2",
+        "K3"
+      ]
+    },
+    {
+      "id": "K6",
+      "wave": 3,
+      "requires_pass": [
+        "K4"
+      ]
+    },
+    {
+      "id": "K7",
+      "wave": 3,
+      "requires_pass": [
+        "K0",
+        "K2",
+        "K3"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "K1",
+      "to": "K2"
+    },
+    {
+      "from": "K0",
+      "to": "K3"
+    },
+    {
+      "from": "K1",
+      "to": "K3"
+    },
+    {
+      "from": "K2",
+      "to": "K4"
+    },
+    {
+      "from": "K3",
+      "to": "K4"
+    },
+    {
+      "from": "K0",
+      "to": "K5"
+    },
+    {
+      "from": "K2",
+      "to": "K5"
+    },
+    {
+      "from": "K3",
+      "to": "K5"
+    },
+    {
+      "from": "K4",
+      "to": "K6"
+    },
+    {
+      "from": "K0",
+      "to": "K7"
+    },
+    {
+      "from": "K2",
+      "to": "K7"
+    },
+    {
+      "from": "K3",
+      "to": "K7"
+    }
+  ],
+  "finalization": "K7 writes final synthesis once K4/K5/K6 are terminal; if dependencies fail, produce negative decision note rather than pretending K7 passed"
+}

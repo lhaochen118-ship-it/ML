@@ -1,0 +1,92 @@
+[
+  {
+    "id": "H01",
+    "claim": "Projection certificate và minimax regret identity đúng khi nhãn thuộc C.",
+    "jobs": "K1/K7",
+    "status": "proved; check numerical"
+  },
+  {
+    "id": "H02",
+    "claim": "Confidence bands phủ realized moments đồng thời khi A đúng.",
+    "jobs": "K3",
+    "status": "proved under IID; test finite sample"
+  },
+  {
+    "id": "H03",
+    "claim": "Forest exact margins nhận diện toàn bộ edge masses; bridge identified.",
+    "jobs": "K1/K2",
+    "status": "proved; sanity check passed"
+  },
+  {
+    "id": "H04",
+    "claim": "Cycle interior cho ambiguity; cut bounds mô tả độ nhạy.",
+    "jobs": "K1/K2",
+    "status": "proved under stated conditions"
+  },
+  {
+    "id": "H05",
+    "claim": "Graph budget selection giảm width so với fixed/random pairs.",
+    "jobs": "K2/K4",
+    "status": "unverified"
+  },
+  {
+    "id": "H06",
+    "claim": "Graph-aware selection tạo lợi ích ngoài max-certificate-only.",
+    "jobs": "K2/K4",
+    "status": "unverified; decisive novelty gate"
+  },
+  {
+    "id": "H07",
+    "claim": "Bridge surrogate xấp xỉ LP width hữu ích khi graph lớn.",
+    "jobs": "K2/K7",
+    "status": "unverified; backlog unless needed"
+  },
+  {
+    "id": "H08",
+    "claim": "Valid coupling shift cho positive Brier gain với useful certificate.",
+    "jobs": "K3/K4/K6",
+    "status": "pilot supported; not real-data validated"
+  },
+  {
+    "id": "H09",
+    "claim": "IID không suy giảm, phần lớn b nằm trong C.",
+    "jobs": "K3",
+    "status": "pilot supported; conditional only"
+  },
+  {
+    "id": "H10",
+    "claim": "Label flip có thể không phát hiện từ unlabeled X.",
+    "jobs": "K3/K5",
+    "status": "pilot supported; impossibility"
+  },
+  {
+    "id": "H11",
+    "claim": "Budget drift rộng giảm gain, sai budget có thể gây harm.",
+    "jobs": "K3/K5",
+    "status": "monotonicity proved; empirical boundary pending"
+  },
+  {
+    "id": "H12",
+    "claim": "Graph-budgeted transferred moments không tương đương LLP/safe SSL.",
+    "jobs": "K0/K7",
+    "status": "unverified"
+  },
+  {
+    "id": "H13",
+    "claim": "Controlled real-world shift hỗ trợ gain trên nhiều anchors.",
+    "jobs": "K4/K6",
+    "status": "unverified"
+  },
+  {
+    "id": "H14",
+    "claim": "Natural shift có source-supported budget hữu ích.",
+    "jobs": "K5/K6",
+    "status": "unverified; conditional scope"
+  },
+  {
+    "id": "H15",
+    "claim": "Đóng góp graph selection đủ sâu cho publication-level method.",
+    "jobs": "K0/K7",
+    "status": "unverified; no-go if equivalence"
+  }
+]

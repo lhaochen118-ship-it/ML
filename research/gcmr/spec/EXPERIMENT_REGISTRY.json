@@ -1,0 +1,208 @@
+{
+  "version": "3.0",
+  "jobs": [
+    {
+      "id": "K0",
+      "wave": 1,
+      "depends": [],
+      "hours": 2,
+      "question": "GCMR có trùng prior art? Có benchmark đủ điều kiện?",
+      "hypotheses": [
+        "H12",
+        "H15"
+      ],
+      "design": "Đọc toàn văn Krijthe & Loog, Farnia & Tse, LLP-DC, CIC, LLP moment matching; lập bảng tương đương; tìm benchmark có group ổn định. Khóa dữ liệu, splits, code commit.",
+      "gate": "Bằng chứng rõ về khoảng trống graph-budgeted transported moments; ít nhất một benchmark có metadata nguồn/đích. Nếu tương đương hoàn toàn, dừng claim thuật toán và pivot.",
+      "outputs": [
+        "prior_art_matrix.md",
+        "benchmark_manifest.json"
+      ],
+      "status": "pending",
+      "execution": "CPU",
+      "on_fail": "mark failed; block dependent jobs requiring PASS; retain logs; no automatic tuning; K7 final report records skipped branches"
+    },
+    {
+      "id": "K1",
+      "wave": 1,
+      "depends": [],
+      "hours": 2,
+      "question": "Các chứng nhận, graph rank và pilot có tái lập chính xác?",
+      "hypotheses": [
+        "H01",
+        "H02",
+        "H03",
+        "H04"
+      ],
+      "design": "Chạy pilot.py, graph_check.py; kiểm thử LP dual, zero support, bất khả thi, nghiệm biên, kiểm tra 100 bài toán nhỏ ngẫu nhiên (unit tests, không tuning).",
+      "gate": "Không vi phạm chứng nhận khi nhãn khả thi (sai số 1e-7); rank/bridge đúng; replay sai số 1e-5; xác nhận solver hoặc fallback.",
+      "outputs": [
+        "unit_tests.json",
+        "replay.csv"
+      ],
+      "status": "pending",
+      "execution": "CPU",
+      "on_fail": "mark failed; block dependent jobs requiring PASS; retain logs; no automatic tuning; K7 final report records skipped branches"
+    },
+    {
+      "id": "K2",
+      "wave": 1,
+      "depends": [
+        "K1"
+      ],
+      "hours": 4,
+      "question": "Đồ thị có tạo ra lợi ích riêng dưới cùng ngân sách moment?",
+      "hypotheses": [
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07"
+      ],
+      "design": "3 cấu trúc support: tree, one-cycle, dense. 4 partition pairs cố định từ source train; chọn 1 pair theo mass-width rồi certificate, so với pair cố định, random đã khóa, max-certificate-only và all-moments (ceiling). 8 seeds, cùng family-wise confidence bands.",
+      "gate": "Tree/cycle lý thuyết đúng; graph-aware selection cải thiện median certificate ít nhất 0.005 hoặc giảm ≥20% ambiguity width cùng certificate so với fixed/random; không thua max-certificate-only trên cả hai tiêu chí. Nếu không, bỏ graph selection, đánh giá lại novelty.",
+      "outputs": [
+        "graph_budget_results.csv",
+        "witness_ablation.json"
+      ],
+      "status": "pending",
+      "execution": "CPU",
+      "on_fail": "mark failed; block dependent jobs requiring PASS; retain logs; no automatic tuning; K7 final report records skipped branches"
+    },
+    {
+      "id": "K3",
+      "wave": 1,
+      "depends": [
+        "K0",
+        "K1"
+      ],
+      "hours": 5,
+      "question": "Chứng nhận hữu ích khi mẫu ít và baseline mạnh? Vi phạm assumption gây hại bao nhiêu?",
+      "hypotheses": [
+        "H02",
+        "H08",
+        "H09",
+        "H10",
+        "H11"
+      ],
+      "design": "2 mức n=1000,12000; 3 chế độ IID, valid coupling shift, violation không nhận diện được; 12 seeds; source smoothed joint, NB, source CatBoost, prior-only repair, one-view, Brier max-entropy và reference projection. CatBoost dùng mặc định + một cấu hình regularized nếu đã đăng ký.",
+      "gate": "Trong valid shift: median certificate ≥0.002 ở ít nhất một mức n; không vi phạm khi nhãn khả thi; IID median degradation ≤0.001. Báo cáo invalid shift riêng; không hứa phát hiện label flip. Nếu không hữu ích, dừng mở rộng.",
+      "outputs": [
+        "finite_sample.csv",
+        "assumption_failure.csv"
+      ],
+      "status": "pending",
+      "execution": "CPU",
+      "on_fail": "mark failed; block dependent jobs requiring PASS; retain logs; no automatic tuning; K7 final report records skipped branches"
+    },
+    {
+      "id": "K4",
+      "wave": 2,
+      "depends": [
+        "K2",
+        "K3"
+      ],
+      "hours": 7,
+      "question": "Kết quả có chuyển sang dữ liệu thật với coupling shift kiểm soát được?",
+      "hypotheses": [
+        "H05",
+        "H06",
+        "H08",
+        "H13"
+      ],
+      "design": "Hai dữ liệu UCI Adult và Bank Marketing; chỉ dùng nhãn đích khi tạo benchmark/evaluate. Tạo shift bằng tái lấy mẫu cell theo nhãn bằng flow giữ nguyên marginal mass của hai partition scores; nguồn/đích tách người. 3 môi trường khóa, 5 seeds, cùng baseline, không tuning đích.",
+      "gate": "Cùng source anchor: Brier giảm ≥2% tương đối ở ít nhất 2/3 môi trường valid trên mỗi dataset hoặc certificate hữu ích với CI paired >0; không degradation có điều kiện. Nếu không, dừng claim hiệu quả thực tế.",
+      "outputs": [
+        "controlled_real.csv",
+        "shift_integrity.json"
+      ],
+      "status": "pending",
+      "execution": "CPU",
+      "on_fail": "mark failed; block dependent jobs requiring PASS; retain logs; no automatic tuning; K7 final report records skipped branches"
+    },
+    {
+      "id": "K5",
+      "wave": 2,
+      "depends": [
+        "K0",
+        "K2",
+        "K3"
+      ],
+      "hours": 6,
+      "question": "Giả định chuyển giao có hợp lý ở shift tự nhiên?",
+      "hypotheses": [
+        "H10",
+        "H11",
+        "H13",
+        "H14"
+      ],
+      "design": "Một benchmark tự nhiên: WILDS CivilComments (nhóm metadata, text scores từ hai encoder cố định) hoặc dữ liệu sensor có domain/time và hai views; chọn trong K0, không chọn theo target performance. Dùng source domains để định budget drift; target labels chỉ dùng sau khóa. 3 split/môi trường, 5 seeds.",
+      "gate": "Nếu moment drift vượt budget, ghi invalid và không claim guarantee. Chỉ giữ benchmark nếu audit nguồn hỗ trợ giả định và có cải thiện có điều kiện; nếu không, giới hạn claim sang controlled shift.",
+      "outputs": [
+        "natural_shift_audit.csv",
+        "locked_protocol.md"
+      ],
+      "status": "pending",
+      "execution": "CPU",
+      "on_fail": "mark failed; block dependent jobs requiring PASS; retain logs; no automatic tuning; K7 final report records skipped branches"
+    },
+    {
+      "id": "K6",
+      "wave": 3,
+      "depends": [
+        "K4"
+      ],
+      "hours": 6,
+      "question": "Kết quả có lặp lại trên seed/dataset khóa không?",
+      "hypotheses": [
+        "H06",
+        "H08",
+        "H13",
+        "H14"
+      ],
+      "design": "Một dataset độc lập chọn trong K0 (UCI Default of Credit Card Clients; kiểm tra cell mass trước khi khóa). 10 seeds khóa mới; thêm locked replay trên hai datasets. Paired bootstrap theo seed/môi trường, 95% CI; không mở lại tuning.",
+      "gate": "Giữ claim chỉ khi paired CI dương cho improvement chính và không certificate violation khi khả thi; báo cáo rõ risk trên invalid shift. Không ép K5 pass để giữ kết quả controlled.",
+      "outputs": [
+        "locked_results.csv",
+        "confidence_intervals.json"
+      ],
+      "status": "pending",
+      "execution": "CPU",
+      "on_fail": "mark failed; block dependent jobs requiring PASS; retain logs; no automatic tuning; K7 final report records skipped branches"
+    },
+    {
+      "id": "K7",
+      "wave": 3,
+      "depends": [
+        "K0",
+        "K2",
+        "K3"
+      ],
+      "hours": 4,
+      "question": "Có đóng góp lý thuyết/novelty độc lập hay chỉ là ứng dụng projection?",
+      "hypotheses": [
+        "H01",
+        "H03",
+        "H04",
+        "H07",
+        "H12",
+        "H15"
+      ],
+      "design": "Chứng minh cut uncertainty, impossibility và certificate dưới selection; đối chiếu exact equivalence với LLP, safe SSL và DRO; thử counterexample all-moments dominates subset. Tổng hợp báo cáo cuối sau K4/K5/K6 ở trạng thái terminal (pass/fail/skip).",
+      "gate": "Reviewer-grade contribution matrix; nếu graph-budgeted rule không khác prior art hoặc không tạo lợi ích riêng, no-go paper method, báo cáo negative/discovery. Không claim acceptance.",
+      "outputs": [
+        "theory_notes.md",
+        "final_claim_ledger.md"
+      ],
+      "status": "pending",
+      "execution": "CPU",
+      "on_fail": "mark failed; block dependent jobs requiring PASS; retain logs; no automatic tuning; K7 final report records skipped branches"
+    }
+  ],
+  "policy": {
+    "max_configs_per_method_per_dataset": 4,
+    "parameter_grid": "no Cartesian; default + at most one justified distant value",
+    "max_cpu_hours_if_all_run": 36,
+    "gate_rules": "all dependencies must pass; K7 preliminary work starts on dependencies, final synthesis waits terminal outcomes, not necessarily PASS",
+    "no_target_labels_in_fit": true
+  }
+}

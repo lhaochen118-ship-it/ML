@@ -1,0 +1,212 @@
+[
+  {
+    "id": "I01",
+    "name": "Bridge witnesses",
+    "test": "Giảm uncertainty bằng cut sum; test exact LP equality.",
+    "hypothesis": "H03",
+    "activation": "core"
+  },
+  {
+    "id": "I02",
+    "name": "Cycle ambiguity",
+    "test": "Đo width theo cycle rank; capacity binding là phản chứng.",
+    "hypothesis": "H04",
+    "activation": "core"
+  },
+  {
+    "id": "I03",
+    "name": "Budgeted pair selection",
+    "test": "Chọn min width rồi certificate; compare random/fixed.",
+    "hypothesis": "H05",
+    "activation": "core"
+  },
+  {
+    "id": "I04",
+    "name": "Certificate-only selection",
+    "test": "Tách lợi ích của graph khỏi projection distance.",
+    "hypothesis": "H06",
+    "activation": "core"
+  },
+  {
+    "id": "I05",
+    "name": "All-moments ceiling",
+    "test": "Xác minh subset không thể vượt full hợp lệ về certificate.",
+    "hypothesis": "H06",
+    "activation": "core"
+  },
+  {
+    "id": "I06",
+    "name": "Source-only partitions",
+    "test": "Kiểm tra group stability khi bins được khóa.",
+    "hypothesis": "H12",
+    "activation": "core"
+  },
+  {
+    "id": "I07",
+    "name": "Two-level binning",
+    "test": "2 vs 4 bins, trade-off signal và confidence.",
+    "hypothesis": "H05",
+    "activation": "core"
+  },
+  {
+    "id": "I08",
+    "name": "Negative moments",
+    "test": "Thêm class-0 constraints; ablation với positives-only nếu cần.",
+    "hypothesis": "H02",
+    "activation": "backlog"
+  },
+  {
+    "id": "I09",
+    "name": "Prior-only repair",
+    "test": "Chứng minh gain không chỉ do global prior.",
+    "hypothesis": "H08",
+    "activation": "core"
+  },
+  {
+    "id": "I10",
+    "name": "Single-view repair",
+    "test": "Đối chứng giá trị của joint graph.",
+    "hypothesis": "H06",
+    "activation": "core"
+  },
+  {
+    "id": "I11",
+    "name": "Max entropy comparator",
+    "test": "Phân biệt objective absolute risk vs regret.",
+    "hypothesis": "H12",
+    "activation": "core"
+  },
+  {
+    "id": "I12",
+    "name": "Naive Bayes comparator",
+    "test": "Đánh giá conditional independence baseline.",
+    "hypothesis": "H08",
+    "activation": "core"
+  },
+  {
+    "id": "I13",
+    "name": "Small sample limits",
+    "test": "n=1000 vs 12000, xem confidence conservatism.",
+    "hypothesis": "H02",
+    "activation": "core"
+  },
+  {
+    "id": "I14",
+    "name": "Label flip",
+    "test": "Counterexample invisible violation.",
+    "hypothesis": "H10",
+    "activation": "core"
+  },
+  {
+    "id": "I15",
+    "name": "Budget misspecification",
+    "test": "So sánh declared và actual shift; không tuning target.",
+    "hypothesis": "H11",
+    "activation": "core"
+  },
+  {
+    "id": "I16",
+    "name": "Source environment audit",
+    "test": "Kiểm tra stability trên source domains held-out.",
+    "hypothesis": "H14",
+    "activation": "core"
+  },
+  {
+    "id": "I17",
+    "name": "Controlled real-data transport",
+    "test": "Giữ moments, đổi coupling trên dữ liệu thật.",
+    "hypothesis": "H13",
+    "activation": "core"
+  },
+  {
+    "id": "I18",
+    "name": "Locked natural shift",
+    "test": "Định budget trước khi reveal label.",
+    "hypothesis": "H14",
+    "activation": "core"
+  },
+  {
+    "id": "I19",
+    "name": "Dual certificate",
+    "test": "Xác minh LP dual lower bound bảo thủ.",
+    "hypothesis": "H01",
+    "activation": "core"
+  },
+  {
+    "id": "I20",
+    "name": "Sparse solver",
+    "test": "So sánh exact reference với graph implementation.",
+    "hypothesis": "H07",
+    "activation": "backlog"
+  },
+  {
+    "id": "I21",
+    "name": "Bridge surrogate",
+    "test": "Giảm số LP width; không claim exact ngoài bridge.",
+    "hypothesis": "H07",
+    "activation": "backlog"
+  },
+  {
+    "id": "I22",
+    "name": "Cycle basis solver",
+    "test": "Tối ưu trên nullspace exact, điều kiện box constraints.",
+    "hypothesis": "H07",
+    "activation": "backlog"
+  },
+  {
+    "id": "I23",
+    "name": "Empirical Bernstein",
+    "test": "Band hẹp hơn cho rare group, derive simultaneous validity.",
+    "hypothesis": "H02",
+    "activation": "backlog"
+  },
+  {
+    "id": "I24",
+    "name": "Multiclass extension",
+    "test": "Simplex + multiclass moments; complexity và guarantee.",
+    "hypothesis": "H15",
+    "activation": "backlog"
+  },
+  {
+    "id": "I25",
+    "name": "Prior shift extension",
+    "test": "Estimate prior bằng identifiable class conditional mixture.",
+    "hypothesis": "H11",
+    "activation": "backlog"
+  },
+  {
+    "id": "I26",
+    "name": "Adaptive label acquisition",
+    "test": "Chọn target labels có expected cut information cao.",
+    "hypothesis": "H15",
+    "activation": "backlog"
+  },
+  {
+    "id": "I27",
+    "name": "Group-dependent budgets",
+    "test": "Domain expert bounds theo từng witness, robustness trade-off.",
+    "hypothesis": "H11",
+    "activation": "backlog"
+  },
+  {
+    "id": "I28",
+    "name": "Temporal batches",
+    "test": "Block concentration hoặc confidence sequence; không giả IID.",
+    "hypothesis": "H14",
+    "activation": "backlog"
+  },
+  {
+    "id": "I29",
+    "name": "Smooth deployment",
+    "test": "Distill batch repair; kiểm tra out-of-batch risk riêng.",
+    "hypothesis": "H15",
+    "activation": "backlog"
+  },
+  {
+    "id": "I30",
+    "name": "Bregman extension",
+    "test": "Proof cho log loss clipping và KL orientation; không reuse Brier guarantee.",
+    "hypothesis": "H15",
+    "activation": "backlog"
+  }
+]
