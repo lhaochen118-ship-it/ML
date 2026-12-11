@@ -253,3 +253,8 @@
 ### ML-20261211-1 — QR-A01 lặp lại trên repo ML: 5/9 tài khoản kẹt hàng đợi CPU > 15 phút, 4/9 chạy ngay
 - **Nguồn:** canary `ops/kq.py` 11/12/2026 16:51–17:07 UTC (`$ML_WORK/events.log`): job CPU 1 dòng (jobio + pmap) đẩy lên k01–k09. k05–k08 COMPLETE sau < 1 phút; k01–k04, k09 vẫn QUEUED ở phút 15. Các tài khoản dùng chung với dự án Quantization (đa số đang giữ 2 phiên GPU của QA), nhưng k05–k07 cũng có 2 phiên GPU mà CPU vẫn chạy ngay → không phải do slot GPU.
 - **Quy tắc:** giữ chính sách probe của launcher: tài khoản chưa chứng minh chỉ nhận 1 job/loại; CPU QUEUED > 15 phút (chưa chứng minh) / > 30 phút (đã chứng minh) → huỷ, cách ly tài khoản 2 h, chuyển job. Không đẩy hàng loạt lên tài khoản chưa chứng minh. Thử lại tài khoản bị cách ly sau 2 h (tự động).
+
+### ML-20261211-3 — Bundle chỉ lấy file theo đuôi nên bỏ sót `SHA256SUMS` → gcmr-K1 CODE_FAIL ngay giây đầu
+- **Nguồn:** `research/gcmr/results/gcmr-K1/out/error.json`, 11/12/2026 17:13 UTC (mất ~1 phút CPU + 1 vòng).
+- **Nguyên nhân:** `ops/kq.py` lọc bundle theo danh sách đuôi (.py/.json/.md/.csv/.txt); test smoke cục bộ chạy trên cây thư mục đầy đủ nên không thấy.
+- **Quy tắc:** bundle nhận mọi file trong `code_dirs` trừ đuôi nhị phân/lớn đã liệt kê. Test cục bộ của job phải chạy từ bản giải nén của chính bundle (không từ cây repo) trước khi đẩy.

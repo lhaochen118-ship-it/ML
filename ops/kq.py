@@ -158,13 +158,15 @@ def slug(jid):
 
 # ---------------------------------------------------------------- bundle / kernel
 BUNDLE_EXT = (".py", ".json", ".md", ".csv", ".txt")
+SKIP_EXT = (".pdf", ".zip", ".pyc", ".png", ".jpg", ".xlsx", ".gz")
 
 
 def bundle_files(job):
     files = []
     for rel in ["research/shared"] + job["code_dirs"]:
         for f in sorted(glob.glob(os.path.join(ROOT, rel, "**", "*"), recursive=True)):
-            if os.path.isfile(f) and f.endswith(BUNDLE_EXT) and "__pycache__" not in f:
+            if (os.path.isfile(f) and "__pycache__" not in f and not f.endswith(SKIP_EXT)
+                    and os.path.getsize(f) < 2_000_000):     # extension-less files too (SHA256SUMS: ML-20261211-3)
                 files.append(f)
     for dj in job.get("deps", []):                       # small outputs of the deps (gate.json, manifests, csv)
         trk = dj.split("-")[0]
@@ -430,7 +432,13 @@ def download(job, a, s, stt, accs):
     log = ""
     for f in glob.glob(os.path.join(dest, "*.log")):
         try:
-            log += open(f, errors="ignore").read()
+            raw = open(f, errors="ignore").read()
+            try:                                     # Kaggle script logs are a JSON list of stream chunks
+                raw = "".join(x.get("data", "") for x in json.loads(raw))
+                open(f, "w").write(raw)
+            except (ValueError, AttributeError, TypeError):
+                pass
+            log += raw
         except OSError:
             pass
         if os.path.basename(f) != "kaggle.log":                 # stable log name in the repo
@@ -451,7 +459,7 @@ def download(job, a, s, stt, accs):
         s["infra"] = s.get("infra", 0) + 1
     elif "JOB_FAILED" in log or "Traceback" in log or os.path.exists(os.path.join(dest, "out", "error.json")):
         s["status"] = "CODE_FAIL"
-        tail = [l for l in log.splitlines() if l.strip()][-6:]
+        tail = [l for l in log.splitlines() if l.strip() and "NbConvert" not in l and "Warning" not in l][-4:]
         s["reason"] = " | ".join(tail)[-400:]
     else:
         s["infra"] = s.get("infra", 0) + 1
