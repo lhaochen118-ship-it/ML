@@ -1,0 +1,7 @@
+{
+ "solver": "scipy.optimize.linprog(method='highs')",
+ "scipy": "1.16.3",
+ "qp": "dual L-BFGS-B + active-set KKT polish (gcmr_core.project)",
+ "certificate": "HiGHS primal + rigorous dual-feasible lower bound (weak duality), safety 1e-12",
+ "fallback": "infeasible / solver failure / certificate <= 1e-8 -> return anchor b"
+}

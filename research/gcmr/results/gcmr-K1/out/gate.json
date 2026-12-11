@@ -1,0 +1,71 @@
+{
+ "status": "PASS",
+ "criteria": {
+  "certificate_violation_tol": 1e-07,
+  "replay_tol": 1e-05,
+  "cert_no_violation": true,
+  "rank_bridge_ok": true,
+  "replay_ok_pinned_env": true,
+  "spec_sha256_ok": true,
+  "solver_or_fallback_confirmed": true,
+  "all_unit_tests_passed": true
+ },
+ "evidence": {
+  "spec_dir": "/kaggle/working/src/research/gcmr/spec",
+  "spec_sha_ok": true,
+  "native_env": "2.1.3 1.16.3 2.3.3",
+  "native_log": {
+   "pilot.py": {
+    "rc": 0,
+    "stdout_tail": "0       12        12         0        12\n              iid       naive_bayes 0.150136 -0.067619     0.000000       12        12         0        12\n              iid          one_view 0.082517  0.000000     0.000000        0        12         0         0\n              iid            source 0.082517  0.000000     0.000000        0        12         0         0\n       label_flip              GCMR 0.574456  0.006219     0.009077       12         0         0         5\n       label_flip max_entropy_brier 0.441825  0.138850     0.000000       12         0         0         0\n       label_flip       naive_bayes 0.589728 -0.009053     0.000000       12         0         0         5\n       label_flip          one_view 0.569263  0.011411     0.006741       11         0         1         3\n       label_flip            source 0.580675  0.000000     0.000000        0         0         0         0\nmild_moment_shift              GCMR 0.217893  0.024732     0.009655       11        12         0         0\nmild_moment_shift max_entropy_brier 0.183996  0.058630     0.000000       12        12         0         0\nmild_moment_shift       naive_bayes 0.190815  0.051810     0.000000       12        12         0         0\nmild_moment_shift          one_view 0.224489  0.018137     0.007073       11        12         0         0\nmild_moment_shift            source 0.242625  0.000000     0.000000        0        12         0         0\nseconds 1.648986295000043\ncertificate verified on all feasible runs\n",
+    "stderr_tail": ""
+   },
+   "graph_check.py": {
+    "rc": 0,
+    "stdout_tail": "[{'graph': 'tree', 'edge_count': 5, 'rank': 5, 'nullity': 0, 'mass_interval_widths': [0.0, 0.0, 0.0, 0.0, 0.0]}, {'graph': 'cycle', 'edge_count': 6, 'rank': 5, 'nullity': 1, 'mass_interval_widths': [0.16666666666666666, 0.16666666666666666, 0.16666666666666666, 0.16666666666666666, 0.16666666666666666, 0.16666666666666666]}]\n",
+    "stderr_tail": ""
+   }
+  },
+  "replay_native": {
+   "rows": 240,
+   "max_absdiff": 3.5502850659341334e-14,
+   "rows_over_tol": 0,
+   "discrete_mismatch": 0,
+   "mismatch_rows": [],
+   "gcmr_rows_max_absdiff": 3.5502850659341334e-14
+  },
+  "replay_pinned": {
+   "rows": 240,
+   "max_absdiff": 3.5502850659341334e-14,
+   "rows_over_tol": 0,
+   "discrete_mismatch": 0,
+   "mismatch_rows": [],
+   "gcmr_rows_max_absdiff": 3.5502850659341334e-14
+  },
+  "graph_replay_native": {
+   "ok": true,
+   "maxdiff": 0.0
+  },
+  "pinned": {
+   "attempted": true,
+   "install_ok": true,
+   "install_log": "ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\nbigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.\nnilearn 0.14.1 requires pandas>=2.3.0, but you have pandas 2.2.3 which is incompatible.\nydata-profiling 4.18.4 requires scipy<1.17,>=1.8, but you have scipy 1.17.0 which is incompatible.\nbotocore 1.44.4 requires python-dateutil<3.0.0,>=2.1, but you have python-dateutil 4.0.0 which is incompatible.\ngoogle-colab 1.0.0 requires jupyter-server==2.20.0, but you have jupyter-server 2.12.5 which is incompatible.\ngoogle-colab 1.0.0 requires requests==2.32.4, but you have requests 2.34.2 which is incompatible.\ndopamine-rl 4.1.2 requires gym<=0.25.2, but you have gym 0.26.2 which is incompatible.\nholidays 0.107 requires python-dateutil<3,>=2.9.0.post0, but you have python-dateutil 4.0.0 which is incompatible.\nibis-framework 9.5.0 requires python-dateutil<3,>=2.8.2, but you have python-dateutil 4.0.0 which is incompatible.\nmoviepy 1.0.3 requires decorator<5.0,>=4.0.2, but you have decorator 5.3.1 which is incompatible.\nydf 0.15.0 requires protobuf<7.0.0,>=5.29.1, but you have protobuf 7.36.2 which is incompatible.\nbigframes 2.51.0 requires python-dateutil<3,>=2.8.2, but you have python-dateutil 4.0.0 which is incompatible.\ngoogle-cloud-bigquery 3.46.2 requires python-dateutil<3.0.0,>=2.8.2, but you have python-dateutil 4.0.0 which is incompatible.\nbetterproto 2.0.0b7 requires python-dateutil<3.0,>=2.8, but you have python-dateutil 4.0.0 which is incompatible.\nnumba 0.61.2 requires numpy<2.3,>=1.24, but you have numpy 2.3.5 which is incompatible.\ngradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.\n",
+   "versions": "2.3.5 1.17.0 2.2.3",
+   "graph_ok": true,
+   "graph_maxdiff": 0.0,
+   "pilot_rc": {
+    "pilot.py": 0,
+    "graph_check.py": 0
+   },
+   "pilot_stderr": {}
+  },
+  "n_tests": 23,
+  "n_passed": 23,
+  "failed": [],
+  "random_max_violation_realized": 0.0,
+  "random_max_violation_vertices": 0.0,
+  "random_max_dual_gap": 1.0000902981393362e-12
+ },
+ "decision": "K1 PASS: certificates never violated on feasible labels, graph theory checks hold, pilot replays within 1e-5 in the pinned spec environment, HiGHS + fallback confirmed.",
+ "job": "K1"
+}

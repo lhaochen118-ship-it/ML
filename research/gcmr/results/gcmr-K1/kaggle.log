@@ -1,22 +1,17 @@
-KQ_START 2026-12-11T17:12:56Z cpus 4
+KQ_START 2026-12-11T17:15:10Z cpus 4
 /kaggle/src/script.py:16: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
   tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode="r:gz").extractall(src)
-JOB_START K1 2026-12-11T17:13:01Z workers=4
-[stage] 17:13:01 spec (+0.0s)
-Traceback (most recent call last):
-  File "/kaggle/working/src/research/shared/jobio.py", line 136, in run
-    verdict = main(cfg, out)
-  File "/kaggle/working/src/research/gcmr/code/k1_correctness.py", line 360, in main
-    spec = find_spec(cfg)
-  File "/kaggle/working/src/research/gcmr/code/k1_correctness.py", line 32, in find_spec
-    raise FileNotFoundError("research/gcmr/spec (pilot.py + SHA256SUMS) not found")
-FileNotFoundError: research/gcmr/spec (pilot.py + SHA256SUMS) not found
-
-JOB_FAILED
-KQ_EXIT 1
+JOB_START K1 2026-12-11T17:15:13Z workers=4
+[stage] 17:15:13 spec (+0.0s)
+[stage] 17:15:13 replay_native (+0.0s)
+[stage] 17:15:17 replay_pinned (+4.0s)
+[stage] 17:15:44 unit_tests (+31.0s)
+[stage] 17:15:50 random_problems (+37.6s)
+JOB_DONE K1 gate=PASS elapsed=44.13s
+KQ_EXIT 0
 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
   cells[i][c] = re.sub('\\\\\|', '|', cell)
 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
   text = re.sub(r'_', '\_', text) # Escape underscores in display text
 [NbConvertApp] Converting notebook __script__.ipynb to html
-[NbConvertApp] Writing 366963 bytes to __results__.html
+[NbConvertApp] Writing 368259 bytes to __results__.html

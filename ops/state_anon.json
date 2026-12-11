@@ -215,7 +215,8 @@
   "pushed_at": 1797009391.6294243,
   "shape": "cpu",
   "slug": "ml-cisir-j3",
-  "status": "PUSHED",
+  "started_at": 1797009433.503169,
+  "status": "RUNNING",
   "track": "cisir",
   "tries": 1,
   "wave": 1
@@ -236,16 +237,42 @@
   "wave": 1
  },
  "gcmr-K1": {
+  "decision": "K1 PASS: certificates never violated on feasible labels, graph theory checks hold, pilot replays within 1e-5 in the pinned spec environment, HiGHS + fallback confirmed.",
+  "elapsed_s": 44.13,
+  "finished_at": 1797009430.8161895,
   "infra": 0,
+  "kaggle_state": "COMPLETE",
   "kind": "cpu",
   "owner": "k05",
   "pushed_at": 1797009304.756691,
   "shape": "cpu",
   "slug": "ml-gcmr-k1",
   "started_at": 1797009349.971658,
-  "status": "RUNNING",
+  "status": "PASS",
   "track": "gcmr",
   "tries": 2,
+  "wave": 1
+ },
+ "gcmr-K2": {
+  "kind": "cpu",
+  "owner": "k05",
+  "pushed_at": 1797009437.3150184,
+  "shape": "cpu",
+  "slug": "ml-gcmr-k2",
+  "status": "PUSHED",
+  "track": "gcmr",
+  "tries": 1,
+  "wave": 1
+ },
+ "gcmr-K3": {
+  "kind": "cpu",
+  "owner": "k05",
+  "pushed_at": 1797009441.3257697,
+  "shape": "cpu",
+  "slug": "ml-gcmr-k3",
+  "status": "PUSHED",
+  "track": "gcmr",
+  "tries": 1,
   "wave": 1
  },
  "srrg-A1": {

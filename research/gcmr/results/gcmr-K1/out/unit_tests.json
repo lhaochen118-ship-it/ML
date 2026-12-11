@@ -1,0 +1,171 @@
+{
+ "tests": [
+  {
+   "name": "graph_check_tree_core",
+   "passed": true,
+   "widths": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "V": 6,
+   "E": 5,
+   "k": 1,
+   "rank_unsigned": 5,
+   "rank_signed": 5,
+   "rank_theory": 5,
+   "nullity": 0,
+   "nullity_theory": 0
+  },
+  {
+   "name": "graph_check_cycle_core",
+   "passed": true,
+   "widths": [
+    0.16666666666666666,
+    0.16666666666666666,
+    0.16666666666666666,
+    0.16666666666666666,
+    0.16666666666666666,
+    0.16666666666666666
+   ],
+   "V": 6,
+   "E": 6,
+   "k": 1,
+   "rank_unsigned": 5,
+   "rank_signed": 5,
+   "rank_theory": 5,
+   "nullity": 1,
+   "nullity_theory": 1
+  },
+  {
+   "name": "hoeffding_radius_pilot",
+   "passed": true,
+   "value": 0.034531665074521725
+  },
+  {
+   "name": "synth_equals_pilot_generator",
+   "passed": true
+  },
+  {
+   "name": "zero_support",
+   "passed": true,
+   "status": "ok",
+   "cert": 0.060958333332333345
+  },
+  {
+   "name": "infeasible_bands_fallback",
+   "passed": true
+  },
+  {
+   "name": "infeasible_lp_fallback",
+   "passed": true,
+   "status": "infeasible"
+  },
+  {
+   "name": "b_in_C_fixed_point",
+   "passed": true,
+   "cert_primal": -4.510281037539697e-19
+  },
+  {
+   "name": "boundary_solution_kkt_identity",
+   "passed": true,
+   "cert": 0.627299999999,
+   "dist2": 0.6272999999999986,
+   "kkt": true,
+   "n_at_zero": 2
+  },
+  {
+   "name": "negative_certificate_fallback",
+   "passed": true,
+   "bad_cert": -0.05550000000100002
+  },
+  {
+   "name": "cube_impossibility",
+   "passed": true,
+   "max_cert_any_p": -0.06142314193606688
+  },
+  {
+   "name": "lp_dual_gap",
+   "passed": true,
+   "max_gap": 1.0001721673091879e-12,
+   "min_gap": 9.998391004018004e-13
+  },
+  {
+   "name": "cell_aggregation_equality",
+   "passed": true,
+   "max_p_diff": 6.106226635438361e-16,
+   "cert_cell": 0.04201162471797792,
+   "cert_sample": 0.042011624717977876
+  },
+  {
+   "name": "solver_failure_fallback",
+   "passed": true,
+   "status": "solver_failure:4"
+  },
+  {
+   "name": "deterministic_no_label_input",
+   "passed": true
+  },
+  {
+   "name": "graph_rank_bridge_cycle",
+   "passed": true,
+   "rank_fail": 0,
+   "bridge_exact_fail": 0,
+   "cycle_interior_fail": 0,
+   "bridge_bound_fail": 0,
+   "graphs": 100,
+   "bridges": 343,
+   "cycle_edges": 357,
+   "max_bridge_exact_width": 0.0,
+   "min_cycle_width": 0.0005542351953504782,
+   "max_bound_excess": 5.551115123125783e-17
+  },
+  {
+   "name": "random_cert_no_violation_realized",
+   "passed": true,
+   "max_violation": 0.0,
+   "n_feasible": 80,
+   "n": 100
+  },
+  {
+   "name": "random_cert_no_violation_vertices",
+   "passed": true,
+   "max_violation": 0.0
+  },
+  {
+   "name": "random_lp_dual_gap",
+   "passed": true,
+   "max_gap": 1.0000902981393362e-12,
+   "min_gap": 9.999965265572452e-13
+  },
+  {
+   "name": "random_projection_identity",
+   "passed": true,
+   "max_err": 3.469446951953614e-17,
+   "n_accepted": 14,
+   "n_kkt": 14
+  },
+  {
+   "name": "random_minimax_regret",
+   "passed": true,
+   "max_excess": -0.0007099620863305883
+  },
+  {
+   "name": "random_fallback_and_zero_cells",
+   "passed": true,
+   "n_fallback": 0,
+   "statuses": {
+    "ok": 100
+   }
+  },
+  {
+   "name": "random_solver_status",
+   "passed": true,
+   "n_solver_failure": 0
+  }
+ ],
+ "n_passed": 23,
+ "n_total": 23
+}
