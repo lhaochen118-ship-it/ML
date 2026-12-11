@@ -1,0 +1,112 @@
+[
+ {
+  "id": "cisir-J4",
+  "track": "cisir",
+  "job": "J4",
+  "wave": 2,
+  "kind": "cpu",
+  "entry": "research/cisir/code/NOT_IMPLEMENTED_blocked_by_wave1_gate.py",
+  "code_dirs": [
+   "research/cisir/code"
+  ],
+  "cfg": {
+   "job": "J4"
+  },
+  "deps": [
+   "cisir-J2",
+   "cisir-J3"
+  ],
+  "est_min": 0,
+  "prio": 9,
+  "results_dir": "research/cisir/results",
+  "note": "registry dependency only; code not written because a wave-1 gate failed (dependency FAIL -> SKIPPED)"
+ },
+ {
+  "id": "cisir-J5",
+  "track": "cisir",
+  "job": "J5",
+  "wave": 2,
+  "kind": "cpu",
+  "entry": "research/cisir/code/NOT_IMPLEMENTED_blocked_by_wave1_gate.py",
+  "code_dirs": [
+   "research/cisir/code"
+  ],
+  "cfg": {
+   "job": "J5"
+  },
+  "deps": [
+   "cisir-J0",
+   "cisir-J3"
+  ],
+  "est_min": 0,
+  "prio": 9,
+  "results_dir": "research/cisir/results",
+  "note": "registry dependency only; code not written because a wave-1 gate failed (dependency FAIL -> SKIPPED)"
+ },
+ {
+  "id": "cisir-J6",
+  "track": "cisir",
+  "job": "J6",
+  "wave": 2,
+  "kind": "cpu",
+  "entry": "research/cisir/code/NOT_IMPLEMENTED_blocked_by_wave1_gate.py",
+  "code_dirs": [
+   "research/cisir/code"
+  ],
+  "cfg": {
+   "job": "J6"
+  },
+  "deps": [
+   "cisir-J4",
+   "cisir-J5"
+  ],
+  "est_min": 0,
+  "prio": 9,
+  "results_dir": "research/cisir/results",
+  "note": "registry dependency only; code not written because a wave-1 gate failed (dependency FAIL -> SKIPPED)"
+ },
+ {
+  "id": "cisir-J7",
+  "track": "cisir",
+  "job": "J7",
+  "wave": 2,
+  "kind": "cpu",
+  "entry": "research/cisir/code/NOT_IMPLEMENTED_blocked_by_wave1_gate.py",
+  "code_dirs": [
+   "research/cisir/code"
+  ],
+  "cfg": {
+   "job": "J7"
+  },
+  "deps": [
+   "cisir-J3",
+   "cisir-J4"
+  ],
+  "est_min": 0,
+  "prio": 9,
+  "results_dir": "research/cisir/results",
+  "note": "registry dependency only; code not written because a wave-1 gate failed (dependency FAIL -> SKIPPED)"
+ },
+ {
+  "id": "cisir-J8",
+  "track": "cisir",
+  "job": "J8",
+  "wave": 2,
+  "kind": "cpu",
+  "entry": "research/cisir/code/NOT_IMPLEMENTED_blocked_by_wave1_gate.py",
+  "code_dirs": [
+   "research/cisir/code"
+  ],
+  "cfg": {
+   "job": "J8"
+  },
+  "deps": [
+   "cisir-J6",
+   "cisir-J7"
+  ],
+  "est_min": 0,
+  "prio": 9,
+  "results_dir": "research/cisir/results",
+  "note": "registry dependency only; code not written because a wave-1 gate failed (dependency FAIL -> SKIPPED)"
+ }
+]

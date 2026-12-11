@@ -1,0 +1,110 @@
+[
+ {
+  "id": "srrg-B1",
+  "track": "srrg",
+  "job": "B1",
+  "wave": 2,
+  "kind": "cpu",
+  "entry": "research/srrg/code/NOT_IMPLEMENTED_blocked_by_wave1_gate.py",
+  "code_dirs": [
+   "research/srrg/code"
+  ],
+  "cfg": {
+   "job": "B1"
+  },
+  "deps": [
+   "srrg-A2",
+   "srrg-A3"
+  ],
+  "est_min": 0,
+  "prio": 9,
+  "results_dir": "research/srrg/results",
+  "note": "registry dependency only; code not written because a wave-1 gate failed (dependency FAIL -> SKIPPED)"
+ },
+ {
+  "id": "srrg-B2",
+  "track": "srrg",
+  "job": "B2",
+  "wave": 2,
+  "kind": "cpu",
+  "entry": "research/srrg/code/NOT_IMPLEMENTED_blocked_by_wave1_gate.py",
+  "code_dirs": [
+   "research/srrg/code"
+  ],
+  "cfg": {
+   "job": "B2"
+  },
+  "deps": [
+   "srrg-A4",
+   "srrg-A5"
+  ],
+  "est_min": 0,
+  "prio": 9,
+  "results_dir": "research/srrg/results",
+  "note": "registry dependency only; code not written because a wave-1 gate failed (dependency FAIL -> SKIPPED)"
+ },
+ {
+  "id": "srrg-B3",
+  "track": "srrg",
+  "job": "B3",
+  "wave": 2,
+  "kind": "cpu",
+  "entry": "research/srrg/code/NOT_IMPLEMENTED_blocked_by_wave1_gate.py",
+  "code_dirs": [
+   "research/srrg/code"
+  ],
+  "cfg": {
+   "job": "B3"
+  },
+  "deps": [
+   "srrg-A4"
+  ],
+  "est_min": 0,
+  "prio": 9,
+  "results_dir": "research/srrg/results",
+  "note": "registry dependency only; code not written because a wave-1 gate failed (dependency FAIL -> SKIPPED)"
+ },
+ {
+  "id": "srrg-C1",
+  "track": "srrg",
+  "job": "C1",
+  "wave": 2,
+  "kind": "cpu",
+  "entry": "research/srrg/code/NOT_IMPLEMENTED_blocked_by_wave1_gate.py",
+  "code_dirs": [
+   "research/srrg/code"
+  ],
+  "cfg": {
+   "job": "C1"
+  },
+  "deps": [
+   "srrg-B1",
+   "srrg-B2"
+  ],
+  "est_min": 0,
+  "prio": 9,
+  "results_dir": "research/srrg/results",
+  "note": "registry dependency only; code not written because a wave-1 gate failed (dependency FAIL -> SKIPPED)"
+ },
+ {
+  "id": "srrg-C2",
+  "track": "srrg",
+  "job": "C2",
+  "wave": 2,
+  "kind": "cpu",
+  "entry": "research/srrg/code/NOT_IMPLEMENTED_blocked_by_wave1_gate.py",
+  "code_dirs": [
+   "research/srrg/code"
+  ],
+  "cfg": {
+   "job": "C2"
+  },
+  "deps": [
+   "srrg-C1"
+  ],
+  "est_min": 0,
+  "prio": 9,
+  "results_dir": "research/srrg/results",
+  "note": "registry dependency only; code not written because a wave-1 gate failed (dependency FAIL -> SKIPPED)"
+ }
+]

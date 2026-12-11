@@ -168,7 +168,7 @@ def bundle_files(job):
             if (os.path.isfile(f) and "__pycache__" not in f and not f.endswith(SKIP_EXT)
                     and os.path.getsize(f) < 2_000_000):     # extension-less files too (SHA256SUMS: ML-20261211-3)
                 files.append(f)
-    for dj in job.get("deps", []):                       # small outputs of the deps (gate.json, manifests, csv)
+    for dj in job.get("deps", []) + job.get("deps_terminal", []):   # small outputs of the deps (gate.json, manifests, csv)
         trk = dj.split("-")[0]
         d = os.path.join(ROOT, "research", trk, "results", dj, "out")
         for f in sorted(glob.glob(os.path.join(d, "**", "*"), recursive=True)):
@@ -248,7 +248,7 @@ def build(job, owner, shape, commit):
     cfg = dict(job.get("cfg", {}), commit=commit, plan_id=job["id"])
     src = BOOT.replace("__JID__", job["id"]).replace("__GPU__", repr(shape == "rtx")) \
         .replace("__CFG__", repr(cfg)).replace("__ENTRY__", repr(job["entry"])) \
-        .replace("__DEPS__", repr(job.get("deps", []))) \
+        .replace("__DEPS__", repr(job.get("deps", []) + job.get("deps_terminal", []))) \
         .replace("__PATHS__", repr(["research/shared"] + job["code_dirs"])).replace("__PIPS__", repr(job.get("pip", [])))
     src = "BUNDLE = " + repr(code_bundle(job)) + "\n" + src
     if len(src) > SCRIPT_MAX:
@@ -295,6 +295,9 @@ def dep_state(job, st):
         if s in ("FAIL", "BLOCKED", "SKIPPED"):
             return ("skip", f"dep {dj} = {s}")
         return "wait"
+    for dj in job.get("deps_terminal", []):          # e.g. K7 final synthesis: waits for terminal, not PASS
+        if st.get(dj, {}).get("status") not in TERMINAL:
+            return "wait"
     return "ok"
 
 

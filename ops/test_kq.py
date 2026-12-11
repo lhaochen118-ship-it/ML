@@ -120,4 +120,9 @@ b = eval(src.split("\n", 1)[0].split("=", 1)[1])
 names = tarfile.open(fileobj=io.BytesIO(base64.b64decode(b)), mode="r:gz").getnames()
 assert "research/t/results/t-A/out/gate.json" in names and "research/shared/jobio.py" in names, names
 shutil.rmtree(root)
+# 7. deps_terminal: runs once the dep is terminal even if it FAILed
+kq, root, mock = setup({"jobs": {"ml-t-f": {"outcome": "FAIL"}}}, {"t": [job("t", "F"), dict(job("t", "S"), deps_terminal=["t-F"])]})
+accs, st, h = run_cycles(kq, 4)
+assert st["t-F"]["status"] == "FAIL" and st["t-S"]["status"] == "PASS", st
+shutil.rmtree(root)
 print("KQ TESTS OK")
