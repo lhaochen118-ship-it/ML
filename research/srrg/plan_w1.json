@@ -1,0 +1,104 @@
+[
+ {
+  "id": "srrg-A1",
+  "track": "srrg",
+  "job": "A1",
+  "wave": 1,
+  "kind": "cpu",
+  "entry": "research/srrg/code/job_a1.py",
+  "code_dirs": [
+   "research/srrg/code"
+  ],
+  "cfg": {
+   "job": "A1"
+  },
+  "deps": [],
+  "est_min": 3,
+  "pip": [],
+  "prio": 1,
+  "results_dir": "research/srrg/results"
+ },
+ {
+  "id": "srrg-A5",
+  "track": "srrg",
+  "job": "A5",
+  "wave": 1,
+  "kind": "cpu",
+  "entry": "research/srrg/code/job_a5.py",
+  "code_dirs": [
+   "research/srrg/code"
+  ],
+  "cfg": {
+   "job": "A5"
+  },
+  "deps": [],
+  "est_min": 6,
+  "pip": [],
+  "prio": 2,
+  "results_dir": "research/srrg/results"
+ },
+ {
+  "id": "srrg-A2",
+  "track": "srrg",
+  "job": "A2",
+  "wave": 1,
+  "kind": "cpu",
+  "entry": "research/srrg/code/job_a2.py",
+  "code_dirs": [
+   "research/srrg/code"
+  ],
+  "cfg": {
+   "job": "A2"
+  },
+  "deps": [
+   "srrg-A1"
+  ],
+  "est_min": 2,
+  "pip": [],
+  "prio": 3,
+  "results_dir": "research/srrg/results"
+ },
+ {
+  "id": "srrg-A3",
+  "track": "srrg",
+  "job": "A3",
+  "wave": 1,
+  "kind": "cpu",
+  "entry": "research/srrg/code/job_a3.py",
+  "code_dirs": [
+   "research/srrg/code"
+  ],
+  "cfg": {
+   "job": "A3"
+  },
+  "deps": [
+   "srrg-A1"
+  ],
+  "est_min": 3,
+  "pip": [],
+  "prio": 4,
+  "results_dir": "research/srrg/results"
+ },
+ {
+  "id": "srrg-A4",
+  "track": "srrg",
+  "job": "A4",
+  "wave": 1,
+  "kind": "cpu",
+  "entry": "research/srrg/code/job_a4.py",
+  "code_dirs": [
+   "research/srrg/code"
+  ],
+  "cfg": {
+   "job": "A4"
+  },
+  "deps": [
+   "srrg-A2",
+   "srrg-A3"
+  ],
+  "est_min": 10,
+  "pip": [],
+  "prio": 5,
+  "results_dir": "research/srrg/results"
+ }
+]
