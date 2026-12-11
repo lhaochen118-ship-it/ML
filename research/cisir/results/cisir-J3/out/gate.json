@@ -1,0 +1,82 @@
+{
+ "status": "FAIL",
+ "criteria": {
+  "min_rel_improvement_vs_best_fixed_mixed_one_n": 0.1,
+  "paired_ci_lower": "> 0",
+  "max_rel_degradation_shared_localized_vs_best_comparator": 0.1,
+  "union": "paired CI vs best union-EN variant > 0, or verified complexity advantage (excess <= 1.10x union, terms <= 0.75x with CI > 0, false pairs not higher)"
+ },
+ "evidence": {
+  "primary_mixed_ok": true,
+  "primary_ok_at_n": [
+   2048
+  ],
+  "single_family_no_degradation": true,
+  "union_criterion_ok": false,
+  "cells": {
+   "mixed_n512": {
+    "best_fixed": "fixed_local",
+    "rel_improvement_vs_best_fixed": 0.0029059290327931864,
+    "paired_ci_improvement": [
+     -0.06517849335255145,
+     0.03875980180514184
+    ],
+    "primary_ok": false,
+    "best_union": "union_enet_refit",
+    "paired_ci_vs_union": [
+     -0.30129763681456667,
+     -0.11260036340681444
+    ],
+    "beats_union": false,
+    "terms_cisir": 3.0833333333333335,
+    "terms_union": 3.0833333333333335,
+    "paired_ci_terms_saved_vs_union": [
+     -1.4166666666666667,
+     0.9166666666666666
+    ],
+    "false_pairs_cisir": 0.0,
+    "false_pairs_union": 0.0,
+    "complexity_advantage": false,
+    "union_criterion_ok": false
+   },
+   "mixed_n2048": {
+    "best_fixed": "fixed_walsh",
+    "rel_improvement_vs_best_fixed": 0.25698918000718285,
+    "paired_ci_improvement": [
+     0.0010123203536115443,
+     0.00308494368672672
+    ],
+    "primary_ok": true,
+    "best_union": "union_enet_refit",
+    "paired_ci_vs_union": [
+     -0.002882353679735125,
+     0.0003911408225918975
+    ],
+    "beats_union": false,
+    "terms_cisir": 6.333333333333333,
+    "terms_union": 3.25,
+    "paired_ci_terms_saved_vs_union": [
+     -5.75,
+     -0.75
+    ],
+    "false_pairs_cisir": 0.0,
+    "false_pairs_union": 0.0,
+    "complexity_advantage": false,
+    "union_criterion_ok": false
+   },
+   "shared_n2048": {
+    "best_comparator": "fixed_pooled",
+    "rel_degradation_vs_best_comparator": 0.07309100260130563,
+    "no_large_degradation": true
+   },
+   "localized_n2048": {
+    "best_comparator": "union_enet_refit",
+    "rel_degradation_vs_best_comparator": 0.0654549026364637,
+    "no_large_degradation": true
+   }
+  },
+  "smoke": false
+ },
+ "decision": "J3 FAIL: STOP J4/J5/J7; preserve negative result (see j3_summary.json)",
+ "job": "J3"
+}

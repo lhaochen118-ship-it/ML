@@ -1,0 +1,1271 @@
+{
+ "gate": {
+  "cells": {
+   "mixed_n512": {
+    "means_excess_mse": {
+     "cisir": 0.22384034755668145,
+     "fixed_pooled": 1.0156154338818066,
+     "fixed_walsh": 0.2607499276448771,
+     "fixed_local": 0.22449270743286096,
+     "global_select": 0.2085992285900579,
+     "union_enet": 0.49947484365665024,
+     "union_enet_refit": 0.014994297060198126,
+     "group_lasso": 0.46801006315662835,
+     "group_lasso_refit": 0.05648901584240995,
+     "union_enet_refit_natural": 0.23487430591437933,
+     "group_lasso_refit_natural": 0.05648901584240995,
+     "cisir_raw": 0.03494134025673202,
+     "oracle_pairs_local": 0.05648901584240995
+    },
+    "best_fixed": "fixed_local",
+    "rel_improvement_vs_best_fixed": 0.0029059290327931864,
+    "paired_ci_improvement": [
+     -0.06517849335255145,
+     0.03875980180514184
+    ],
+    "primary_ok": false,
+    "best_union": "union_enet_refit",
+    "paired_ci_vs_union": [
+     -0.30129763681456667,
+     -0.11260036340681444
+    ],
+    "beats_union": false,
+    "terms_cisir": 3.0833333333333335,
+    "terms_union": 3.0833333333333335,
+    "paired_ci_terms_saved_vs_union": [
+     -1.4166666666666667,
+     0.9166666666666666
+    ],
+    "false_pairs_cisir": 0.0,
+    "false_pairs_union": 0.0,
+    "complexity_advantage": false,
+    "union_criterion_ok": false
+   },
+   "mixed_n2048": {
+    "means_excess_mse": {
+     "cisir": 0.005711066772896984,
+     "fixed_pooled": 0.9889141062278184,
+     "fixed_walsh": 0.0076863843960606045,
+     "fixed_local": 0.012476834520970351,
+     "global_select": 0.008087043746280125,
+     "union_enet": 0.12898222427659942,
+     "union_enet_refit": 0.004469928298746916,
+     "group_lasso": 0.09577791615894428,
+     "group_lasso_refit": 0.014646176242637171,
+     "union_enet_refit_natural": 0.028813333251805868,
+     "group_lasso_refit_natural": 0.014646176242637171,
+     "cisir_raw": 0.009867354993166948,
+     "oracle_pairs_local": 0.014646176242637171
+    },
+    "best_fixed": "fixed_walsh",
+    "rel_improvement_vs_best_fixed": 0.25698918000718285,
+    "paired_ci_improvement": [
+     0.0010123203536115443,
+     0.00308494368672672
+    ],
+    "primary_ok": true,
+    "best_union": "union_enet_refit",
+    "paired_ci_vs_union": [
+     -0.002882353679735125,
+     0.0003911408225918975
+    ],
+    "beats_union": false,
+    "terms_cisir": 6.333333333333333,
+    "terms_union": 3.25,
+    "paired_ci_terms_saved_vs_union": [
+     -5.75,
+     -0.75
+    ],
+    "false_pairs_cisir": 0.0,
+    "false_pairs_union": 0.0,
+    "complexity_advantage": false,
+    "union_criterion_ok": false
+   },
+   "shared_n2048": {
+    "means_excess_mse": {
+     "cisir": 0.004510084779997463,
+     "fixed_pooled": 0.004202891245070975,
+     "fixed_walsh": 0.004510084779997463,
+     "fixed_local": 0.01557428569952024,
+     "global_select": 0.004202891245070975,
+     "union_enet": 0.12416114982834547,
+     "union_enet_refit": 0.005182237936738425,
+     "group_lasso": 0.09685626146180537,
+     "group_lasso_refit": 0.015574285699520228,
+     "union_enet_refit_natural": 0.03208892269173181,
+     "group_lasso_refit_natural": 0.015574285699520228,
+     "cisir_raw": 0.007358157776570749,
+     "oracle_pairs_local": 0.015574285699520228
+    },
+    "best_comparator": "fixed_pooled",
+    "rel_degradation_vs_best_comparator": 0.07309100260130563,
+    "no_large_degradation": true
+   },
+   "localized_n2048": {
+    "means_excess_mse": {
+     "cisir": 0.005391965498979465,
+     "fixed_pooled": 1.817921904829718,
+     "fixed_walsh": 0.015907615615449348,
+     "fixed_local": 0.005391965498979465,
+     "global_select": 0.005391965498979465,
+     "union_enet": 0.1220955730851333,
+     "union_enet_refit": 0.0050607167751887654,
+     "group_lasso": 0.08825134098392808,
+     "group_lasso_refit": 0.015907613895017218,
+     "union_enet_refit_natural": 0.023559582916606727,
+     "group_lasso_refit_natural": 0.015907613895017218,
+     "cisir_raw": 0.014953409182582299,
+     "oracle_pairs_local": 0.015907613895017218
+    },
+    "best_comparator": "union_enet_refit",
+    "rel_degradation_vs_best_comparator": 0.0654549026364637,
+    "no_large_degradation": true
+   }
+  },
+  "primary_mixed_ok": true,
+  "primary_ok_at_n": [
+   2048
+  ],
+  "single_family_no_degradation": true,
+  "union_criterion_ok": false,
+  "pass": false
+ },
+ "config": {
+  "cells": [
+   [
+    "mixed",
+    512
+   ],
+   [
+    "mixed",
+    2048
+   ],
+   [
+    "shared",
+    2048
+   ],
+   [
+    "localized",
+    2048
+   ]
+  ],
+  "seeds": [
+   400,
+   401,
+   402,
+   403,
+   404,
+   405,
+   406,
+   407,
+   408,
+   409,
+   410,
+   411
+  ],
+  "p": 64,
+  "n_test": 4096,
+  "n_perm": 99,
+  "smoke": false,
+  "methods": [
+   "cisir",
+   "fixed_pooled",
+   "fixed_walsh",
+   "fixed_local",
+   "global_select",
+   "union_enet",
+   "union_enet_refit",
+   "group_lasso",
+   "group_lasso_refit",
+   "union_enet_refit_natural",
+   "group_lasso_refit_natural",
+   "cisir_raw",
+   "oracle_pairs_local"
+  ],
+  "comparators": [
+   "fixed_pooled",
+   "fixed_walsh",
+   "fixed_local",
+   "global_select",
+   "union_enet",
+   "union_enet_refit",
+   "group_lasso",
+   "group_lasso_refit"
+  ]
+ },
+ "item_seconds": {
+  "mixed_2048_400": 4.215881660000036,
+  "mixed_2048_401": 4.320948472999987,
+  "mixed_2048_402": 4.2705763490000095,
+  "mixed_2048_403": 4.210394373999975,
+  "mixed_2048_404": 3.9855205879999858,
+  "mixed_2048_405": 4.147499492999998,
+  "mixed_2048_406": 4.129900336999981,
+  "mixed_2048_407": 4.026471769000011,
+  "mixed_2048_408": 3.96095425499999,
+  "mixed_2048_409": 3.811854335000021,
+  "mixed_2048_410": 3.8525799199999824,
+  "mixed_2048_411": 3.85120974299997,
+  "shared_2048_400": 3.952820846999998,
+  "shared_2048_401": 4.014653640999995,
+  "shared_2048_402": 3.983158607000007,
+  "shared_2048_403": 4.059159528000009,
+  "shared_2048_404": 3.7682562329999882,
+  "shared_2048_405": 3.854521513000009,
+  "shared_2048_406": 3.814535549000027,
+  "shared_2048_407": 3.992198648999988,
+  "shared_2048_408": 3.747987588000001,
+  "shared_2048_409": 3.7825482800000145,
+  "shared_2048_410": 3.7541999160000046,
+  "shared_2048_411": 3.789448851999964,
+  "localized_2048_400": 3.9957222099999967,
+  "localized_2048_401": 3.892838797999957,
+  "localized_2048_402": 3.919843454000045,
+  "localized_2048_403": 3.72457261400001,
+  "localized_2048_404": 3.9647507020000035,
+  "localized_2048_405": 3.9156062000000134,
+  "localized_2048_406": 3.8564365350000003,
+  "localized_2048_407": 3.6793678829999976,
+  "localized_2048_408": 3.637392558999977,
+  "localized_2048_409": 3.834979516999965,
+  "localized_2048_410": 3.7210067870000216,
+  "localized_2048_411": 3.8233201709999776,
+  "mixed_512_400": 2.029168097999957,
+  "mixed_512_401": 2.1534411490000025,
+  "mixed_512_402": 2.3148508969999853,
+  "mixed_512_403": 2.18747345700001,
+  "mixed_512_404": 2.0621867799999904,
+  "mixed_512_405": 2.0811803969999687,
+  "mixed_512_406": 1.952174776999982,
+  "mixed_512_407": 2.0710672719999934,
+  "mixed_512_408": 2.038456105000023,
+  "mixed_512_409": 1.9419355379999956,
+  "mixed_512_410": 2.025413241000024,
+  "mixed_512_411": 1.8678967799999668
+ },
+ "truth": {
+  "mixed_2048_400": {
+   "pairs": [
+    [
+     6,
+     17
+    ],
+    [
+     10,
+     38
+    ],
+    [
+     20,
+     27
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_2048_401": {
+   "pairs": [
+    [
+     18,
+     45
+    ],
+    [
+     27,
+     33
+    ],
+    [
+     32,
+     58
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_2048_402": {
+   "pairs": [
+    [
+     6,
+     59
+    ],
+    [
+     20,
+     56
+    ],
+    [
+     26,
+     46
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_2048_403": {
+   "pairs": [
+    [
+     3,
+     63
+    ],
+    [
+     6,
+     24
+    ],
+    [
+     38,
+     43
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_2048_404": {
+   "pairs": [
+    [
+     1,
+     27
+    ],
+    [
+     40,
+     45
+    ],
+    [
+     42,
+     54
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_2048_405": {
+   "pairs": [
+    [
+     14,
+     20
+    ],
+    [
+     16,
+     58
+    ],
+    [
+     45,
+     48
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_2048_406": {
+   "pairs": [
+    [
+     8,
+     26
+    ],
+    [
+     18,
+     52
+    ],
+    [
+     20,
+     33
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_2048_407": {
+   "pairs": [
+    [
+     3,
+     4
+    ],
+    [
+     15,
+     29
+    ],
+    [
+     18,
+     59
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_2048_408": {
+   "pairs": [
+    [
+     23,
+     28
+    ],
+    [
+     27,
+     44
+    ],
+    [
+     46,
+     63
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_2048_409": {
+   "pairs": [
+    [
+     12,
+     16
+    ],
+    [
+     19,
+     41
+    ],
+    [
+     39,
+     47
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_2048_410": {
+   "pairs": [
+    [
+     10,
+     11
+    ],
+    [
+     22,
+     43
+    ],
+    [
+     26,
+     32
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_2048_411": {
+   "pairs": [
+    [
+     8,
+     29
+    ],
+    [
+     25,
+     47
+    ],
+    [
+     39,
+     50
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "shared_2048_400": {
+   "pairs": [
+    [
+     2,
+     18
+    ],
+    [
+     31,
+     50
+    ],
+    [
+     37,
+     53
+    ]
+   ],
+   "types": [
+    "shared",
+    "shared",
+    "shared"
+   ]
+  },
+  "shared_2048_401": {
+   "pairs": [
+    [
+     11,
+     20
+    ],
+    [
+     28,
+     38
+    ],
+    [
+     35,
+     57
+    ]
+   ],
+   "types": [
+    "shared",
+    "shared",
+    "shared"
+   ]
+  },
+  "shared_2048_402": {
+   "pairs": [
+    [
+     5,
+     20
+    ],
+    [
+     19,
+     42
+    ],
+    [
+     46,
+     57
+    ]
+   ],
+   "types": [
+    "shared",
+    "shared",
+    "shared"
+   ]
+  },
+  "shared_2048_403": {
+   "pairs": [
+    [
+     0,
+     25
+    ],
+    [
+     1,
+     39
+    ],
+    [
+     4,
+     60
+    ]
+   ],
+   "types": [
+    "shared",
+    "shared",
+    "shared"
+   ]
+  },
+  "shared_2048_404": {
+   "pairs": [
+    [
+     6,
+     7
+    ],
+    [
+     24,
+     27
+    ],
+    [
+     33,
+     48
+    ]
+   ],
+   "types": [
+    "shared",
+    "shared",
+    "shared"
+   ]
+  },
+  "shared_2048_405": {
+   "pairs": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     43,
+     49
+    ]
+   ],
+   "types": [
+    "shared",
+    "shared",
+    "shared"
+   ]
+  },
+  "shared_2048_406": {
+   "pairs": [
+    [
+     1,
+     62
+    ],
+    [
+     4,
+     18
+    ],
+    [
+     11,
+     14
+    ]
+   ],
+   "types": [
+    "shared",
+    "shared",
+    "shared"
+   ]
+  },
+  "shared_2048_407": {
+   "pairs": [
+    [
+     4,
+     62
+    ],
+    [
+     23,
+     37
+    ],
+    [
+     58,
+     61
+    ]
+   ],
+   "types": [
+    "shared",
+    "shared",
+    "shared"
+   ]
+  },
+  "shared_2048_408": {
+   "pairs": [
+    [
+     16,
+     18
+    ],
+    [
+     43,
+     52
+    ],
+    [
+     49,
+     59
+    ]
+   ],
+   "types": [
+    "shared",
+    "shared",
+    "shared"
+   ]
+  },
+  "shared_2048_409": {
+   "pairs": [
+    [
+     1,
+     53
+    ],
+    [
+     11,
+     15
+    ],
+    [
+     40,
+     45
+    ]
+   ],
+   "types": [
+    "shared",
+    "shared",
+    "shared"
+   ]
+  },
+  "shared_2048_410": {
+   "pairs": [
+    [
+     17,
+     22
+    ],
+    [
+     32,
+     54
+    ],
+    [
+     38,
+     49
+    ]
+   ],
+   "types": [
+    "shared",
+    "shared",
+    "shared"
+   ]
+  },
+  "shared_2048_411": {
+   "pairs": [
+    [
+     0,
+     46
+    ],
+    [
+     4,
+     63
+    ],
+    [
+     9,
+     23
+    ]
+   ],
+   "types": [
+    "shared",
+    "shared",
+    "shared"
+   ]
+  },
+  "localized_2048_400": {
+   "pairs": [
+    [
+     22,
+     31
+    ],
+    [
+     25,
+     36
+    ],
+    [
+     26,
+     59
+    ]
+   ],
+   "types": [
+    "localized",
+    "localized",
+    "localized"
+   ]
+  },
+  "localized_2048_401": {
+   "pairs": [
+    [
+     8,
+     30
+    ],
+    [
+     17,
+     56
+    ],
+    [
+     25,
+     43
+    ]
+   ],
+   "types": [
+    "localized",
+    "localized",
+    "localized"
+   ]
+  },
+  "localized_2048_402": {
+   "pairs": [
+    [
+     2,
+     57
+    ],
+    [
+     5,
+     60
+    ],
+    [
+     6,
+     32
+    ]
+   ],
+   "types": [
+    "localized",
+    "localized",
+    "localized"
+   ]
+  },
+  "localized_2048_403": {
+   "pairs": [
+    [
+     0,
+     37
+    ],
+    [
+     11,
+     63
+    ],
+    [
+     25,
+     49
+    ]
+   ],
+   "types": [
+    "localized",
+    "localized",
+    "localized"
+   ]
+  },
+  "localized_2048_404": {
+   "pairs": [
+    [
+     2,
+     61
+    ],
+    [
+     11,
+     43
+    ],
+    [
+     30,
+     54
+    ]
+   ],
+   "types": [
+    "localized",
+    "localized",
+    "localized"
+   ]
+  },
+  "localized_2048_405": {
+   "pairs": [
+    [
+     0,
+     9
+    ],
+    [
+     7,
+     49
+    ],
+    [
+     24,
+     47
+    ]
+   ],
+   "types": [
+    "localized",
+    "localized",
+    "localized"
+   ]
+  },
+  "localized_2048_406": {
+   "pairs": [
+    [
+     7,
+     20
+    ],
+    [
+     26,
+     55
+    ],
+    [
+     33,
+     44
+    ]
+   ],
+   "types": [
+    "localized",
+    "localized",
+    "localized"
+   ]
+  },
+  "localized_2048_407": {
+   "pairs": [
+    [
+     1,
+     45
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     14,
+     54
+    ]
+   ],
+   "types": [
+    "localized",
+    "localized",
+    "localized"
+   ]
+  },
+  "localized_2048_408": {
+   "pairs": [
+    [
+     4,
+     49
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     14,
+     20
+    ]
+   ],
+   "types": [
+    "localized",
+    "localized",
+    "localized"
+   ]
+  },
+  "localized_2048_409": {
+   "pairs": [
+    [
+     1,
+     26
+    ],
+    [
+     4,
+     29
+    ],
+    [
+     9,
+     38
+    ]
+   ],
+   "types": [
+    "localized",
+    "localized",
+    "localized"
+   ]
+  },
+  "localized_2048_410": {
+   "pairs": [
+    [
+     0,
+     31
+    ],
+    [
+     8,
+     38
+    ],
+    [
+     40,
+     57
+    ]
+   ],
+   "types": [
+    "localized",
+    "localized",
+    "localized"
+   ]
+  },
+  "localized_2048_411": {
+   "pairs": [
+    [
+     5,
+     17
+    ],
+    [
+     11,
+     19
+    ],
+    [
+     32,
+     62
+    ]
+   ],
+   "types": [
+    "localized",
+    "localized",
+    "localized"
+   ]
+  },
+  "mixed_512_400": {
+   "pairs": [
+    [
+     0,
+     58
+    ],
+    [
+     12,
+     61
+    ],
+    [
+     22,
+     26
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_512_401": {
+   "pairs": [
+    [
+     0,
+     16
+    ],
+    [
+     25,
+     52
+    ],
+    [
+     57,
+     62
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_512_402": {
+   "pairs": [
+    [
+     12,
+     55
+    ],
+    [
+     23,
+     41
+    ],
+    [
+     26,
+     38
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_512_403": {
+   "pairs": [
+    [
+     6,
+     35
+    ],
+    [
+     9,
+     33
+    ],
+    [
+     14,
+     54
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_512_404": {
+   "pairs": [
+    [
+     3,
+     45
+    ],
+    [
+     20,
+     50
+    ],
+    [
+     41,
+     43
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_512_405": {
+   "pairs": [
+    [
+     0,
+     28
+    ],
+    [
+     11,
+     51
+    ],
+    [
+     15,
+     30
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_512_406": {
+   "pairs": [
+    [
+     4,
+     19
+    ],
+    [
+     39,
+     53
+    ],
+    [
+     46,
+     55
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_512_407": {
+   "pairs": [
+    [
+     2,
+     41
+    ],
+    [
+     3,
+     14
+    ],
+    [
+     5,
+     26
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_512_408": {
+   "pairs": [
+    [
+     10,
+     40
+    ],
+    [
+     19,
+     21
+    ],
+    [
+     45,
+     57
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_512_409": {
+   "pairs": [
+    [
+     2,
+     28
+    ],
+    [
+     10,
+     63
+    ],
+    [
+     52,
+     53
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_512_410": {
+   "pairs": [
+    [
+     0,
+     39
+    ],
+    [
+     2,
+     44
+    ],
+    [
+     20,
+     54
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  },
+  "mixed_512_411": {
+   "pairs": [
+    [
+     14,
+     15
+    ],
+    [
+     19,
+     43
+    ],
+    [
+     21,
+     58
+    ]
+   ],
+   "types": [
+    "shared",
+    "switch",
+    "localized"
+   ]
+  }
+ },
+ "deps": {
+  "prereg_scope": "synthetic_and_real",
+  "prereg_sha256": "d569924826ff9bad2311253a7f07f503c6f967e5eaedfe811ecd4d7b62425575",
+  "j2_null_calibrated": {
+   "any_false": 0,
+   "n": 40,
+   "rate": 0.0,
+   "clopper_pearson_95": [
+    0.0,
+    0.08809730287880237
+   ],
+   "mean_false_pairs": 0.0
+  }
+ },
+ "nuisance_residual_branch": "not run: generator has no additive nuisance (not justified)"
+}

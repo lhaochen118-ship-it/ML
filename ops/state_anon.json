@@ -210,13 +210,17 @@
   "wave": 1
  },
  "cisir-J3": {
+  "decision": "J3 FAIL: STOP J4/J5/J7; preserve negative result (see j3_summary.json)",
+  "elapsed_s": 49.84,
+  "finished_at": 1797009479.5678878,
+  "kaggle_state": "COMPLETE",
   "kind": "cpu",
   "owner": "k05",
   "pushed_at": 1797009391.6294243,
   "shape": "cpu",
   "slug": "ml-cisir-j3",
   "started_at": 1797009433.503169,
-  "status": "RUNNING",
+  "status": "FAIL",
   "track": "cisir",
   "tries": 1,
   "wave": 1
@@ -254,12 +258,16 @@
   "wave": 1
  },
  "gcmr-K2": {
+  "decision": "K2 PASS: graph-aware witness selection beats fixed/random and does not lose to max-certificate-only.",
+  "elapsed_s": 15.46,
+  "finished_at": 1797009487.136327,
+  "kaggle_state": "COMPLETE",
   "kind": "cpu",
   "owner": "k05",
   "pushed_at": 1797009437.3150184,
   "shape": "cpu",
   "slug": "ml-gcmr-k2",
-  "status": "PUSHED",
+  "status": "PASS",
   "track": "gcmr",
   "tries": 1,
   "wave": 1
@@ -270,7 +278,8 @@
   "pushed_at": 1797009441.3257697,
   "shape": "cpu",
   "slug": "ml-gcmr-k3",
-  "status": "PUSHED",
+  "started_at": 1797009489.7793543,
+  "status": "RUNNING",
   "track": "gcmr",
   "tries": 1,
   "wave": 1

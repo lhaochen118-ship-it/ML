@@ -1,0 +1,82 @@
+{
+ "status": "PASS",
+ "criteria": {
+  "theory_tree_cycle_correct": true,
+  "min_median_cert_gain": 0.005,
+  "min_width_reduction": 0.2,
+  "same_cert_tol": 0.0005,
+  "graph_vs_fixed_ok": true,
+  "graph_vs_random_ok": true,
+  "graph_not_lose_to_max_cert_only": true,
+  "no_certificate_violation": true
+ },
+ "evidence": {
+  "pooled_medians": {
+   "all_moments": {
+    "cert": 0.0008895402986010951,
+    "W": 0.6139508838513852
+   },
+   "fixed": {
+    "cert": 0.00026004216817044354,
+    "W": 0.9070814709628463
+   },
+   "graph_aware": {
+    "cert": 0.0007110989287471129,
+    "W": 0.6139508838513851
+   },
+   "max_cert_only": {
+    "cert": 0.0008822425503947303,
+    "W": 0.8834124763330707
+   },
+   "random_locked": {
+    "cert": 0.00048785580449686077,
+    "W": 0.8716624763330707
+   }
+  },
+  "gate_selection": {
+   "vs_fixed": {
+    "cert_improvement": 0.0004510567605766694,
+    "cert_ok": false,
+    "width_ratio": 0.6768420516843875,
+    "width_ok": true,
+    "ok": true
+   },
+   "vs_random": {
+    "cert_improvement": 0.00022324312425025215,
+    "cert_ok": false,
+    "width_ratio": 0.7043447441194984,
+    "width_ok": true,
+    "ok": true
+   },
+   "vs_max_cert_only": {
+    "cert_diff": -0.0001711436216476174,
+    "not_lose_cert": true,
+    "width_diff": -0.26946159248168566,
+    "not_lose_width": true,
+    "ok": true
+   },
+   "ok": true
+  },
+  "theory": {
+   "rank_fail": 0,
+   "bridge_exact_fail": 0,
+   "cycle_interior_fail": 0,
+   "cycle_capacity_binding": 32,
+   "bridge_bound_fail": 0,
+   "tree_nullity_fail": 0,
+   "one_cycle_nullity_fail": 0,
+   "max_bridge_exact": 0.0,
+   "max_bound_excess": 4.163336342344337e-17,
+   "n_bridges": 168,
+   "n_cycle_edges": 1096
+  },
+  "selection_agreement": {
+   "graph_eq_maxcert": 0.2916666666666667,
+   "graph_eq_fixed": 0.2916666666666667,
+   "graph_eq_random": 0.16666666666666666
+  },
+  "n_instances": 24
+ },
+ "decision": "K2 PASS: graph-aware witness selection beats fixed/random and does not lose to max-certificate-only.",
+ "job": "K2"
+}
