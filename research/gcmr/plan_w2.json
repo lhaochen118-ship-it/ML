@@ -1,0 +1,23 @@
+[
+ {"id": "gcmr-K7-theory", "track": "gcmr", "job": "K7-theory", "wave": 2, "kind": "cpu",
+  "entry": "research/gcmr/code/k7_theory.py", "code_dirs": ["research/gcmr/code"],
+  "cfg": {"job": "K7-theory"}, "deps": ["gcmr-K0", "gcmr-K2", "gcmr-K3"], "est_min": 3, "pip": [], "prio": 3,
+  "results_dir": "research/gcmr/results"},
+ {"id": "gcmr-K4", "track": "gcmr", "job": "K4", "wave": 2, "kind": "cpu",
+  "entry": "research/gcmr/code/k4_controlled_real.py", "code_dirs": ["research/gcmr/code"],
+  "cfg": {"job": "K4", "timeout_s": 180}, "deps": ["gcmr-K0", "gcmr-K2", "gcmr-K3"], "est_min": 8, "pip": [],
+  "prio": 1, "results_dir": "research/gcmr/results"},
+ {"id": "gcmr-K5", "track": "gcmr", "job": "K5", "wave": 2, "kind": "cpu",
+  "entry": "research/gcmr/code/k5_natural_shift.py", "code_dirs": ["research/gcmr/code"],
+  "cfg": {"job": "K5", "timeout_s": 300}, "deps": ["gcmr-K0", "gcmr-K2", "gcmr-K3"], "est_min": 12, "pip": [],
+  "prio": 2, "results_dir": "research/gcmr/results"},
+ {"id": "gcmr-K6", "track": "gcmr", "job": "K6", "wave": 2, "kind": "cpu",
+  "entry": "research/gcmr/code/k6_locked_confirmation.py", "code_dirs": ["research/gcmr/code"],
+  "cfg": {"job": "K6", "timeout_s": 180}, "deps": ["gcmr-K0", "gcmr-K4"], "est_min": 15, "pip": ["xlrd"],
+  "prio": 4, "results_dir": "research/gcmr/results"},
+ {"id": "gcmr-K7-final", "track": "gcmr", "job": "K7-final", "wave": 2, "kind": "cpu",
+  "entry": "research/gcmr/code/k7_final.py", "code_dirs": ["research/gcmr/code"],
+  "cfg": {"job": "K7-final"}, "deps": ["gcmr-K0", "gcmr-K2", "gcmr-K3"],
+  "deps_terminal": ["gcmr-K4", "gcmr-K5", "gcmr-K6"], "est_min": 3, "pip": [], "prio": 5,
+  "results_dir": "research/gcmr/results"}
+]
