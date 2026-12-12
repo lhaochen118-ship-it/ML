@@ -15,10 +15,14 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 TEMPLATE = '''import base64, io, os, subprocess, sys, tarfile, time
 PAYLOAD = "{payload}"
 os.makedirs("/kaggle/working/src", exist_ok=True)
-tarfile.open(fileobj=io.BytesIO(base64.b64decode(PAYLOAD)), mode="r:gz").extractall("/kaggle/working/src", filter="data")
+_t = tarfile.open(fileobj=io.BytesIO(base64.b64decode(PAYLOAD)), mode="r:gz")
+try:
+    _t.extractall("/kaggle/working/src", filter="data")
+except TypeError:
+    _t.extractall("/kaggle/working/src")
 os.chdir("/kaggle/working/src")
 os.environ["RESEARCH_COMMIT"] = "{commit}"
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements.lock.txt"], check=False)
+# Kaggle image packages are used as-is (versions are logged in run_metadata); pinned lock is for local reproduction.
 t0 = time.time()
 rc = subprocess.run({cmd!r}, shell=True).returncode
 print("JOB {job} exit code", rc, "runtime_sec", round(time.time() - t0, 1))
