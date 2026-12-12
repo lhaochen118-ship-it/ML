@@ -1,0 +1,134 @@
+{
+ "uci_adult": {
+  "medians": {
+   "graph_aware": {
+    "median_cert": 0.0,
+    "median_W": 0.2868552953320186
+   },
+   "fixed": {
+    "median_cert": 0.0005909714979596887,
+    "median_W": 0.5047503800161872
+   },
+   "random_locked": {
+    "median_cert": 0.0007558495043728229,
+    "median_W": 0.3878704257579979
+   },
+   "max_cert_only": {
+    "median_cert": 0.0014634615496449178,
+    "median_W": 0.40523475939845044
+   }
+  },
+  "k2_rule": {
+   "vs_fixed": {
+    "cert_improvement": -0.0005909714979596887,
+    "cert_ok": false,
+    "width_ratio": 0.5683112023072062,
+    "width_ok": false,
+    "ok": false
+   },
+   "vs_random": {
+    "cert_improvement": -0.0007558495043728229,
+    "cert_ok": false,
+    "width_ratio": 0.7395647522531011,
+    "width_ok": false,
+    "ok": false
+   },
+   "vs_max_cert_only": {
+    "cert_diff": -0.0014634615496449178,
+    "not_lose_cert": false,
+    "width_diff": -0.11837946406643185,
+    "not_lose_width": true,
+    "ok": false
+   },
+   "ok": false
+  }
+ },
+ "uci_bank_marketing": {
+  "medians": {
+   "graph_aware": {
+    "median_cert": 0.0,
+    "median_W": 0.2583196997705645
+   },
+   "fixed": {
+    "median_cert": 0.0,
+    "median_W": 0.39148871765329996
+   },
+   "random_locked": {
+    "median_cert": 0.0,
+    "median_W": 0.29397514640171646
+   },
+   "max_cert_only": {
+    "median_cert": 0.0,
+    "median_W": 0.3742194277932954
+   }
+  },
+  "k2_rule": {
+   "vs_fixed": {
+    "cert_improvement": 0.0,
+    "cert_ok": false,
+    "width_ratio": 0.6598394490625675,
+    "width_ok": true,
+    "ok": true
+   },
+   "vs_random": {
+    "cert_improvement": 0.0,
+    "cert_ok": false,
+    "width_ratio": 0.8787127174947339,
+    "width_ok": false,
+    "ok": false
+   },
+   "vs_max_cert_only": {
+    "cert_diff": 0.0,
+    "not_lose_cert": true,
+    "width_diff": -0.11589972802273091,
+    "not_lose_width": true,
+    "ok": true
+   },
+   "ok": false
+  }
+ },
+ "pooled": {
+  "medians": {
+   "graph_aware": {
+    "median_cert": 0.0,
+    "median_W": 0.2686050369963914
+   },
+   "fixed": {
+    "median_cert": 0.0,
+    "median_W": 0.445982549877241
+   },
+   "random_locked": {
+    "median_cert": 0.0,
+    "median_W": 0.3181738725961476
+   },
+   "max_cert_only": {
+    "median_cert": 6.791469600815408e-05,
+    "median_W": 0.38442181962470245
+   }
+  },
+  "k2_rule": {
+   "vs_fixed": {
+    "cert_improvement": 0.0,
+    "cert_ok": false,
+    "width_ratio": 0.6022770107716687,
+    "width_ok": true,
+    "ok": true
+   },
+   "vs_random": {
+    "cert_improvement": 0.0,
+    "cert_ok": false,
+    "width_ratio": 0.8442083405676962,
+    "width_ok": false,
+    "ok": false
+   },
+   "vs_max_cert_only": {
+    "cert_diff": -6.791469600815408e-05,
+    "not_lose_cert": true,
+    "width_diff": -0.11581678262831108,
+    "not_lose_width": true,
+    "ok": true
+   },
+   "ok": false
+  }
+ }
+}

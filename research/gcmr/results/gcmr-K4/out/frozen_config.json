@@ -1,0 +1,213 @@
+{
+ "protocol": {
+  "version": "gcmr-real-v1",
+  "delta": 0.05,
+  "accept_tol": 1e-08,
+  "violation_tol": 1e-07,
+  "bins": 4,
+  "pairs": [
+   [
+    "A",
+    4,
+    "B",
+    4
+   ],
+   [
+    "A",
+    4,
+    "B",
+    2
+   ],
+   [
+    "A",
+    2,
+    "B",
+    4
+   ],
+   [
+    "A",
+    2,
+    "B",
+    2
+   ]
+  ],
+  "family": "A4+A2+B4+B2 = 12 groups, M = 24 (same family-wise bands for every graph comparator)",
+  "random_lock": 777000,
+  "tie_tol": 1e-09,
+  "env_lock": 880000,
+  "boot_lock": 990000,
+  "boot_B": 10000,
+  "anchor": "sklearn LogisticRegression(max_iter=1000) on one-hot(categorical)+standardized(numeric), all view features, fit on D_train",
+  "view_model": "same LogisticRegression on the view's features only, fit on D_train",
+  "strong_baseline": "CatBoostClassifier default (1000 it.), random_seed=seed, thread_count=1, D_train",
+  "n_target": "= size of the locked target pool (controlled shift; resampled IID from the shifted law)",
+  "envs": [
+   {
+    "name": "flow_mix50_random",
+    "kind": "flow",
+    "lam": 0.5,
+    "cost": "random",
+    "lock": 0,
+    "valid": true
+   },
+   {
+    "name": "flow_full_random",
+    "kind": "flow",
+    "lam": 1.0,
+    "cost": "random",
+    "lock": 1,
+    "valid": true
+   },
+   {
+    "name": "flow_full_anti",
+    "kind": "flow",
+    "lam": 1.0,
+    "cost": "comonotone",
+    "lock": 2,
+    "valid": true
+   },
+   {
+    "name": "iid_control",
+    "kind": "flow",
+    "lam": 0.0,
+    "cost": null,
+    "lock": 3,
+    "valid": true,
+    "control": true
+   },
+   {
+    "name": "invalid_tilt",
+    "kind": "tilt",
+    "valid": false,
+    "rule": "class-1 cell law reweighted by (1 + a4) (A-marginal of Y=1 changes): Assumption A violated"
+   }
+  ],
+  "gate_k4": {
+   "rel_brier_reduction": 0.02,
+   "min_envs": 2,
+   "useful_cert": 0.002,
+   "ci": 0.95
+  },
+  "cell_mass_check": {
+   "min_bin_frac": 0.05,
+   "min_cells_with_rows": 8,
+   "min_rows_per_cell": 30
+  },
+  "views": {
+   "uci_adult": {
+    "A": [
+     "age",
+     "sex",
+     "race",
+     "marital-status",
+     "relationship",
+     "native-country"
+    ],
+    "B": [
+     "workclass",
+     "education",
+     "education-num",
+     "occupation",
+     "hours-per-week",
+     "capital-gain",
+     "capital-loss"
+    ],
+    "categorical": [],
+    "dropped": [
+     "fnlwgt (census sampling weight)",
+     "income",
+     "source_file"
+    ]
+   },
+   "uci_bank_marketing": {
+    "A": [
+     "age",
+     "job",
+     "marital",
+     "education",
+     "default",
+     "housing",
+     "loan"
+    ],
+    "B": [
+     "contact",
+     "month",
+     "day_of_week",
+     "campaign",
+     "pdays",
+     "previous",
+     "poutcome",
+     "emp.var.rate",
+     "cons.price.idx",
+     "cons.conf.idx",
+     "euribor3m",
+     "nr.employed"
+    ],
+    "categorical": [],
+    "dropped": [
+     "duration (UCI: known only after the call, label leakage)",
+     "time_index",
+     "time_quarter"
+    ]
+   },
+   "uci_default_credit": {
+    "A": [
+     "LIMIT_BAL",
+     "SEX",
+     "EDUCATION",
+     "MARRIAGE",
+     "AGE"
+    ],
+    "B": [
+     "PAY_0",
+     "PAY_2",
+     "PAY_3",
+     "PAY_4",
+     "PAY_5",
+     "PAY_6",
+     "BILL_AMT1",
+     "BILL_AMT2",
+     "BILL_AMT3",
+     "BILL_AMT4",
+     "BILL_AMT5",
+     "BILL_AMT6",
+     "PAY_AMT1",
+     "PAY_AMT2",
+     "PAY_AMT3",
+     "PAY_AMT4",
+     "PAY_AMT5",
+     "PAY_AMT6"
+    ],
+    "categorical": [
+     "SEX",
+     "EDUCATION",
+     "MARRIAGE"
+    ],
+    "dropped": [
+     "ID",
+     "default payment next month"
+    ]
+   }
+  }
+ },
+ "k4_seeds": [
+  4400,
+  4401,
+  4402,
+  4403,
+  4404
+ ],
+ "datasets_k4": [
+  "uci_adult",
+  "uci_bank_marketing"
+ ],
+ "catboost_iterations": null,
+ "code_sha256": {
+  "gcmr_real.py": "6247306236d16b0a35c135b769c09c23b79b6976681a2799a8c6c1d013f4a543",
+  "gcmr_core.py": "2d9b3015949ba4d5abe5d5d56f4a509a1f625e3a04b2aceb6c12b65262905afe",
+  "k4_controlled_real.py": "81f881a5afb37954d280f312dcf9bc5f5f9b26c548eb41409ece22fe3bbdaabf"
+ },
+ "manifest_sha256": "0b38e0b1e038b1f681b687a4c7492feb1fa189883d4414ba391553a1d5427aa3",
+ "frozen_before_target_evaluation": true,
+ "smoke": false
+}

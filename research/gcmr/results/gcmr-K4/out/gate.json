@@ -1,0 +1,116 @@
+{
+ "status": "FAIL",
+ "criteria": {
+  "rel_brier_reduction_min": 0.02,
+  "min_valid_envs": 2,
+  "useful_cert": 0.002,
+  "per_dataset_ok": {
+   "uci_adult": false,
+   "uci_bank_marketing": false
+  },
+  "no_conditional_degradation": true
+ },
+ "evidence": {
+  "per_dataset": {
+   "uci_adult": {
+    "envs": {
+     "flow_full_anti": {
+      "brier_source": 0.06650669000198296,
+      "brier_gcmr": 0.05999106508112728,
+      "rel_reduction": 0.09796946623958298,
+      "median_cert": 0.0014761492683660672
+     },
+     "flow_full_random": {
+      "brier_source": 0.13284212859317696,
+      "brier_gcmr": 0.13284212859317696,
+      "rel_reduction": 0.0,
+      "median_cert": 0.0
+     },
+     "flow_mix50_random": {
+      "brier_source": 0.09719234677475683,
+      "brier_gcmr": 0.09719234677475683,
+      "rel_reduction": 0.0,
+      "median_cert": 0.0
+     }
+    },
+    "n_envs_rel_reduction_ok": 1,
+    "criterion_a_2pct_in_2of3": false,
+    "median_cert": 0.0,
+    "paired_ci_gain": {
+     "mean": 0.0021718749736185585,
+     "lo": 0.000839083994543748,
+     "hi": 0.003866927917440302,
+     "n": 15
+    },
+    "criterion_b_cert_and_ci": false,
+    "ok": false
+   },
+   "uci_bank_marketing": {
+    "envs": {
+     "flow_full_anti": {
+      "brier_source": 0.07173313468565776,
+      "brier_gcmr": 0.07040265921197705,
+      "rel_reduction": 0.018547571906776257,
+      "median_cert": 0.0002460870121947841
+     },
+     "flow_full_random": {
+      "brier_source": 0.07981015990794889,
+      "brier_gcmr": 0.07981015990794889,
+      "rel_reduction": 0.0,
+      "median_cert": 0.0
+     },
+     "flow_mix50_random": {
+      "brier_source": 0.07961166812586681,
+      "brier_gcmr": 0.07961166812586681,
+      "rel_reduction": 0.0,
+      "median_cert": 0.0
+     }
+    },
+    "n_envs_rel_reduction_ok": 0,
+    "criterion_a_2pct_in_2of3": false,
+    "median_cert": 0.0,
+    "paired_ci_gain": {
+     "mean": 0.0004434918245602326,
+     "lo": 0.0001572303924983411,
+     "hi": 0.0007816894777580666,
+     "n": 15
+    },
+    "criterion_b_cert_and_ci": false,
+    "ok": false
+   }
+  },
+  "degradation": {
+   "max_violation_valid_envs": 0.0,
+   "n_degraded_when_feasible": 0,
+   "degraded_rows": [],
+   "ok": true
+  },
+  "selection_real_H05_H06": {
+   "uci_adult": false,
+   "uci_bank_marketing": false,
+   "pooled": false
+  },
+  "iid_control_GCMR_graph": {
+   "changed": 0,
+   "n": 10,
+   "mean_gain": 0.0
+  },
+  "invalid_tilt_GCMR_graph": {
+   "labels_feasible": 10,
+   "changed": 0,
+   "degraded": 0,
+   "n": 10,
+   "mean_gain": 0.0
+  },
+  "catboost_vs_source_mean_gain_valid": 0.008205095501298141,
+  "frozen_config_sha256": "72b067989f63e73a08f25e7c36e8fa4a88f91bd154a3655a52ed3dfac9aa05e7",
+  "dep_gates": {
+   "gcmr-K0": "PASS",
+   "gcmr-K2": "PASS",
+   "gcmr-K3": "PASS"
+  },
+  "n_rows": 600
+ },
+ "decision": "K4 FAIL: registry criterion not met on every dataset (or conditional degradation) -> stop the practical-effectiveness claim; K6 is skipped by the launcher.",
+ "job": "K4"
+}

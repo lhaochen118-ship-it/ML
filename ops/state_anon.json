@@ -319,13 +319,17 @@
   "wave": 1
  },
  "gcmr-K4": {
+  "decision": "K4 FAIL: registry criterion not met on every dataset (or conditional degradation) -> stop the practical-effectiveness claim; K6 is skipped by the launcher.",
+  "elapsed_s": 258.8,
+  "finished_at": 1797041965.5735543,
+  "kaggle_state": "COMPLETE",
   "kind": "cpu",
   "owner": "k01",
   "pushed_at": 1797041673.822585,
   "shape": "cpu",
   "slug": "ml-gcmr-k4",
   "started_at": 1797041712.5978088,
-  "status": "RUNNING",
+  "status": "FAIL",
   "track": "gcmr",
   "tries": 1,
   "wave": 2
@@ -340,6 +344,12 @@
   "status": "RUNNING",
   "track": "gcmr",
   "tries": 1,
+  "wave": 2
+ },
+ "gcmr-K6": {
+  "reason": "dep gcmr-K4 = FAIL",
+  "status": "SKIPPED",
+  "track": "gcmr",
   "wave": 2
  },
  "gcmr-K7-theory": {

@@ -1,0 +1,340 @@
+{
+ "manifest": {
+  "path": "/kaggle/working/src/research/gcmr/results/gcmr-K0/out/benchmark_manifest.json",
+  "sha256": "0b38e0b1e038b1f681b687a4c7492feb1fa189883d4414ba391553a1d5427aa3"
+ },
+ "datasets": {
+  "uci_adult": {
+   "download": {
+    "url": "https://archive.ics.uci.edu/static/public/2/adult.zip",
+    "archive_sha256": "7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb",
+    "archive_sha256_matches_manifest": true,
+    "member_sha256_ok": true,
+    "split_hash_ok": {
+     "train": true,
+     "cal": true,
+     "target_pool": true
+    },
+    "n_rows": 48842,
+    "info_label": "income contains '>50K'"
+   },
+   "cell_mass_check": {
+    "ok": true,
+    "bin_frac_A": [
+     0.2487203112203112,
+     0.2512285012285012,
+     0.24145167895167896,
+     0.2585995085995086
+    ],
+    "bin_frac_B": [
+     0.2498976248976249,
+     0.2480036855036855,
+     0.2440110565110565,
+     0.2580876330876331
+    ],
+    "cell_rows": [
+     2141,
+     1527,
+     824,
+     367,
+     1215,
+     1306,
+     1237,
+     1150,
+     787,
+     1085,
+     1377,
+     1468,
+     739,
+     927,
+     1329,
+     2057
+    ],
+    "cells_with_min_rows": 16,
+    "rule": {
+     "min_bin_frac": 0.05,
+     "min_cells_with_rows": 8,
+     "min_rows_per_cell": 30
+    }
+   },
+   "person_disjoint_overlaps": {
+    "train_cal": 0,
+    "train_pool": 0,
+    "cal_pool": 0
+   },
+   "person_disjoint": true,
+   "n_split": {
+    "train": 19536,
+    "cal": 9769,
+    "pool": 19537
+   },
+   "bins_edges_train": {
+    "A": [
+     0.0485872574813601,
+     0.1355058874398392,
+     0.4464153440203553
+    ],
+    "B": [
+     0.07738623735587515,
+     0.1574889221245567,
+     0.319636930268819
+    ]
+   },
+   "pool_vs_source_max_moment_drift": 0.00732454006898503,
+   "family_radius_at_pool_size": 0.03358059968869655,
+   "envs": {
+    "flow_mix50_random": {
+     "valid_by_construction": true,
+     "class0": {
+      "max_marginal_err_A": 2.7755575615628914e-17,
+      "max_marginal_err_B": 2.7755575615628914e-17,
+      "tv_coupling_shift": 0.2533396302793145,
+      "support_violation": 0.0,
+      "max_dup_factor": 2.5811907983761837
+     },
+     "class1": {
+      "max_marginal_err_A": 1.1102230246251565e-16,
+      "max_marginal_err_B": 5.551115123125783e-17,
+      "tv_coupling_shift": 0.2183457051961824,
+      "support_violation": 0.0,
+      "max_dup_factor": 10.152173913043478
+     }
+    },
+    "flow_full_random": {
+     "valid_by_construction": true,
+     "class0": {
+      "max_marginal_err_A": 0.0,
+      "max_marginal_err_B": 5.551115123125783e-17,
+      "tv_coupling_shift": 0.5977600863581163,
+      "support_violation": 0.0,
+      "max_dup_factor": 5.143540669856457
+     },
+     "class1": {
+      "max_marginal_err_A": 1.1102230246251565e-16,
+      "max_marginal_err_B": 2.7755575615628914e-17,
+      "tv_coupling_shift": 0.44687168610816547,
+      "support_violation": 0.0,
+      "max_dup_factor": 26.33333333333334
+     }
+    },
+    "flow_full_anti": {
+     "valid_by_construction": true,
+     "class0": {
+      "max_marginal_err_A": 0.0,
+      "max_marginal_err_B": 5.551115123125783e-17,
+      "tv_coupling_shift": 0.6313587909863716,
+      "support_violation": 0.0,
+      "max_dup_factor": 6.125356125356123
+     },
+     "class1": {
+      "max_marginal_err_A": 1.1102230246251565e-16,
+      "max_marginal_err_B": 2.7755575615628914e-17,
+      "tv_coupling_shift": 0.3546129374337222,
+      "support_violation": 0.0,
+      "max_dup_factor": 1.8786407766990292
+     }
+    },
+    "iid_control": {
+     "valid_by_construction": true,
+     "class0": {
+      "max_marginal_err_A": 0.0,
+      "max_marginal_err_B": 0.0,
+      "tv_coupling_shift": 0.0,
+      "support_violation": 0.0,
+      "max_dup_factor": 1.0000000000000002
+     },
+     "class1": {
+      "max_marginal_err_A": 0.0,
+      "max_marginal_err_B": 0.0,
+      "tv_coupling_shift": 0.0,
+      "support_violation": 0.0,
+      "max_dup_factor": 1.0
+     }
+    },
+    "invalid_tilt": {
+     "valid_by_construction": false,
+     "class0": {
+      "max_marginal_err_A": 0.0,
+      "max_marginal_err_B": 0.0,
+      "tv_coupling_shift": 0.0,
+      "support_violation": 0.0,
+      "max_dup_factor": 1.0000000000000002
+     },
+     "class1": {
+      "max_marginal_err_A": 0.09291831082861823,
+      "max_marginal_err_B": 0.005177263498140627,
+      "tv_coupling_shift": 0.09291831082861815,
+      "support_violation": 0.0,
+      "max_dup_factor": 1.1703381942289792
+     }
+    }
+   }
+  },
+  "uci_bank_marketing": {
+   "download": {
+    "url": "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip",
+    "archive_sha256": "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4",
+    "archive_sha256_matches_manifest": true,
+    "member_sha256_ok": true,
+    "split_hash_ok": {
+     "train": true,
+     "cal": true,
+     "target_pool": true
+    },
+    "n_rows": 41188,
+    "info_label": "y == 'yes'"
+   },
+   "cell_mass_check": {
+    "ok": true,
+    "bin_frac_A": [
+     0.2499544764795144,
+     0.25001517450682853,
+     0.24959028831562974,
+     0.2504400606980273
+    ],
+    "bin_frac_B": [
+     0.2498330804248862,
+     0.2499544764795144,
+     0.2488619119878604,
+     0.251350531107739
+    ],
+    "cell_rows": [
+     1341,
+     1179,
+     1059,
+     539,
+     1090,
+     1065,
+     1059,
+     905,
+     958,
+     1026,
+     1073,
+     1055,
+     727,
+     848,
+     909,
+     1642
+    ],
+    "cells_with_min_rows": 16,
+    "rule": {
+     "min_bin_frac": 0.05,
+     "min_cells_with_rows": 8,
+     "min_rows_per_cell": 30
+    }
+   },
+   "person_disjoint_overlaps": {
+    "train_cal": 0,
+    "train_pool": 0,
+    "cal_pool": 0
+   },
+   "person_disjoint": true,
+   "n_split": {
+    "train": 16475,
+    "cal": 8237,
+    "pool": 16476
+   },
+   "bins_edges_train": {
+    "A": [
+     0.07526028657954156,
+     0.10615076173622405,
+     0.13755134598437982
+    ],
+    "B": [
+     0.039803007063678446,
+     0.054165498727268266,
+     0.10185286009345075
+    ]
+   },
+   "pool_vs_source_max_moment_drift": 0.008098843714797188,
+   "family_radius_at_pool_size": 0.036569030510654875,
+   "envs": {
+    "flow_mix50_random": {
+     "valid_by_construction": true,
+     "class0": {
+      "max_marginal_err_A": 2.7755575615628914e-17,
+      "max_marginal_err_B": 8.326672684688674e-17,
+      "tv_coupling_shift": 0.342186218211649,
+      "support_violation": 0.0,
+      "max_dup_factor": 2.514208389715834
+     },
+     "class1": {
+      "max_marginal_err_A": 5.551115123125783e-17,
+      "max_marginal_err_B": 0.0,
+      "tv_coupling_shift": 0.16233766233766234,
+      "support_violation": 0.0,
+      "max_dup_factor": 2.8552631578947367
+     }
+    },
+    "flow_full_random": {
+     "valid_by_construction": true,
+     "class0": {
+      "max_marginal_err_A": 0.0,
+      "max_marginal_err_B": 1.1102230246251565e-16,
+      "tv_coupling_shift": 0.6663932184850972,
+      "support_violation": 0.0,
+      "max_dup_factor": 4.028416779431667
+     },
+     "class1": {
+      "max_marginal_err_A": 5.551115123125783e-17,
+      "max_marginal_err_B": 2.7755575615628914e-17,
+      "tv_coupling_shift": 0.41991341991341996,
+      "support_violation": 0.0,
+      "max_dup_factor": 4.710526315789474
+     }
+    },
+    "flow_full_anti": {
+     "valid_by_construction": true,
+     "class0": {
+      "max_marginal_err_A": 0.0,
+      "max_marginal_err_B": 1.1102230246251565e-16,
+      "tv_coupling_shift": 0.6057560842220401,
+      "support_violation": 0.0,
+      "max_dup_factor": 5.692160611854688
+     },
+     "class1": {
+      "max_marginal_err_A": 0.0,
+      "max_marginal_err_B": 0.0,
+      "tv_coupling_shift": 0.5097402597402598,
+      "support_violation": 0.0,
+      "max_dup_factor": 4.774193548387098
+     }
+    },
+    "iid_control": {
+     "valid_by_construction": true,
+     "class0": {
+      "max_marginal_err_A": 0.0,
+      "max_marginal_err_B": 0.0,
+      "tv_coupling_shift": 0.0,
+      "support_violation": 0.0,
+      "max_dup_factor": 1.0000000000000002
+     },
+     "class1": {
+      "max_marginal_err_A": 0.0,
+      "max_marginal_err_B": 0.0,
+      "tv_coupling_shift": 0.0,
+      "support_violation": 0.0,
+      "max_dup_factor": 1.0
+     }
+    },
+    "invalid_tilt": {
+     "valid_by_construction": false,
+     "class0": {
+      "max_marginal_err_A": 0.0,
+      "max_marginal_err_B": 0.0,
+      "tv_coupling_shift": 0.0,
+      "support_violation": 0.0,
+      "max_dup_factor": 1.0000000000000002
+     },
+     "class1": {
+      "max_marginal_err_A": 0.14604061694225623,
+      "max_marginal_err_B": 0.05977160362406253,
+      "tv_coupling_shift": 0.14849431078939274,
+      "support_violation": 0.0,
+      "max_dup_factor": 1.346448087431694
+     }
+    }
+   }
+  }
+ }
+}
