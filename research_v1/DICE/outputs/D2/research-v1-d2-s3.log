@@ -1,0 +1,23 @@
+[{"stream_name":"stdout","time":1215.679510887,"data":"S3_global_null n=2000 done 1211s\n"}
+,{"stream_name":"stdout","time":3238.404550869,"data":"S3_global_null n=5000 done 3234s\n"}
+,{"stream_name":"stdout","time":3238.554066496,"data":"      scenario    n                  method proc   FDR  FDR_se power  FWER  transitive_FD  overlap  seeds\n"}
+,{"stream_name":"stdout","time":3238.554105333,"data":"S3_global_null 2000 abl_additive_m_in_score   BH 0.040   0.028   NaN 0.040          0.000    0.953     50\n"}
+,{"stream_name":"stdout","time":3238.55412103,"data":"S3_global_null 2000            abl_prop_noZ   BH 0.380   0.069   NaN 0.380          0.000    0.953     50\n"}
+,{"stream_name":"stdout","time":3238.554126859,"data":"S3_global_null 2000                    dice   BH 0.080   0.039   NaN 0.080          0.000    0.953     50\n"}
+,{"stream_name":"stdout","time":3238.554130937,"data":"S3_global_null 2000             dice_oracle   BH 0.000   0.000   NaN 0.000          0.000    0.953     50\n"}
+,{"stream_name":"stdout","time":3238.554134993,"data":"S3_global_null 2000       full_pairwise_ols   BH 0.060   0.034   NaN 0.060          0.000    0.953     50\n"}
+,{"stream_name":"stdout","time":3238.55413897,"data":"S3_global_null 2000       marginal_pair_ols   BH 0.080   0.039   NaN 0.080          0.000    0.953     50\n"}
+,{"stream_name":"stdout","time":3238.554142915,"data":"S3_global_null 5000 abl_additive_m_in_score   BH 0.060   0.034   NaN 0.060          0.000    0.966     50\n"}
+,{"stream_name":"stdout","time":3238.554146703,"data":"S3_global_null 5000            abl_prop_noZ   BH 0.520   0.071   NaN 0.520          0.040    0.966     50\n"}
+,{"stream_name":"stdout","time":3238.554150436,"data":"S3_global_null 5000                    dice   BH 0.100   0.043   NaN 0.100          0.000    0.966     50\n"}
+,{"stream_name":"stdout","time":3238.554154192,"data":"S3_global_null 5000             dice_oracle   BH 0.000   0.000   NaN 0.000          0.000    0.966     50\n"}
+,{"stream_name":"stdout","time":3238.554157993,"data":"S3_global_null 5000       full_pairwise_ols   BH 0.160   0.052   NaN 0.160          0.000    0.966     50\n"}
+,{"stream_name":"stdout","time":3238.554162038,"data":"S3_global_null 5000       marginal_pair_ols   BH 0.060   0.034   NaN 0.060          0.000    0.966     50\n"}
+,{"stream_name":"stdout","time":3239.273832388,"data":"JOB D2-S3 exit code 0 runtime_sec 3238.1\n"}
+,{"stream_name":"stderr","time":3242.119055716,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3242.119107691,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3242.431940135,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3242.431971604,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3243.397602316,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3244.701696092,"data":"[NbConvertApp] Writing 305082 bytes to __results__.html\n"}
+]

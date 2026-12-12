@@ -1,0 +1,24 @@
+{
+ "job": "D2",
+ "gate_rule": "Null FDR <= q + 0.05 (q=0.10, BH); power does not collapse; robust to correlated predictors and nuisance misspecification",
+ "gate_passed": true,
+ "decision": "PASS_WITH_CAVEATS",
+ "seeds": 50, "n": [2000, 5000], "pairs": 45, "kaggle_runtime_sec_per_shard": [3150, 3203, 3234, 3018],
+ "key_results_BH": {
+  "dice_FDR_max": 0.100, "dice_FDR_range": "0.062-0.100 over 8 scenario x n cells",
+  "dice_power": {"S1": [0.93, 1.0], "S2_threeway": [0.95, 1.0], "S4_strong_corr(overlap 0.39)": [0.37, 0.70]},
+  "dice_transitive_pair_false_discovery": "0.00-0.02",
+  "marginal_pair_ols": "FDR 0.46-0.90, transitive pair rejected in 98-100% of seeds (fails, as predicted by D1)",
+  "full_pairwise_ols": "FDR 0.06-0.16 (exceeds tolerance once: S3 global null n=5000, 0.16), power higher than DICE in S4",
+  "dice_oracle_nuisances": "FDR 0.00 (conservative), power 0.58-1.00"
+ },
+ "ablations": {
+  "additive_m_in_score (outcome model misspecified, propensity correct)": "FDR 0.04-0.12: double robustness holds",
+  "propensity ignoring Z (propensity misspecified)": "FDR 0.25-0.88: INVALID; validity rests on the propensity model, since the LightGBM outcome model is not exact"
+ },
+ "caveats": [
+  "In this all-binary DGP the full pairwise OLS is (nearly) correctly specified and is a hard-to-beat baseline: DICE shows no power advantage, only comparable FDR. D3 must test settings where OLS is misspecified (ordinal/nonlinear main effects with correlation).",
+  "Under weak overlap (S4), power drops to 0.37-0.70 because 61% of z-mass is trimmed (by design: abstention rather than extrapolation).",
+  "BH on dependent split-sample p-values; BY results are in the raw CSV."
+ ]
+}

@@ -1,0 +1,23 @@
+[{"stream_name":"stdout","time":1140.704511507,"data":"S4_strong_corr n=2000 done 1135s\n"}
+,{"stream_name":"stdout","time":3022.781467781,"data":"S4_strong_corr n=5000 done 3017s\n"}
+,{"stream_name":"stdout","time":3022.914421654,"data":"      scenario    n                  method proc   FDR  FDR_se  power  FWER  transitive_FD  overlap  seeds\n"}
+,{"stream_name":"stdout","time":3022.914455513,"data":"S4_strong_corr 2000 abl_additive_m_in_score   BH 0.060   0.028  0.350 0.100          0.000    0.383     50\n"}
+,{"stream_name":"stdout","time":3022.914461416,"data":"S4_strong_corr 2000            abl_prop_noZ   BH 0.754   0.018  0.960 1.000          0.120    0.383     50\n"}
+,{"stream_name":"stdout","time":3022.914466026,"data":"S4_strong_corr 2000                    dice   BH 0.093   0.035  0.370 0.140          0.000    0.383     50\n"}
+,{"stream_name":"stdout","time":3022.914483673,"data":"S4_strong_corr 2000             dice_oracle   BH 0.000   0.000  0.580 0.000          0.000    0.383     50\n"}
+,{"stream_name":"stdout","time":3022.914489873,"data":"S4_strong_corr 2000       full_pairwise_ols   BH 0.122   0.031  0.840 0.280          0.000    0.383     50\n"}
+,{"stream_name":"stdout","time":3022.914494885,"data":"S4_strong_corr 2000       marginal_pair_ols   BH 0.758   0.026  1.000 0.980          0.980    0.383     50\n"}
+,{"stream_name":"stdout","time":3022.914499944,"data":"S4_strong_corr 5000 abl_additive_m_in_score   BH 0.080   0.025  0.750 0.180          0.000    0.393     50\n"}
+,{"stream_name":"stdout","time":3022.91450464,"data":"S4_strong_corr 5000            abl_prop_noZ   BH 0.877   0.005  1.000 1.000          0.200    0.393     50\n"}
+,{"stream_name":"stdout","time":3022.914510112,"data":"S4_strong_corr 5000                    dice   BH 0.077   0.029  0.700 0.140          0.000    0.393     50\n"}
+,{"stream_name":"stdout","time":3022.914514957,"data":"S4_strong_corr 5000             dice_oracle   BH 0.000   0.000  0.760 0.000          0.000    0.393     50\n"}
+,{"stream_name":"stdout","time":3022.91451963,"data":"S4_strong_corr 5000       full_pairwise_ols   BH 0.072   0.023  1.000 0.180          0.000    0.393     50\n"}
+,{"stream_name":"stdout","time":3022.914525038,"data":"S4_strong_corr 5000       marginal_pair_ols   BH 0.897   0.007  1.000 1.000          1.000    0.393     50\n"}
+,{"stream_name":"stdout","time":3023.700375739,"data":"JOB D2-S4 exit code 0 runtime_sec 3022.3\n"}
+,{"stream_name":"stderr","time":3026.538349554,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3026.538442218,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3026.881006709,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3026.881036121,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3027.86524004,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3029.170254706,"data":"[NbConvertApp] Writing 305082 bytes to __results__.html\n"}
+]
