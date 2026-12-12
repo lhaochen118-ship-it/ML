@@ -1,0 +1,36 @@
+{
+ "status": "FAIL",
+ "criteria": {
+  "theory_checks_ok": true,
+  "k0_pass": true,
+  "k2_pass": true,
+  "k4_pass": false,
+  "k4_real_selection_rule": false,
+  "k6_pass": false,
+  "k5_status": "FAIL"
+ },
+ "evidence": {
+  "job_status": {
+   "gcmr-K0": "PASS",
+   "gcmr-K2": "PASS",
+   "gcmr-K3": "PASS",
+   "gcmr-K4": "FAIL",
+   "gcmr-K5": "FAIL",
+   "gcmr-K6": "SKIPPED_OR_NOT_RUN (no outputs bundled)"
+  },
+  "decisions": {
+   "paper_method_graph_aware_selection": "NO-GO",
+   "practical_controlled_shift_claim": "NO-GO (K4 not PASS)",
+   "generalization_locked_confirmation": "NO-GO (K4/K6 not both PASS)",
+   "natural_shift_claim": "NO-GO: claims limited to controlled shift (K5 not PASS)",
+   "theory_as_contribution": "NO-GO as standalone contribution: T1/T3/T4/T5 are known or standard facts (contribution matrix)",
+   "acceptance_claim": "never claimed"
+  },
+  "no_go_reasons": [
+   "gcmr-K4 = FAIL (real controlled-shift benefit not established)",
+   "gcmr-K6 = SKIPPED_OR_NOT_RUN (no outputs bundled) (locked confirmation not established)"
+  ]
+ },
+ "decision": "K7-final FAIL = NO-GO paper method; negative/discovery ledger delivered (final_claim_ledger.md). gcmr-K4 = FAIL (real controlled-shift benefit not established); gcmr-K6 = SKIPPED_OR_NOT_RUN (no outputs bundled) (locked confirmation not established)",
+ "job": "K7-final"
+}

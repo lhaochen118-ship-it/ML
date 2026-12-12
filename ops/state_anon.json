@@ -357,12 +357,17 @@
   "wave": 2
  },
  "gcmr-K7-final": {
+  "decision": "K7-final FAIL = NO-GO paper method; negative/discovery ledger delivered (final_claim_ledger.md). gcmr-K4 = FAIL (real controlled-shift benefit not established); gcmr-K6 = SKIPPED_OR_NOT_RUN (no outputs bundled) (locked confirmation not established)",
+  "elapsed_s": 49.68,
+  "finished_at": 1797042328.617353,
+  "kaggle_state": "COMPLETE",
   "kind": "cpu",
   "owner": "k01",
   "pushed_at": 1797042228.2851088,
   "shape": "cpu",
   "slug": "ml-gcmr-k7-final",
-  "status": "PUSHED",
+  "started_at": 1797042261.3000221,
+  "status": "FAIL",
   "track": "gcmr",
   "tries": 1,
   "wave": 2
