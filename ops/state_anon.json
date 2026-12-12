@@ -335,13 +335,17 @@
   "wave": 2
  },
  "gcmr-K5": {
+  "decision": "K5 FAIL: source audit does not support Assumption A and/or no conditional improvement -> natural-shift claim dropped; GCMR claims limited to controlled shift. Environments whose drift exceeds the budget are reported invalid (no guarantee claimed).",
+  "elapsed_s": 492.01,
+  "finished_at": 1797042224.4131029,
+  "kaggle_state": "COMPLETE",
   "kind": "cpu",
   "owner": "k02",
   "pushed_at": 1797041677.698333,
   "shape": "cpu",
   "slug": "ml-gcmr-k5",
   "started_at": 1797041715.193793,
-  "status": "RUNNING",
+  "status": "FAIL",
   "track": "gcmr",
   "tries": 1,
   "wave": 2
@@ -350,6 +354,17 @@
   "reason": "dep gcmr-K4 = FAIL",
   "status": "SKIPPED",
   "track": "gcmr",
+  "wave": 2
+ },
+ "gcmr-K7-final": {
+  "kind": "cpu",
+  "owner": "k01",
+  "pushed_at": 1797042228.2851088,
+  "shape": "cpu",
+  "slug": "ml-gcmr-k7-final",
+  "status": "PUSHED",
+  "track": "gcmr",
+  "tries": 1,
   "wave": 2
  },
  "gcmr-K7-theory": {

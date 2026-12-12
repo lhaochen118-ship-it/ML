@@ -1,0 +1,182 @@
+{
+ "dataset": "wilds_civilcomments_v1.0",
+ "tried_before": {},
+ "download_sha256": "cfc65ff0cfc9e91f9afd2856d2212076ebb94deebfb6c5a1b2a32ccd97149b5f",
+ "split_hash_ok": {
+  "source": true,
+  "target": true
+ },
+ "manifest": {
+  "path": "/kaggle/working/src/research/gcmr/results/gcmr-K0/out/benchmark_manifest.json",
+  "sha256": "0b38e0b1e038b1f681b687a4c7492feb1fa189883d4414ba391553a1d5427aa3"
+ },
+ "encoders": {
+  "A": "HashingVectorizer(word 1-2-grams, 2^20, no sign) + LogisticRegression(max_iter=1000)",
+  "B": "HashingVectorizer(char_wb 3-5-grams, 2^20, no sign) + LogisticRegression(max_iter=1000)",
+  "anchor": "LogisticRegression(max_iter=1000) on [A|B] features",
+  "n_features": 1048576
+ },
+ "n_fit": 134519,
+ "n_cal": 134519,
+ "n_target": 133782,
+ "bins_edges_fit": {
+  "A": [
+   0.04017045091990244,
+   0.06614283176407747,
+   0.12357172165928665
+  ],
+  "B": [
+   0.029643978077797832,
+   0.05631509086879836,
+   0.12072426755733168
+  ]
+ },
+ "cell_mass_check": {
+  "ok": true,
+  "bin_frac_A": [
+   0.2500018584735242,
+   0.24999442457942744,
+   0.2500018584735242,
+   0.2500018584735242
+  ],
+  "bin_frac_B": [
+   0.2500018584735242,
+   0.24999442457942744,
+   0.2500018584735242,
+   0.2500018584735242
+  ],
+  "cell_rows": [
+   23763,
+   8357,
+   1425,
+   85,
+   8525,
+   15881,
+   8371,
+   852,
+   1310,
+   8830,
+   17755,
+   5735,
+   32,
+   561,
+   6079,
+   26958
+  ],
+  "cells_with_min_rows": 16,
+  "rule": {
+   "min_bin_frac": 0.05,
+   "min_cells_with_rows": 8,
+   "min_rows_per_cell": 30
+  }
+ },
+ "budget_d": 0.3554284208411196,
+ "audit_supports_assumption": false,
+ "source_domains": [
+  {
+   "domain": "male",
+   "n_cal": 14917,
+   "used": true,
+   "raw_drift": 0.14862969244026591,
+   "noise": 0.021219677975004833,
+   "excess": 0.1274100144652611,
+   "budget_without": 0.3554284208411196,
+   "covered_lodo": true
+  },
+  {
+   "domain": "female",
+   "n_cal": 18169,
+   "used": true,
+   "raw_drift": 0.12296770048790034,
+   "noise": 0.019724882674551365,
+   "excess": 0.10324281781334897,
+   "budget_without": 0.3554284208411196,
+   "covered_lodo": true
+  },
+  {
+   "domain": "LGBTQ",
+   "n_cal": 4241,
+   "used": true,
+   "raw_drift": 0.31643560066536525,
+   "noise": 0.035155776538066195,
+   "excess": 0.281279824127299,
+   "budget_without": 0.3554284208411196,
+   "covered_lodo": true
+  },
+  {
+   "domain": "christian",
+   "n_cal": 13422,
+   "used": true,
+   "raw_drift": 0.11018527578111553,
+   "noise": 0.02208282349628484,
+   "excess": 0.08810245228483068,
+   "budget_without": 0.3554284208411196,
+   "covered_lodo": true
+  },
+  {
+   "domain": "muslim",
+   "n_cal": 6974,
+   "used": true,
+   "raw_drift": 0.3358770305406179,
+   "noise": 0.028582283479497567,
+   "excess": 0.3072947470611203,
+   "budget_without": 0.3554284208411196,
+   "covered_lodo": true
+  },
+  {
+   "domain": "other_religions",
+   "n_cal": 3332,
+   "used": true,
+   "raw_drift": 0.1570177896833917,
+   "noise": 0.03898281554235162,
+   "excess": 0.11803497414104007,
+   "budget_without": 0.3554284208411196,
+   "covered_lodo": true
+  },
+  {
+   "domain": "black",
+   "n_cal": 4973,
+   "used": true,
+   "raw_drift": 0.38829954429152896,
+   "noise": 0.03287112345040936,
+   "excess": 0.3554284208411196,
+   "budget_without": 0.35438323750731543,
+   "covered_lodo": false
+  },
+  {
+   "domain": "white",
+   "n_cal": 8323,
+   "used": true,
+   "raw_drift": 0.38099543793360857,
+   "noise": 0.026612200426293114,
+   "excess": 0.35438323750731543,
+   "budget_without": 0.3554284208411196,
+   "covered_lodo": true
+  },
+  {
+   "domain": "none",
+   "n_cal": 80401,
+   "used": true,
+   "raw_drift": 0.09564851234444044,
+   "noise": 0.012157719718988394,
+   "excess": 0.08349079262545205,
+   "budget_without": 0.3554284208411196,
+   "covered_lodo": true
+  }
+ ],
+ "envs": {
+  "test_no_identity": 81235,
+  "test_gender_identity": 28193,
+  "test_religion_race_identity": 30732
+ },
+ "seeds": [
+  4500,
+  4501,
+  4502,
+  4503,
+  4504
+ ],
+ "n_t_rule": "min(12000, floor(0.8 |env|)) without replacement",
+ "protocol_version": "gcmr-real-v1",
+ "radius_rule": "d + e_s(n_cal) + e_t(n_t), M = 24, delta = .05"
+}
