@@ -51,3 +51,34 @@ Hardware: cloud container, 4 vCPU, 15 GB RAM, no GPU. Wave 0 needed no GPU and n
 ## Next eligible jobs
 D2 (DICE, 5 CPUh + 1 GPUh) and M2 (MIRAGE, 4 CPUh), independent of each other.
 Kaggle need from here on: **2 accounts** (see `kaggle/README.md`).
+
+---
+# Waves 1–3 report (2026-12-12, Kaggle CPU kernels + cloud container)
+
+| Job | Status | Key evidence |
+|---|---|---|
+| D2 | COMPLETED (PASS*) | BH FDR 0.06–0.10 at q=0.10. Marginal-pair screen FDR 0.46–0.90. Propensity must model Z (FDR up to 0.88 otherwise). |
+| D3 | COMPLETED (PASS*) | Curvature trap rejected by OLS 100%, DICE 0%. FDR does not rise as overlap shrinks. Power 0.30 at ρ=0.9 (abstention). |
+| **D4** | **COMPLETED (PASS, locked)** | Unseen DGP and seeds: FDR 0.113, power 0.988, traps 2.5%/5% (OLS curvature 100%). Wine: 0 stable DICE pairs (OLS: 7, several off-support). |
+| M2 | COMPLETED (PASS*) | Coverage correct when Γ ≥ Γ_true; midpoint not the best point predictor. |
+| M3 | **FAILED** | No advantage on adult. Bank concept drift breaks coverage (calibration 0–12%). |
+| M4 | SKIPPED_BY_GATE | — |
+
+## Conclusions (evidence-scoped, no novelty or acceptance claim)
+* **DICE is the only direction that passed every gate, including the locked confirmation.** Supported claim:
+  with a correctly specified propensity model, the doubly robust conditional-product interaction test controls
+  FDR. It avoids the false interactions that a linear-by-linear pairwise OLS reports under unmodelled curvature,
+  and the false transitive interactions of marginal screens. It abstains where overlap fails.
+  Limits:
+  * power collapses under strong correlation, by design;
+  * validity needs the propensity model;
+  * no full-text prior-art check yet. D0 had low confidence; the interaction-VIM (Williamson-style) and
+    ALE2 baselines were **not** run;
+  * real-data results show stability only.
+  Before any paper route: a full-text prior-art check, an interaction-VIM baseline, a formal proof of the
+  boundary-null validity, and continuous features.
+* **MIRAGE**: the theory is correct (sharp LP bounds, composite shift set). Empirically there is no point-prediction
+  advantage, and it does not cover concept drift. Stopped at M3.
+* **LQSA, PRISM**: stopped at Wave 0 because the ideas are already covered by prior work.
+
+Compute: 0 GPU-hours. Kaggle CPU kernels ran 8–54 minutes each.

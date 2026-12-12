@@ -1,0 +1,16 @@
+[{"stream_name":"stdout","time":325.704695336,"data":"           method                                     pair  sel_freq  overlap\n"}
+,{"stream_name":"stdout","time":325.704741597,"data":"full_pairwise_ols                      citric.acidxalcohol      0.90 0.311084\n"}
+,{"stream_name":"stdout","time":325.704746931,"data":"full_pairwise_ols                          densityxalcohol      1.00 0.006804\n"}
+,{"stream_name":"stdout","time":325.70475035,"data":"full_pairwise_ols                               densityxpH      0.80 0.072321\n"}
+,{"stream_name":"stdout","time":325.70475337,"data":"full_pairwise_ols free.sulfur.dioxidextotal.sulfur.dioxide      0.80 0.145105\n"}
+,{"stream_name":"stdout","time":325.704756359,"data":"full_pairwise_ols                             pHxsulphates      0.80 0.785776\n"}
+,{"stream_name":"stdout","time":325.704759493,"data":"full_pairwise_ols           total.sulfur.dioxidexsulphates      0.95 0.369612\n"}
+,{"stream_name":"stdout","time":325.704762533,"data":"full_pairwise_ols                 volatile.acidityxalcohol      1.00 0.233775\n"}
+,{"stream_name":"stdout","time":326.273256009,"data":"JOB D4-REAL exit code 0 runtime_sec 324.7\n"}
+,{"stream_name":"stderr","time":329.459492543,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":329.459525303,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":329.888268105,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":329.888299805,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":330.911266438,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":332.568780418,"data":"[NbConvertApp] Writing 313688 bytes to __results__.html\n"}
+]

@@ -1,0 +1,13 @@
+[{"stream_name":"stdout","time":817.237395343,"data":"           method proc   fdp  power  curvature_trap  transitive_trap  overlap\n"}
+,{"stream_name":"stdout","time":817.237590931,"data":"             dice   BH 0.113  0.988           0.025            0.050    0.565\n"}
+,{"stream_name":"stdout","time":817.237597454,"data":"             dice   BY 0.000  0.963           0.000            0.000    0.565\n"}
+,{"stream_name":"stdout","time":817.237601482,"data":"full_pairwise_ols   BH 0.587  1.000           1.000            0.025    0.565\n"}
+,{"stream_name":"stdout","time":817.237605575,"data":"full_pairwise_ols   BY 0.553  1.000           1.000            0.000    0.565\n"}
+,{"stream_name":"stdout","time":818.001283133,"data":"JOB D4-SYN exit code 0 runtime_sec 816.8\n"}
+,{"stream_name":"stderr","time":820.945165402,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":820.945205866,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":821.281945466,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":821.281974696,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":822.312036489,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":823.720593891,"data":"[NbConvertApp] Writing 313692 bytes to __results__.html\n"}
+]

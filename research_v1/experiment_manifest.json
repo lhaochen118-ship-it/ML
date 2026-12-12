@@ -1,6 +1,6 @@
 {
  "blueprint": "ML_Independent_Research_Blueprint_V1.0.pdf",
- "updated_utc": "2026-12-12T15:41:26.404888+00:00",
+ "updated_utc": "2026-12-12T17:49:46.494599+00:00",
  "status_vocabulary": [
   "PENDING",
   "RUNNING",
@@ -52,9 +52,11 @@
     "D0",
     "D1"
    ],
-   "status": "PENDING",
-   "reason": "Eligible: both dependencies passed.",
-   "outputs": []
+   "status": "COMPLETED",
+   "reason": "Gate PASS with caveats (Kaggle CPU, 4 shards ~52 min each). DICE BH FDR 0.06-0.10; power 0.93-1.0 (0.37-0.70 under weak overlap). Marginal-pair OLS FDR 0.46-0.90. Full pairwise OLS is comparable here (correct specification). Ignoring Z in the propensity breaks validity (FDR up to 0.88).",
+   "outputs": [
+    "DICE/outputs/D2/"
+   ]
   },
   {
    "job": "D3",
@@ -65,9 +67,11 @@
    "depends_on": [
     "D2"
    ],
-   "status": "PENDING",
-   "reason": "",
-   "outputs": []
+   "status": "COMPLETED",
+   "reason": "Gate PASS with caveats. Ordinal stress test: DICE FDR 0.146/0.067/0.067 at rho 0.3/0.6/0.9; curvature trap 0% vs OLS 100%; transitive trap 0%. Power falls to 0.30 at rho 0.9 (overlap 2%, abstention). California housing gives stable pairs, some with low overlap. GPU not needed.",
+   "outputs": [
+    "DICE/outputs/D3/"
+   ]
   },
   {
    "job": "D4",
@@ -78,9 +82,12 @@
    "depends_on": [
     "D3"
    ],
-   "status": "PENDING",
-   "reason": "",
-   "outputs": []
+   "status": "COMPLETED",
+   "reason": "Locked confirmatory PASS (config committed before the run). Unseen DGP, 40 unseen seeds: BH FDR 0.113, power 0.988, curvature trap 0.025 (OLS 1.00), transitive trap 0.05. Wine quality (unseen): DICE gives 0 pairs selected in >=80% of splits; OLS gives 7, several with overlap <0.1.",
+   "outputs": [
+    "DICE/outputs/D4/",
+    "DICE/configs_locked_D4.yaml"
+   ]
   },
   {
    "job": "L0",
@@ -192,9 +199,13 @@
     "M0",
     "M1"
    ],
-   "status": "PENDING",
-   "reason": "Eligible: both dependencies passed.",
-   "outputs": []
+   "status": "COMPLETED",
+   "reason": "Gate PASS with caveats: coverage 0.976-0.991 (estimated), 1.0 (oracle) at Gamma >= true; at Gamma=1 a point interval with estimated nuisances does not cover; the midpoint is never the best point predictor.",
+   "outputs": [
+    "MIRAGE/outputs/M2/",
+    "MIRAGE/outputs/coverage_report.json",
+    "MIRAGE/outputs/sensitivity_curves.pdf"
+   ]
   },
   {
    "job": "M3",
@@ -205,9 +216,11 @@
    "depends_on": [
     "M2"
    ],
-   "status": "PENDING",
-   "reason": "",
-   "outputs": []
+   "status": "FAILED",
+   "reason": "Gate FAILED: no demonstrated advantage. Adult: bootstrap intervals are calibrated (decile check 92-100%), but point Brier never beats LightGBM-NaN or MICE. Bank (time split): temporal concept drift is outside the model's assumptions; calibration coverage 0-12%. Abstention was not compared with confidence-matched baselines.",
+   "outputs": [
+    "MIRAGE/outputs/M3/"
+   ]
   },
   {
    "job": "M4",
@@ -218,8 +231,8 @@
    "depends_on": [
     "M3"
    ],
-   "status": "PENDING",
-   "reason": "",
+   "status": "SKIPPED_BY_GATE",
+   "reason": "M3 failed its gate",
    "outputs": []
   },
   {
@@ -277,5 +290,11 @@
    "reason": "P0 no-go (upstream)",
    "outputs": []
   }
- ]
+ ],
+ "kaggle_accounts_used": {
+  "caohuyen74": "D2 S1-S2, D3 synthetic, M3 adult, D4 synthetic",
+  "duckzuykobip": "D2 S3-S4, D3 real, M3 bank, D4 real",
+  "nhannguyen24": "M3 pushed but stuck in queue (account busy with another project); moved; queued duplicates may still run"
+ },
+ "gpu_hours_used": 0
 }

@@ -1,0 +1,28 @@
+{
+  "job": "D4_synthetic",
+  "status_of_run": "finished",
+  "error": null,
+  "start_utc": "2026-12-12T17:34:57.342659+00:00",
+  "runtime_sec": 812.07,
+  "peak_rss_mb": 337.8,
+  "command_line": "/usr/bin/python3 DICE/scripts/d4_confirm.py --part synthetic --out /kaggle/working/out",
+  "commit_hash_at_run": "83c95b6a8549d314f499eb17441a3da720d417fd",
+  "seed": null,
+  "hardware": {
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "packages": {
+    "python": "3.13.18",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.0",
+    "statsmodels": "0.15.0",
+    "lightgbm": "4.6.0"
+  },
+  "extra": {}
+}
