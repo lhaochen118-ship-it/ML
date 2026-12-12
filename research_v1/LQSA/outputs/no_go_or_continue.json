@@ -1,0 +1,28 @@
+{
+  "job": "L0",
+  "decision": "NO_GO",
+  "gate_passed": false,
+  "distinct_claim": "None that passes the gate. LQSA reduces to importance sampling/HT plus a confidence bound on a paired risk difference. That is covered by Sawade et al. 2012 (active comparison, power-optimal design, asymptotic test), Zrnic & Candes 2024 (Bernoulli active inference with uniform mixing), Hara et al. 2024 (variance-minimizing active estimation of loss differences) and especially Balachandran 2026 DISCERN (disagreement-only labeling, finite-sample anytime-valid SAFE/REGRESSION verdict for model updates, soft-loss extension). Only an incremental residual remains: a fixed-pool, design-based Poisson-HT finite-sample LCB for the paired Brier difference with a budget-optimal floor, used to gate TTA candidates. This is essentially a batch/fixed-n counterpart of DISCERN.",
+  "strongest_baselines": [
+    "Balachandran 2026, Pay Only for Disagreement (DISCERN), arXiv 2609.17560",
+    "Zrnic & Candes 2024, Active Statistical Inference (CI on mean of d_i), ICML 2024",
+    "Sawade, Landwehr, Scheffer 2012, Active Comparison of Prediction Models, NIPS 2012",
+    "Hara et al. 2024, Active Model Selection: A Variance Minimization Approach, Machine Learning 113",
+    "Uniform-sampling paired betting confidence sequence / PPI on Delta (Choe & Ramdas 2024; Angelopoulos et al. 2023)",
+    "Thomas et al. 2015, High Confidence Policy Improvement (lower-bound deploy gate)"
+  ],
+  "falsification_criteria": [
+    "At equal label budget, DISCERN on a random pool ordering (or a finite-sample-corrected Zrnic-Candes interval) matches or beats the LQSA gate on false-safe rate and power",
+    "Empirical false-safe rate of the LQSA gate exceeds alpha on any benchmark",
+    "Label savings vs uniform paired sampling under about 1.5x when TTA disagreement is diffuse (pi nearly uniform)",
+    "Finite-sample LCB never clears 0 at practical budgets because the Brier envelope is too loose"
+  ],
+  "unverified_references": [
+    "Sawade et al. 2012: exact form of the optimal sampling distribution and the asymptotic nature of the test (abstract verified; full text inaccessible)",
+    "Balachandran 2026 DISCERN: soft-loss/score-reading extension details (snippet only)",
+    "Schmutz et al. 2026: arXiv id 2612.05567 seen only on a mirror URL; full text and exact guarantees not read",
+    "Usama & Qadir 2026, arXiv 2611.04192: seen only on a mirror abstract"
+  ],
+  "confidence": "medium",
+  "date": "2026-12-12"
+}

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+research_v1/kaggle/build/
+kaggle.json
+.env

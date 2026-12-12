@@ -1,0 +1,7 @@
+{
+  "job": "P1",
+  "status": "SKIPPED_BY_GATE",
+  "reason": "P0 novelty audit returned NO_GO. The PRISM objective is covered by MLKR (Weinberger & Tesauro 2007), CV/LOO-tuned ARD and low-rank GP kernels, Cawley & Talbot 2007 shrinkage, and Stability-Regularized CV; no theorem distinction was found. The blueprint's strict no-go rule (section 5.4) says to stop PRISM after the audit. Running the identity-control prototype could not change that decision, so no compute was spent.",
+  "reopen_conditions": "A non-trivial test-risk oracle inequality for the worst-fold + shrinkage objective, or a material ablation gain over mean-fold CV metric learning with shrinkage to isotropic (see novelty_decision.json).",
+  "date": "2026-12-12"
+}

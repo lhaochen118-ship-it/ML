@@ -1,0 +1,30 @@
+{
+  "job": "M1",
+  "status_of_run": "finished",
+  "error": null,
+  "start_utc": "2026-12-12T15:40:22.316584+00:00",
+  "runtime_sec": 9.31,
+  "peak_rss_mb": 111.0,
+  "command_line": "/usr/local/bin/python3 mirage_lp_solver.py --out ../outputs",
+  "commit_hash_at_run": "6dd47553277ffcba7ba3f909e7e140e7aab96664",
+  "seed": 20261212,
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "packages": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "pandas": "3.0.5",
+    "matplotlib": "3.11.2",
+    "statsmodels": "0.15.0",
+    "lightgbm": "4.7.0"
+  },
+  "extra": {
+    "gate_passed": true
+  }
+}

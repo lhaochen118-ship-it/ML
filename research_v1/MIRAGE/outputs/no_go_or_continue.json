@@ -1,0 +1,37 @@
+{
+  "job": "M0",
+  "decision": "CONTINUE",
+  "gate_passed": true,
+  "distinct_claim": "Sensitivity-indexed partial identification of the deployment conditional risk of a predictor when a COVARIATE X_j is MNAR, under assumption A0 (R_j independent of Y given X) plus a Tan-MSM-type bounded selection odds ratio on X_j given X_-j. The training and deployment missingness mechanisms may differ (Gamma_tr, Gamma_dep). The deliverables are a sharp LP/quantile-balancing characterization of the composed ambiguity set for the deployment missing cell, the minimax predictor f_Gamma as a saddle point, per-instance tipping points Gamma*, and an abstention rule with worst-case selective-risk guarantees uniform over Q_Gamma. This is not pattern embedding or impute-then-regress: those target a single identified Bayes predictor under a fixed mechanism. Caveat: with one level and one feature, the identification lemma reduces to Dorn-Guo/Zhao-Small-Bhattacharya MSM bounds applied to g_a(X_j)=E[loss(a,Y)|X]. The claim stands only if the mechanism-shift composition, the multi-feature structure, or the predictor/abstention guarantees add a result beyond that corollary.",
+  "strongest_baselines": [
+    "Dorn & Guo 2023 quantile-balancing sharp MSM bounds applied plug-in to g_a(X_j) (one-level Gamma); Zhao-Small-Bhattacharya 2019 percentile-bootstrap intervals",
+    "Xu & Jiang 2026 (ICML) robust contextual optimization with missing covariates (DRO ambiguity set over latent laws, reportedly MAR)",
+    "Kallus-Mao-Zhou 2019 / Kallus-Zhou 2018 minimax decision rules under MSM, re-targeted to the missing covariate",
+    "Jin-Ren-Candes 2023 robust conformal (MSM-weighted) prediction intervals",
+    "Pattern-embedding / impute-then-regress point predictors: Ma-Wang-Samworth PENNs, NeuMiss, Le Morvan et al. 2021 joint impute-regress, Bertsimas-Delarue-Pauphilet adaptive linear regression, pattern submodels",
+    "Missingness-shift methods: Zhou-Balakrishnan-Lipton 2023 DAMS, Rockenschaub et al. 2024 NeuMISE, Stokes et al. 2025 MNAR domain adaptation, StableMiss, MIRRAMS",
+    "Zaffran et al. 2023/2024 CP-MDA conformal intervals with missing covariates",
+    "Worst-case (Gamma=infinity) bounds: Manski 1989, Horowitz-Manski 2000, Aucejo-Bugni-Hotz 2017; Globerson-Roweis 2006 adversarial feature deletion"
+  ],
+  "falsification_criteria": [
+    "NO_GO if the sharp composed set Q_{Gamma_tr,Gamma_dep} is shown to equal a single Tan-MSM ball with a closed-form Gamma*(Gamma_tr,Gamma_dep), with no other new structure. The theory then reduces to a Dorn-Guo corollary.",
+    "NO_GO if the full text of Xu & Jiang (ICML 2026), Stokes et al. (2025) or any MSM paper already gives selection-odds-bounded MNAR covariate ambiguity sets for minimax prediction or decisions.",
+    "Fail if, on categorical toys, the exact-LP risk interval does not contain the true deployment risk for every mechanism pair satisfying (Gamma_tr, Gamma_dep). This is a coverage/sharpness check against brute-force enumeration.",
+    "Fail if, under simulated MNAR mechanism shifts within the assumed Gamma, f_Gamma's worst-case and realized deployment risk is not better than a pattern-embedding or impute-then-regress baseline plus a plug-in Dorn-Guo interval.",
+    "Fail if abstention driven by Gamma* gives no better selective risk-coverage curve than generic uncertainty abstention (ensemble variance, conformal set size, CP-MDA) under MNAR shift.",
+    "Fail (practical) if, at Gamma in [1.5, 3] on real EHR-like data, intervals are vacuous or abstention exceeds roughly 50% for most instances.",
+    "Fail if violating A0 (missingness depending on Y) at realistic magnitudes breaks coverage, with no tractable joint (X_j,Y) extension."
+  ],
+  "unverified_references": [
+    "Stempfle & Johansson 2024 'Prediction models for missing data shift' (not found under this title; related verified works: arXiv 2206.11161, arXiv 2505.03393)",
+    "Ma, Wang, Samworth JRSSB DOI 10.1093/jrsssb/qkag114: arXiv 2504.15388 verified; journal DOI/volume not resolved (doi.org blocked; one repository listing with author-name mismatch)",
+    "Zaffran et al. 2024 (arXiv 2405.15641) publication venue",
+    "Xu & Jiang ICML 2026 technical details (MAR assumption, KL ambiguity) taken from secondary summaries only",
+    "Stokes et al. 2025 (arXiv 2504.00322) guarantees beyond the abstract",
+    "Goldwasser et al. 2021 abstention paper author list/venue (arXiv id verified only via search listing)",
+    "NeurIPS 2023 workshop 'Model robustness and active learning with MNAR outcomes' details",
+    "Exact volume/pages of Tan 2006 JASA"
+  ],
+  "confidence": "medium",
+  "date": "2026-12-12"
+}

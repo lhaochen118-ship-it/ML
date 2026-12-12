@@ -1,0 +1,36 @@
+{
+  "job": "L1",
+  "status_of_run": "finished",
+  "error": null,
+  "start_utc": "2026-12-12T15:38:03.722534+00:00",
+  "runtime_sec": 33.14,
+  "peak_rss_mb": 128.8,
+  "command_line": "/usr/local/bin/python3 coverage_simulation.py --out ../outputs",
+  "commit_hash_at_run": "6dd47553277ffcba7ba3f909e7e140e7aab96664",
+  "seed": 20261212,
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "packages": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "pandas": "3.0.5",
+    "matplotlib": "3.11.2",
+    "statsmodels": "0.15.0",
+    "lightgbm": "4.7.0"
+  },
+  "extra": {
+    "min_coverage_finite_sample_bounds": 0.99,
+    "max_false_safe_finite_sample_bounds": 0.0,
+    "min_coverage_normal_approx": 0.9075,
+    "bias_z_scores_abs_max": 3.445172535863142,
+    "bias_z_scores_frac_gt_3": 0.004166666666666667,
+    "mc_tolerance": 0.03269174207655505,
+    "gate_passed": true
+  }
+}

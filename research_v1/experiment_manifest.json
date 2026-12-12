@@ -1,0 +1,281 @@
+{
+ "blueprint": "ML_Independent_Research_Blueprint_V1.0.pdf",
+ "updated_utc": "2026-12-12T15:41:26.404888+00:00",
+ "status_vocabulary": [
+  "PENDING",
+  "RUNNING",
+  "COMPLETED",
+  "FAILED",
+  "SKIPPED_BY_GATE",
+  "BLOCKED"
+ ],
+ "legacy_jobs": "26 core + 1 optional legacy jobs remain PENDING and serve only as historical controls (blueprint section 3)",
+ "wave0_compute_measured": "All Wave 0 compute ran in the cloud container (4 vCPU, no GPU): D1 ~20 s, L1 ~35 s, M1 ~10 s. Planned CPU-hours are far above the measured runtime.",
+ "jobs": [
+  {
+   "job": "D0",
+   "direction": "DICE",
+   "wave": 0,
+   "cpu_h_planned": 2,
+   "gpu_h_planned": 0,
+   "depends_on": [],
+   "status": "COMPLETED",
+   "reason": "Gate passed, decision CONTINUE (low confidence). Claim narrowed to the conditional-product total interaction functional and an orthogonal cross-fitted test with FDR. Direct-vs-transitive separation is NOT unique to DICE.",
+   "outputs": [
+    "DICE/outputs/prior_art_matrix_DICE.csv",
+    "DICE/outputs/estimand_spec.md",
+    "DICE/outputs/no_go_or_continue.json"
+   ]
+  },
+  {
+   "job": "D1",
+   "direction": "DICE",
+   "wave": 0,
+   "cpu_h_planned": 3,
+   "gpu_h_planned": 0,
+   "depends_on": [],
+   "status": "COMPLETED",
+   "reason": "Gate PASS: 16/16 exact checks. Psi=0 on transitive and proxy nulls, >0 on direct alternatives, abstains on non-overlap. Plug-in has positive O(1/n) bias, so a debiased test is needed.",
+   "outputs": [
+    "DICE/scripts/dice_estimand.py",
+    "DICE/outputs/synthetic_truth.json",
+    "DICE/outputs/identifiability_note.md"
+   ]
+  },
+  {
+   "job": "D2",
+   "direction": "DICE",
+   "wave": 1,
+   "cpu_h_planned": 5,
+   "gpu_h_planned": 1,
+   "depends_on": [
+    "D0",
+    "D1"
+   ],
+   "status": "PENDING",
+   "reason": "Eligible: both dependencies passed.",
+   "outputs": []
+  },
+  {
+   "job": "D3",
+   "direction": "DICE",
+   "wave": 2,
+   "cpu_h_planned": 6,
+   "gpu_h_planned": 2,
+   "depends_on": [
+    "D2"
+   ],
+   "status": "PENDING",
+   "reason": "",
+   "outputs": []
+  },
+  {
+   "job": "D4",
+   "direction": "DICE",
+   "wave": 3,
+   "cpu_h_planned": 5,
+   "gpu_h_planned": 1,
+   "depends_on": [
+    "D3"
+   ],
+   "status": "PENDING",
+   "reason": "",
+   "outputs": []
+  },
+  {
+   "job": "L0",
+   "direction": "LQSA",
+   "wave": 0,
+   "cpu_h_planned": 2,
+   "gpu_h_planned": 0,
+   "depends_on": [],
+   "status": "COMPLETED",
+   "reason": "Gate FAILED, decision NO_GO (medium confidence). Covered by Sawade 2012, Zrnic & Candes 2024, Hara 2024 and DISCERN 2026 (preprint). The audit used abstracts and snippets only.",
+   "outputs": [
+    "LQSA/outputs/prior_art_matrix_LQSA.csv",
+    "LQSA/outputs/novelty_claim.md",
+    "LQSA/outputs/no_go_or_continue.json"
+   ]
+  },
+  {
+   "job": "L1",
+   "direction": "LQSA",
+   "wave": 0,
+   "cpu_h_planned": 2,
+   "gpu_h_planned": 0,
+   "depends_on": [],
+   "status": "COMPLETED",
+   "reason": "Gate PASS: HT exactly unbiased; finite-sample bounds have coverage >= 0.99 and false-safe 0; the CLT bound under-covers (0.91).",
+   "outputs": [
+    "LQSA/outputs/lqsa_theory_note.md",
+    "LQSA/tests/estimator_unit_tests.py",
+    "LQSA/outputs/coverage_simulation.json"
+   ]
+  },
+  {
+   "job": "L2",
+   "direction": "LQSA",
+   "wave": 1,
+   "cpu_h_planned": 4,
+   "gpu_h_planned": 0,
+   "depends_on": [
+    "L0",
+    "L1"
+   ],
+   "status": "SKIPPED_BY_GATE",
+   "reason": "L0 no-go",
+   "outputs": []
+  },
+  {
+   "job": "L3",
+   "direction": "LQSA",
+   "wave": 2,
+   "cpu_h_planned": 6,
+   "gpu_h_planned": 1,
+   "depends_on": [
+    "L2"
+   ],
+   "status": "SKIPPED_BY_GATE",
+   "reason": "L0 no-go (upstream)",
+   "outputs": []
+  },
+  {
+   "job": "L4",
+   "direction": "LQSA",
+   "wave": 3,
+   "cpu_h_planned": 6,
+   "gpu_h_planned": 1,
+   "depends_on": [
+    "L3"
+   ],
+   "status": "SKIPPED_BY_GATE",
+   "reason": "L0 no-go (upstream)",
+   "outputs": []
+  },
+  {
+   "job": "M0",
+   "direction": "MIRAGE",
+   "wave": 0,
+   "cpu_h_planned": 2,
+   "gpu_h_planned": 0,
+   "depends_on": [],
+   "status": "COMPLETED",
+   "reason": "Gate passed, decision CONTINUE (medium confidence). Without shift, the single-feature bound is Tan MSM / Dorn-Guo, so it is not new. The candidate contribution is two-mechanism (train/deploy) MNAR shift, multi-feature MNAR, and minimax prediction with abstention.",
+   "outputs": [
+    "MIRAGE/outputs/prior_art_matrix_MIRAGE.csv",
+    "MIRAGE/outputs/sensitivity_assumptions.md",
+    "MIRAGE/outputs/no_go_or_continue.json"
+   ]
+  },
+  {
+   "job": "M1",
+   "direction": "MIRAGE",
+   "wave": 0,
+   "cpu_h_planned": 3,
+   "gpu_h_planned": 0,
+   "depends_on": [],
+   "status": "COMPLETED",
+   "reason": "Gate PASS: 7/7 check families at 100%. Bounds are sharp, contain the truth when Gamma >= Gamma_true, and Gamma=1 gives the MAR point. The composite shift set has 0.54-0.84x the width of the collapsed set.",
+   "outputs": [
+    "MIRAGE/scripts/mirage_lp_solver.py",
+    "MIRAGE/outputs/sharpness_tests.json",
+    "MIRAGE/outputs/theorem_sketch.md"
+   ]
+  },
+  {
+   "job": "M2",
+   "direction": "MIRAGE",
+   "wave": 1,
+   "cpu_h_planned": 4,
+   "gpu_h_planned": 0,
+   "depends_on": [
+    "M0",
+    "M1"
+   ],
+   "status": "PENDING",
+   "reason": "Eligible: both dependencies passed.",
+   "outputs": []
+  },
+  {
+   "job": "M3",
+   "direction": "MIRAGE",
+   "wave": 2,
+   "cpu_h_planned": 6,
+   "gpu_h_planned": 2,
+   "depends_on": [
+    "M2"
+   ],
+   "status": "PENDING",
+   "reason": "",
+   "outputs": []
+  },
+  {
+   "job": "M4",
+   "direction": "MIRAGE",
+   "wave": 3,
+   "cpu_h_planned": 6,
+   "gpu_h_planned": 2,
+   "depends_on": [
+    "M3"
+   ],
+   "status": "PENDING",
+   "reason": "",
+   "outputs": []
+  },
+  {
+   "job": "P0",
+   "direction": "PRISM",
+   "wave": 0,
+   "cpu_h_planned": 2,
+   "gpu_h_planned": 0,
+   "depends_on": [],
+   "status": "COMPLETED",
+   "reason": "Gate FAILED, decision NO_GO (medium confidence). The method is MLKR 2007 + CV-tuned ARD/low-rank GP + known shrinkage/stability CV, with no theorem distinction.",
+   "outputs": [
+    "PRISM/outputs/prior_art_matrix_PRISM.csv",
+    "PRISM/outputs/novelty_decision.json",
+    "PRISM/outputs/claim_chart_PRISM.md"
+   ]
+  },
+  {
+   "job": "P1",
+   "direction": "PRISM",
+   "wave": 0,
+   "cpu_h_planned": 3,
+   "gpu_h_planned": 0,
+   "depends_on": [],
+   "status": "SKIPPED_BY_GATE",
+   "reason": "P0 no-go; strict stop rule in section 5.4",
+   "outputs": [
+    "PRISM/outputs/P1_skipped.json"
+   ]
+  },
+  {
+   "job": "P2",
+   "direction": "PRISM",
+   "wave": 1,
+   "cpu_h_planned": 4,
+   "gpu_h_planned": 0,
+   "depends_on": [
+    "P0",
+    "P1"
+   ],
+   "status": "SKIPPED_BY_GATE",
+   "reason": "P0 no-go",
+   "outputs": []
+  },
+  {
+   "job": "P3",
+   "direction": "PRISM",
+   "wave": 2,
+   "cpu_h_planned": 5,
+   "gpu_h_planned": 2,
+   "depends_on": [
+    "P2"
+   ],
+   "status": "SKIPPED_BY_GATE",
+   "reason": "P0 no-go (upstream)",
+   "outputs": []
+  }
+ ]
+}

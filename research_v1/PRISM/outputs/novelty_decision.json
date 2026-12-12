@@ -1,0 +1,43 @@
+{
+  "job": "P0",
+  "decision": "NO_GO",
+  "gate_passed": false,
+  "distinct_claim": "None that survives the audit. The only residual difference is the specific objective composition max_k R_val,k(K_{UU^T}) + lambda||M - I||_F^2 + eta*Dispersion_k[R_val,k] for a KRR base learner. Each term already exists in prior work: held-out/LOO-risk metric learning for Gaussian kernels (MLKR R3; LOO-CV hyperparameter learning R5/R11; CV-hypergradients R8-R10), shrinkage of kernel hyperparameters under a noisy CV criterion (Cawley & Talbot 2007, R12), a worst-over-groups objective (Group DRO, R26), and a fold-stability penalty in CV model selection (Stability Regularized CV, R27). There is no stability, fallback or generalization theorem that goes beyond the trivial fact that M = I is feasible, so the optimized cross-validation objective is at most its isotropic value. That fact is an in-sample statement about validation folds that were reused for fitting, not a test-risk guarantee. Without a new theorem this is a renamed combination: a swap of AGOP for a validation-risk metric.",
+  "closest_prior_art": [
+    "R3 Weinberger & Tesauro 2007, MLKR (low-rank Mahalanobis Gaussian-kernel metric learned by minimizing leave-one-out regression error)",
+    "R5/R11 Rasmussen & Williams 2006 Ch.5; Sundararajan & Keerthi 2001 (ARD and low-rank-plus-diagonal SE kernels fitted by closed-form LOO-CV)",
+    "R12 Cawley & Talbot 2007 (regularized LOO-CV kernel hyperparameter selection to counter variance in the CV criterion)",
+    "R8/R9/R10 Chapelle et al. 2002; Bengio 2000; Keerthi et al. 2006 (gradient-based learning of many kernel scalings by CV or validation estimates)",
+    "R20 Chen, Li, Liu, Ruan arXiv:2310.11736 (Mahalanobis metric optimized inside KRR, with a low-rank theorem)",
+    "R21 Owhadi & Yoo 2019, Kernel Flows (kernel learned by a random half-sample held-out criterion)",
+    "R27 Cory-Wright & Gomez 2025 (CV error plus a fold-stability penalty)",
+    "R26 Sagawa et al. 2020, Group DRO (worst-group objective)"
+  ],
+  "strongest_baselines": [
+    "xRFM / RFM with AGOP (R1, R2) under the same validation budget",
+    "KRR with a Mahalanobis Gaussian kernel M=UU^T learned by mean K-fold or closed-form LOO-CV hypergradient (MLKR-for-KRR; R3+R9+R11)",
+    "Same as above plus a Frobenius or prior penalty toward I (Cawley-Talbot-style regularized LOO-CV; R12)",
+    "GP regression with ARD and low-rank-plus-diagonal kernel fitted by marginal likelihood (R4, R5)",
+    "Isotropic Gaussian KRR with bandwidth and ridge tuned by CV (the fallback reference)",
+    "Joint KRR + Sigma kernel learning of Chen et al. (R20)",
+    "gKDR / MAVE projection followed by KRR (R17, R18)",
+    "GBDT (XGBoost/CatBoost) and TabPFNv2 on the same TALENT-style splits"
+  ],
+  "falsification_criteria": [
+    "Reopen PRISM only if a theorem is stated and proved that prior work does not give. Example: a test-risk oracle inequality showing that the worst-fold/dispersion objective is never worse than isotropic KRR by more than O(sqrt(r d log n / n)), and strictly better than mean-CV metric learning under a specified noise model. A guarantee that follows trivially from M=I being feasible does not count.",
+    "Treat PRISM as a renamed variant if an ablation on 100 or more regression datasets (nested CV, at least 5 seeds) finds no statistically significant gain (Wilcoxon or Friedman/Nemenyi, p<0.05) of the full objective over the mean-fold CV metric plus Frobenius-to-I shrinkage with matched compute.",
+    "PRISM fails if it does not beat xRFM on aggregate normalized RMSE on the TALENT regression suite, or loses to isotropic KRR on more datasets than mean-CV metric learning does. The second outcome would mean the claimed negative-transfer protection is not realized.",
+    "PRISM fails if, on synthetic multi-index models with known central subspace, the subspace recovery error of PRISM's U is not lower than that of AGOP/RFM, gKDR, and Chen et al. at small n. Small n is the regime where AGOP is claimed to be noisy.",
+    "PRISM fails if nested-CV test risk shows the selection bias that Cawley & Talbot (2010) predict: an optimism gap between inner CV risk and test risk that is larger than or comparable to the gap for mean-CV metric learning."
+  ],
+  "unverified_references": [
+    "None of the requested core references is unverified.",
+    "Partial: xRFM (R1) and arXiv:1712.09001 (R23) full texts were not fetched, because arxiv.org is blocked for page fetch in this session. Their details come from search snippets and the GitHub README. For R23, the authors and venue are unconfirmed.",
+    "Partial: the exact section location of the factor-analysis distance in Rasmussen & Williams (R5) was not checked against the full text.",
+    "Correction: Vivarelli & Williams is NIPS 11 (1998), not 1999.",
+    "Correction: the consistent-EGOP paper (R19) is by Trivedi, Wang, Kpotufe and Shakhnarovich."
+  ],
+  "confidence": "medium",
+  "date": "2026-12-12",
+  "rationale": "The core idea, learning a low-rank Mahalanobis metric for a Gaussian-kernel regressor by directly minimizing held-out or LOO regression risk, is MLKR (2007). In the GP/KRR form, ARD and low-rank-plus-diagonal kernels have been tuned by closed-form LOO-CV and CV-hypergradients since 1999-2006. The three add-ons map onto existing tools. Shrinkage toward a default under a noisy CV criterion is Cawley & Talbot 2007. The worst-fold max is Group DRO with folds as groups; because CV folds are exchangeable random splits, the max mainly tracks split noise. The dispersion penalty is Stability Regularized CV, which already uses a worst-case-over-folds stability term. No PRISM-specific theorem is in hand. The obvious 'fallback' property, objective(M*) <= objective(I), is an in-sample statement about reused validation folds and gives no test-risk protection against negative transfer. Low-rank structure of the KRR-optimal metric already has a theorem (Chen et al.), and consistency of EGOP/gKDR already exists, which weakens the 'AGOP is noisy' motivation. Gate P0 therefore fails: PRISM swaps AGOP for a validation-risk metric without a method or theorem distinction. Confidence is medium rather than high for two reasons: the xRFM full text was not read, and a nontrivial oracle inequality for the composite objective might still be provable. That would be a new project and is not part of the current proposal."
+}

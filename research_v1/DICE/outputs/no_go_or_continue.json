@@ -1,0 +1,29 @@
+{
+  "job": "D0",
+  "decision": "CONTINUE",
+  "gate_passed": true,
+  "distinct_claim": "Narrowed: the null H_ij (conditional pairwise additivity / zero mixed partial at fixed z) is NOT new: it is shared with Hooker gfANOVA superset components, the total interaction index, Vansteelandt et al. 2008, and an additive-projection interaction VIM. The candidate distinct contribution is (a) the conditional-product total interaction functional Psi_ij = E[w(Z) psi_ij^2] (and its signed projection). It reduces exactly to the Fruth et al. TII under independent inputs and is functionally non-equivalent to second-order ALE (which averages the mixed partial over Z|(x_i,x_j)), Hooker f_ij, the H-statistic, and SHAP/Shapley-Taylor. (b) A to-be-proven guarantee: efficient-influence-function-based cross-fitted estimator with product-rate double robustness in (m, P(X_i|z), P(X_j|z)), a valid test at the boundary null, and asymptotic FDR control over all pairs. 'Direct vs transitive separation' is a property of any conditional/on-support definition and must not be claimed as unique to DICE.",
+  "strongest_baselines": [
+    "Interaction VIM via Williamson et al. 2023 framework: V(m) - V(best f(x_-j)+g(x_-i)), cross-fitted, sample-split null test, BH over pairs (same null, no conditional densities needed)",
+    "DML for the average mixed partial E[w d2m/dx_i dx_j] (Klyne & Shah-style resmoothing / Riesz representer)",
+    "Diamond (Chen et al. 2025, NMI) with Expected Hessian / SHAP interaction scores and knockoff FDR",
+    "Second-order ALE (Apley & Zhu 2020) with a permutation/bootstrap test (GADGET/PINT-style), and Friedman H with a bootstrap",
+    "Vansteelandt et al. 2008 multiply robust interaction test (binary/discretised pairs)",
+    "aLKF (Gablenz et al. 2026) for context-specific associations"
+  ],
+  "falsification_criteria": [
+    "A published conditional (dependent-input) total interaction index or interaction-VIM test with an orthogonal score and FDR over pairs is found, making the estimand and guarantee equivalent to prior art -> NO_GO",
+    "The DICE guarantee turns out to be a direct corollary of Williamson et al. 2023 plus standard DML, with no additional technical content (e.g. the conditional-density nuisance adds nothing beyond the joint-projection VIM) -> NO_GO",
+    "In simulations with correlated proxies (Y = X1*X3, X2 ~ X3 + noise, rho in {0.5, 0.8, 0.95}), DICE does not have lower false discovery of the transitive pair (1,2) than the interaction-VIM and ALE2 baselines at matched nominal FDR, or its power on the direct pair (1,3) falls below the best baseline by >20 percentage points at n<=5000",
+    "Empirical FDR of DICE exceeds nominal q by more than 0.05 on any D1 scenario with well-specified nuisances, or type-I error at the boundary null is not controlled",
+    "On real data, the DICE discoveries are a subset of the interaction-VIM discoveries with no case where the two differ for an interpretable reason"
+  ],
+  "unverified_references": [
+    "Tchetgen Tchetgen & Robins 2010, semiparametric case-only estimator (Biometrics): cited from memory, not searched",
+    "Hooker 2004 KDD (title given as 'Discovering additive structure in black box functions' vs 'Discovering ANOVA structure...' in a citing paper) and Liu & Owen 2006 JASA superset importance: not confirmed directly",
+    "Lei et al. LOCO: JASA 2018 year from memory (arXiv 1604.04173 verified)",
+    "Note: every 'VERIFIED' item was checked through search-engine abstracts/listings only. Full-text fetch was blocked in this session (arxiv.org, nature.com, crossref, pmc did not resolve). The Diamond 'transitive effects' quote comes from a search excerpt, not the PDF."
+  ],
+  "confidence": "low",
+  "date": "2026-12-12"
+}
