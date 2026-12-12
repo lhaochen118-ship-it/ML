@@ -1,0 +1,30 @@
+{
+  "job": "M2",
+  "status_of_run": "finished",
+  "error": null,
+  "start_utc": "2026-12-12T15:52:21.379177+00:00",
+  "runtime_sec": 170.28,
+  "peak_rss_mb": 257.1,
+  "command_line": "/usr/local/bin/python3 m2_synthetic.py --out ../outputs/M2 --seeds 20",
+  "commit_hash_at_run": "e042ba0db6c083a8d92f0d0f1199fa62c5457e0c",
+  "seed": 20261212,
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "packages": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "pandas": "3.0.5",
+    "matplotlib": "3.11.2",
+    "statsmodels": "0.15.0",
+    "lightgbm": "4.7.0"
+  },
+  "extra": {
+    "n_rows": 1800
+  }
+}

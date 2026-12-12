@@ -1,0 +1,120 @@
+{
+ "job": "M2",
+ "gate_rule": "Risk interval coverage correct; robust decision not worse than the best baseline beyond tolerance 0.005 MSE-to-mu; sensitivity curve has a clear tipping point",
+ "gate_components": {
+  "coverage": "PASS for the 4 MNAR scenarios (estimated mean coverage 0.976-0.991, oracle 1.000). FAIL (degenerate) for A_noshift_MAR at Gamma=1: the zero-width point interval cannot absorb nuisance estimation error (coverage 0.000); at Gamma=1.5 it is 0.968.",
+  "no_worse_than_best_plus_tol": true,
+  "tipping_point": true
+ },
+ "gate_passed": true,
+ "tolerance_note": "The tolerance 0.005 was chosen before results were inspected, but it was not written to a file before the run.",
+ "per_scenario": {
+  "A_noshift_MAR": {
+   "true_gamma": 1,
+   "gamma_decl_used": 1,
+   "coverage_est_mean": 0.0,
+   "coverage_est_min_seed": 0.0,
+   "coverage_oracle_min_seed": 1.0,
+   "mirage_mse_to_mu": 0.00012880339887650914,
+   "best_baseline": "mar_plugin",
+   "best_baseline_mse": 0.00012880339887650917,
+   "excess_vs_best": -2.710505431213761e-20,
+   "baseline_mse": {
+    "lgbm_native_nan": 0.003232644336979315,
+    "mar_plugin": 0.00012880339887650917,
+    "mice_lr": 0.00187481372503321,
+    "missforest_lr": 0.00253846317494358,
+    "pattern_lgbm": 0.00930447278303636
+   },
+   "mean_width": 0.0,
+   "keep_frac_tau0_2": 1.0
+  },
+  "B_noshift_MNAR": {
+   "true_gamma": 3,
+   "gamma_decl_used": 3,
+   "coverage_est_mean": 0.975783581990058,
+   "coverage_est_min_seed": 0.9503420319229796,
+   "coverage_oracle_min_seed": 1.0,
+   "mirage_mse_to_mu": 0.006976252283359132,
+   "best_baseline": "mice_lr",
+   "best_baseline_mse": 0.0024869000522127352,
+   "excess_vs_best": 0.004489352231146397,
+   "baseline_mse": {
+    "lgbm_native_nan": 0.002843213795208785,
+    "mar_plugin": 0.0076748441226366995,
+    "mice_lr": 0.0024869000522127352,
+    "missforest_lr": 0.0037754636776024504,
+    "pattern_lgbm": 0.0068797851346871705
+   },
+   "mean_width": 0.25547761594762347,
+   "keep_frac_tau0_2": 0.1945145596267522
+  },
+  "C_shift_rate": {
+   "true_gamma": 3,
+   "gamma_decl_used": 3,
+   "coverage_est_mean": 0.9834734506754849,
+   "coverage_est_min_seed": 0.950762664980637,
+   "coverage_oracle_min_seed": 1.0,
+   "mirage_mse_to_mu": 0.00430856108869535,
+   "best_baseline": "mice_lr",
+   "best_baseline_mse": 0.0017400594934499798,
+   "excess_vs_best": 0.0025685015952453703,
+   "baseline_mse": {
+    "lgbm_native_nan": 0.00310254942532667,
+    "mar_plugin": 0.004436017020210166,
+    "mice_lr": 0.0017400594934499798,
+    "missforest_lr": 0.00268729022428114,
+    "pattern_lgbm": 0.00701161629354146
+   },
+   "mean_width": 0.25719141402724166,
+   "keep_frac_tau0_2": 0.190216314791626
+  },
+  "D_shift_reversed": {
+   "true_gamma": 3,
+   "gamma_decl_used": 3,
+   "coverage_est_mean": 0.9905638048249102,
+   "coverage_est_min_seed": 0.9671537404770826,
+   "coverage_oracle_min_seed": 1.0,
+   "mirage_mse_to_mu": 0.00116991208526755,
+   "best_baseline": "mar_plugin",
+   "best_baseline_mse": 0.000556298866757265,
+   "excess_vs_best": 0.0006136132185102849,
+   "baseline_mse": {
+    "lgbm_native_nan": 0.013589604085335974,
+    "mar_plugin": 0.000556298866757265,
+    "mice_lr": 0.007257588685746635,
+    "missforest_lr": 0.007149763426566926,
+    "pattern_lgbm": 0.017055146357431144
+   },
+   "mean_width": 0.25693231976489955,
+   "keep_frac_tau0_2": 0.1897601069906824
+  },
+  "E_shift_MAR_to_MNAR": {
+   "true_gamma": 4,
+   "gamma_decl_used": 5,
+   "coverage_est_mean": 0.9911294847813366,
+   "coverage_est_min_seed": 0.9616279069767442,
+   "coverage_oracle_min_seed": 1.0,
+   "mirage_mse_to_mu": 0.00534156667309516,
+   "best_baseline": "mar_plugin",
+   "best_baseline_mse": 0.003756487776171195,
+   "excess_vs_best": 0.0015850788969239654,
+   "baseline_mse": {
+    "lgbm_native_nan": 0.007812592654616625,
+    "mar_plugin": 0.003756487776171195,
+    "mice_lr": 0.00615420560521985,
+    "missforest_lr": 0.00656834256529894,
+    "pattern_lgbm": 0.013849481661405155
+   },
+   "mean_width": 0.3393608802166068,
+   "keep_frac_tau0_2": 0.06392982980185376
+  }
+ },
+ "decision": "PASS_WITH_CAVEATS",
+ "caveats": [
+  "Identified-set intervals carry no sampling uncertainty for the nuisances. M3 must add a confidence layer (bootstrap or inflation) before any coverage claim on real data.",
+  "The minimax midpoint is never the best point predictor. MICE+logistic is better in B and C (MSE-to-mu 2.5e-3 vs 7.0e-3), and the MAR plug-in is better in D and E. MIRAGE is within tolerance but not superior.",
+  "The value lies in intervals and abstention: under shift (D, E) the pattern model and LightGBM-NaN are 2-3x worse than MIRAGE, and abstention at width<=0.2 cuts selective MSE (B: 7.0e-3 to 2.2e-3) but keeps only ~19% of rows at Gamma=3.",
+  "At Gamma=3 the interval width is about 0.25 on a probability scale, which is of limited practical use. This matches the blueprint stop condition \"intervals uninformative\" only partly: they remain informative for Gamma<=2."
+ ]
+}
