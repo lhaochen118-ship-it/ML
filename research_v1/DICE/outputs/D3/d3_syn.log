@@ -1,0 +1,24 @@
+[{"stream_name":"stdout","time":272.306104552,"data":"rho=0.3 done\n"}
+,{"stream_name":"stdout","time":536.780648615,"data":"rho=0.6 done\n"}
+,{"stream_name":"stdout","time":847.288466758,"data":"rho=0.9 done\n"}
+,{"stream_name":"stdout","time":847.427655996,"data":"  rho            method proc   fdp  power  curvature_trap  transitive_trap  overlap_mean  overlap_true_pair\n"}
+,{"stream_name":"stdout","time":847.427690386,"data":"0.300              dice   BH 0.146  1.000           0.000            0.000         0.689              0.331\n"}
+,{"stream_name":"stdout","time":847.427694715,"data":"0.300              dice   BY 0.017  1.000           0.000            0.000         0.689              0.331\n"}
+,{"stream_name":"stdout","time":847.427698199,"data":"0.300 full_pairwise_ols   BH 0.553  1.000           1.000            0.067         0.689              0.331\n"}
+,{"stream_name":"stdout","time":847.427701481,"data":"0.300 full_pairwise_ols   BY 0.511  1.000           1.000            0.000         0.689              0.331\n"}
+,{"stream_name":"stdout","time":847.42770512,"data":"0.600              dice   BH 0.067  0.967           0.000            0.000         0.394              0.098\n"}
+,{"stream_name":"stdout","time":847.427725816,"data":"0.600              dice   BY 0.000  0.967           0.000            0.000         0.394              0.098\n"}
+,{"stream_name":"stdout","time":847.427733597,"data":"0.600 full_pairwise_ols   BH 0.583  1.000           1.000            0.000         0.394              0.098\n"}
+,{"stream_name":"stdout","time":847.427738847,"data":"0.600 full_pairwise_ols   BY 0.508  1.000           1.000            0.000         0.394              0.098\n"}
+,{"stream_name":"stdout","time":847.4277441,"data":"0.900              dice   BH 0.067  0.300           0.000            0.000         0.023              0.009\n"}
+,{"stream_name":"stdout","time":847.427749222,"data":"0.900              dice   BY 0.033  0.267           0.000            0.000         0.023              0.009\n"}
+,{"stream_name":"stdout","time":847.427754168,"data":"0.900 full_pairwise_ols   BH 0.738  1.000           1.000            0.033         0.023              0.009\n"}
+,{"stream_name":"stdout","time":847.427762044,"data":"0.900 full_pairwise_ols   BY 0.672  1.000           1.000            0.000         0.023              0.009\n"}
+,{"stream_name":"stdout","time":848.277594122,"data":"JOB D3-SYN exit code 0 runtime_sec 846.5\n"}
+,{"stream_name":"stderr","time":851.539615705,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":851.539661705,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":851.973232938,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":851.973271578,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":853.006546894,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":854.471115535,"data":"[NbConvertApp] Writing 311915 bytes to __results__.html\n"}
+]

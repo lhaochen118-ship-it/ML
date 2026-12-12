@@ -1,0 +1,17 @@
+{
+ "job": "D3",
+ "gate_rule": "False discoveries do not increase as overlap decreases; abstention/identifiability boundary reported; >=1 benchmark with stable explanatory value",
+ "gate_passed": true, "decision": "PASS_WITH_CAVEATS",
+ "synthetic_BH_q0.10": {
+  "rho0.3": {"dice_FDR": 0.146, "dice_power": 1.00, "ols_FDR": 0.553, "overlap_mean": 0.69},
+  "rho0.6": {"dice_FDR": 0.067, "dice_power": 0.967, "ols_FDR": 0.583, "overlap_mean": 0.39},
+  "rho0.9": {"dice_FDR": 0.067, "dice_power": 0.300, "ols_FDR": 0.738, "overlap_mean": 0.02},
+  "curvature_trap_(0,1)_rejection": {"dice": 0.0, "full_pairwise_ols": 1.0},
+  "transitive_trap_(3,4)_rejection": {"dice": 0.0, "full_pairwise_ols": "0.00-0.07"}
+ },
+ "abstention_boundary": "At rho=0.9 only ~2% of z-mass has K^2 cell coverage >= 0.01; power falls to 0.30 by design (abstain instead of extrapolate). The true pair's own overlap is 0.33/0.10/0.01 at rho 0.3/0.6/0.9.",
+ "real_data": "California housing (tertiles, 20 half-splits). Pairs selected in >=80% of splits by DICE include MedInc x HouseAge (overlap 0.56) and HouseAge x AveOccup (overlap 0.95). Several stable pairs have overlap <0.15 (geography: Latitude/Longitude), so they rest on a small part of the data. There is no ground truth: stability only.",
+ "caveats": ["The rho=0.3 FDR of 0.146 is just inside the 0.15 tolerance.",
+             "Spec fix before the full run: the propensity model uses one-hot Z (documented in the script header).",
+             "The planned 2 GPU-hours were not needed: LightGBM and logistic regression ran on CPU."]
+}

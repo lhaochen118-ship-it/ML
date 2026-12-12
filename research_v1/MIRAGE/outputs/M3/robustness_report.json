@@ -1,0 +1,11 @@
+{
+ "job": "M3",
+ "gate_rule": "No MNAR identification claim; demonstrate the risk vs interval width/abstention trade-off; an advantage in a defined regime",
+ "gate_passed": false, "decision": "FAIL (no demonstrated advantage)",
+ "findings": {
+  "adult (random split)": "Bootstrap-augmented intervals at the true Gamma pass the proxy-free decile calibration check in 92-100% of deciles (plain intervals: 86-96%). Coverage of the LightGBM truth proxy mu_ref is only 0.64-0.67, partly because mu_ref is itself noisy. The midpoint Brier (0.089-0.107) is never better than LightGBM-NaN (0.087-0.105) or MICE-LightGBM.",
+  "bank (time-ordered split)": "Every trained predictor has Brier 0.16-0.19, against 0.12 for the deploy-period reference model: strong temporal concept drift in P(Y|W). MIRAGE intervals model missingness shift only, so decile calibration coverage is 0.00-0.12. This is a clear negative: the envelope gives no protection against concept shift.",
+  "abstention": "At width <= 0.1, MIRAGE keeps ~50% of adult rows with selective Brier 0.016-0.026 against 0.09-0.11 overall. No confidence-matched baseline abstention was run, so this cannot be credited to MIRAGE (narrow intervals co-occur with confident predictions)."
+ },
+ "consequence": "M4 is SKIPPED_BY_GATE. An exploratory follow-up the owner may authorise: abstention compared with confidence-based abstention of LightGBM-NaN at matched keep fraction. Any result would be post hoc and not confirmatory."
+}

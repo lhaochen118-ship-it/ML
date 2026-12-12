@@ -1,0 +1,31 @@
+{
+  "job": "M3",
+  "status_of_run": "finished",
+  "error": null,
+  "start_utc": "2026-12-12T17:16:35.352727+00:00",
+  "runtime_sec": 723.19,
+  "peak_rss_mb": 305.1,
+  "command_line": "/usr/bin/python3 MIRAGE/scripts/m3_semisynthetic.py --out /kaggle/working/out --datasets adult",
+  "commit_hash_at_run": "a82dc5fea062bbf0bcb6e7a3f71238cd5b4be7c0",
+  "seed": 20261212,
+  "hardware": {
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "packages": {
+    "python": "3.13.18",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.0",
+    "statsmodels": "0.15.0",
+    "lightgbm": "4.6.0"
+  },
+  "extra": {
+    "adult_n": 48842,
+    "adult_pos_rate": 0.23928176569346055
+  }
+}
