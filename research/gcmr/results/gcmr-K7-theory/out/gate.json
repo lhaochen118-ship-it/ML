@@ -1,0 +1,75 @@
+{
+ "status": "PASS",
+ "criteria": {
+  "C1_certificate_under_selection": true,
+  "C2_bridge_cut_bound": true,
+  "C3_impossibility": true,
+  "C4_dominance": true,
+  "C5_equivalences": true,
+  "contribution_matrix": true
+ },
+ "evidence": {
+  "checks": {
+   "C1_certificate_under_selection": {
+    "reps": 300,
+    "n": 3000,
+    "event_E_rate": 1.0,
+    "selected_feasible_rate": 1.0,
+    "max_violation_when_feasible": 0.0,
+    "accepted_rate": 0.32,
+    "own_radius_selected_feasible_rate": 1.0,
+    "selection_counts": {
+     "rows": 6,
+     "cols": 5,
+     "all": 289
+    },
+    "ok": true
+   },
+   "C2_bridge_cut_bound": {
+    "graphs": 300,
+    "bridges": 1158,
+    "bound_fail": 0,
+    "exact_bridge_fail": 0,
+    "rank_fail": 0,
+    "max_excess": 1.0408340855860843e-16,
+    "ok": true
+   },
+   "C3_impossibility": {
+    "max_cert_of_p_ne_b_on_cube": -0.021500996791078635,
+    "repair_identity": true,
+    "ok": true
+   },
+   "C4_dominance": {
+    "cert_fail": 0,
+    "width_fail": 0,
+    "own_radius_cx": 113,
+    "realized_gain_cx": 4,
+    "empty_all_cx": 3,
+    "instances": 300,
+    "k2_ceiling_excess_subset_over_all": 3.469446951953614e-18,
+    "ok": true
+   },
+   "C5_equivalences": {
+    "llp_waterfill_max_abs_diff": 4.440892098500626e-16,
+    "dro_saddle_gap": 8.326672684688674e-17,
+    "dro_minimax_violation": -0.008748352868093917,
+    "dist_gcmr_vs_dro_median": 0.3090497901746603,
+    "gcmr_equals_dro_any": false,
+    "safe_ssl_empty_family_identity": true,
+    "ok": true
+   }
+  },
+  "counterexamples_found": {
+   "own_radius_cx": 113,
+   "realized_gain_cx": 4,
+   "empty_all_cx": 3
+  },
+  "dep_gates": {
+   "gcmr-K0": "PASS",
+   "gcmr-K2": "PASS",
+   "gcmr-K3": "PASS"
+  }
+ },
+ "decision": "K7-theory PASS: every numerical check agrees with the proof notes; contribution matrix shipped. The paper-method GO/NO-GO is decided by K7-final.",
+ "job": "K7-theory"
+}

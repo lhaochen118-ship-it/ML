@@ -1,0 +1,21 @@
+{
+ "found": {
+  "own_radius_cx": 113,
+  "realized_gain_cx": 4,
+  "empty_all_cx": 3
+ },
+ "examples": {
+  "own_radius": {
+   "subset": "cols",
+   "cert_subset_own": 0.001288031858583455,
+   "cert_all": 0.0007348897588896762
+  },
+  "realized_gain": {
+   "subset": "cols",
+   "gain_subset": 0.04643265765559157,
+   "gain_all": 0.04055439400174499
+  },
+  "empty_all_seed": 7594
+ },
+ "note": "dominance holds under common bands (T5); these are the pre-registered counterexample families"
+}
