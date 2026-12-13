@@ -301,3 +301,83 @@ Kết quả (`MIRAGE/outputs/M4/mirage_confirmatory_report.json`): **FAIL.**
 * `PRISM/outputs/`: claim chart, prior art matrix, novelty decision, P1_skipped.json.
 * `kaggle/`: build_kernel.py, kpush.sh, kwait.sh, kget.sh, README.md.
 * `common/runmeta.py`: ghi run metadata.
+
+---
+
+## 10. Ghi chú xác minh tài liệu tham khảo (audit Wave 0)
+Cả 4 audit đều do agent nền thực hiện, chỉ đọc được abstract, listing và snippet (arxiv, nature, doi, crossref,
+pmc, proceedings bị chặn). Ma trận prior art: DICE 26 dòng, LQSA 26, MIRAGE 32, PRISM 27 (file
+`*/outputs/prior_art_matrix_*.csv`). Những điểm **chưa xác minh hoặc đã đính chính**:
+* **DICE:** Tchetgen Tchetgen & Robins 2010 (trích từ trí nhớ); tiêu đề chính xác của Hooker 2004 KDD và Liu & Owen
+  2006; năm của LOCO (Lei et al., JASA 2018; arXiv 1604.04173 đã xác minh). Câu trích "Diamond cannot distinguish
+  between direct interactions and interactions caused by transitive effects" lấy từ excerpt tìm kiếm, chưa đối chiếu
+  với PDF.
+* **LQSA:** dạng chính xác của phân phối lấy mẫu tối ưu và tính tiệm cận của phép kiểm định trong Sawade 2012;
+  chi tiết phần mở rộng soft-loss của DISCERN (Balachandran 2026, arXiv 2609.17560); arXiv id của Schmutz 2026
+  (2612.05567) chỉ thấy qua mirror; Usama & Qadir 2026 (arXiv 2611.04192) chỉ thấy qua mirror.
+* **MIRAGE:** không tìm thấy bài Stempfle & Johansson 2024 theo đúng tiêu đề (các bài liên quan đã xác minh:
+  arXiv 2206.11161, 2505.03393); DOI JRSSB của Ma–Wang–Samworth chưa resolve (bản arXiv 2504.15388 đã xác minh);
+  venue của Zaffran 2024 (arXiv 2405.15641); chi tiết Xu & Jiang ICML 2026 chỉ có từ tóm tắt thứ cấp; Stokes 2025
+  (arXiv 2504.00322); danh sách tác giả của Goldwasser 2021; workshop NeurIPS 2023 về MNAR outcomes; số volume/trang
+  của Tan 2006.
+* **PRISM:** bản đầy đủ của xRFM (R1) và arXiv 1712.09001 chưa đọc. Đính chính: Vivarelli & Williams là NIPS 11 (1998),
+  không phải 1999; bài consistent-EGOP là của Trivedi, Wang, Kpotufe, Shakhnarovich (không phải Belkin).
+* Bổ sung so với blueprint: các tài liệu có trong ma trận nhưng blueprint không nêu: MLKR 2007, Cawley & Talbot 2007,
+  Stability-Regularized CV (Cory-Wright & Gomez 2025), Chen et al. arXiv 2310.11736, Hara 2024, DISCERN 2026,
+  Thomas 2015 HCPI, Dorn–Guo 2023, Le Morvan 2021, Fruth 2014, Vansteelandt 2008, Williamson 2023, Apley & Zhu 2020 (ALE).
+
+## 11. Dòng thời gian của phiên và chỉ đạo của chủ repo
+1. **12/12, khoảng 15:30 UTC:** đọc blueprint và archive V3.1. Trả lời số tài khoản Kaggle: **3** (theo blueprint);
+   tối thiểu 2 nếu dùng 4 CPU/tài khoản và giới hạn 2 GPU.
+2. Wave 0 chạy trong container (agent nền làm 4 audit song song; D1, L1, M1 tự code). Commit đầu: Wave 0.
+3. Chủ repo cung cấp 3 token Kaggle và yêu cầu: **"chạy sao cho ít tốn token nhất mà không ảnh hưởng chất lượng"**,
+   chạy tự động 8 tiếng không hỏi, ước tính GPU dự phòng. Trả lời: **không cần GPU dự phòng** (kế hoạch khoảng
+   8 GPU-giờ, dự phòng ×1,5 khoảng 12 GPU-giờ, ít hơn nhiều so với quota của 3 tài khoản; thực tế dùng 0).
+4. Tạo môi trường cloud "ML" cho phép Kaggle (rồi thêm `www.kaggleusercontent.com` khi tải output bị chặn).
+5. Chiến lược tiết kiệm token: job nhẹ (M2) chạy tại container; job nặng (D2–D4, M3, M4) chạy trên Kaggle; chờ bằng
+   `kwait.sh` chạy nền (không tốn token khi chờ); chỉ in bảng tóm tắt gọn.
+6. Chỉ đạo "nếu chạm giới hạn 5 tiếng thì tạm dừng, reset thì chạy tiếp": đã đặt 3 lịch nhắc tự đánh thức phiên
+   (19:17, 21:47, 23:47 UTC). Lịch đã được **xoá** khi mọi job hoàn tất sớm (khoảng 2 tiếng); không lịch nào chạy.
+7. Câu hỏi "cần thêm tài khoản không?": không cần; nhannguyen24 bận với dự án khác.
+8. **13/12:** chủ repo yêu cầu chạy M4 dù M3 fail (owner override), rồi yêu cầu ghi toàn bộ thông tin lên repo.
+
+## 12. Tóm tắt các thiết kế đã đăng ký trước
+* **D2:** p=10 biến nhị phân (latent AR(1)); X3 là proxy của X2 (lật nhãn 15%, ở S4 là 7%). Hiệu ứng chính
+  [1, 1, 0,5, 0, 0,5, 0,5, 0,3, 0,3, 0,3, 0]; cặp thật (1,2)=1,0 và (4,5)=0,8.
+  * S1: ρ = 0,5.
+  * S2: thêm tương tác 3 chiều (6,7,8)=1,2.
+  * S3: global null (không có cặp thật).
+  * S4: ρ = 0,85.
+  * Mức q = 0,10, ε overlap = 0,02. Chia mẫu S1/S2 50/50.
+* **D3:** K=3 ordinal, p=8. Y = 1,2(X0−1)² + 0,8X2 + (X2−1)(X4−1) + 0,6X5 + N(0,1). Bẫy độ cong (0,1), bẫy bắc cầu (3,4),
+  ε = 0,01. Dữ liệu thật: California housing.
+* **D4:** xem `DICE/configs_locked_D4.yaml` (p=10, ρ=0,5, n=6000; cặp thật (0,6), (4,8); dữ liệu wine quality OpenML 287).
+* **M2:** W ~ N(0, Σ) (d=3, tương quan 0,5); X2 có 3 mức qua softmax(WA); Y logistic. Theta = log Γ·[0; 0,5; 1].
+  * A: MAR (Γ=1), không shift.
+  * B: MNAR Γ=3, không shift.
+  * C: Γ=3, tỉ lệ missing tăng (a0 −1 → 0).
+  * D: Γ=3, đảo chiều cơ chế.
+  * E: MAR → MNAR Γ=4.
+  * n = 20000, 20 seed, Γ_decl ∈ {1; 1,5; 2; 3; 5; 8}.
+* **M3:**
+  * Adult (OpenML 1590, X2 = tertile của tuổi; chia ngẫu nhiên).
+  * Bank (OpenML 1461, X2 = tertile của balance V6, bỏ V12 duration vì leak; chia theo thứ tự thời gian).
+  * Chia dữ liệu: TRAIN 50% / REF 40% và DEPLOY 60% của phần còn lại. Kịch bản B, C, D, E giống M2.
+  * B = 10 bootstrap, 5 seed.
+* **M4:** xem `MIRAGE/configs_locked_M4.yaml`.
+
+## 13. Danh mục kernel Kaggle (private)
+| Tài khoản | Kernel | Job |
+|---|---|---|
+| caohuyen74 | research-v1-d2-s1, -d2-s2, -d3-syn, -m3-adult, -d4-syn, -m4-credit | D2 S1/S2, D3 synthetic, M3 adult, D4 synthetic, M4 credit |
+| duckzuykobip | research-v1-d2-s3, -d2-s4, -d3-real, -m3-bank, -d4-real, -m4-magic (v1 lỗi, v2 OK) | D2 S3/S4, D3 real, M3 bank, D4 real, M4 magic |
+| nhannguyen24 | research-v1-m3-adult, -m3-bank | bị kẹt hàng đợi rồi chuyển đi; kết quả không dùng |
+
+## 14. Ghi chú tính toàn vẹn
+* `run_metadata` của D1, L1, M1 (Wave 0) ghi commit hash `6dd4755` (commit gốc), vì code lúc chạy chưa được commit.
+  Code tương ứng có trong commit Wave 0 ngay sau đó. Các job Kaggle ghi đúng commit qua `RESEARCH_COMMIT`.
+* Archive V3.1: blueprint nói đã kiểm CRC 36/36. Phiên này **không** tự kiểm lại SHA256SUMS. Archive chỉ được giải nén
+  vào thư mục tạm để đọc, không bị sửa.
+* Phản biện archive V3.1 (từ blueprint §3, vẫn đúng): pilot SRRG chỉ là probe synthetic; CISIR chọn cặp giả ở khoảng
+  33% seed dưới null (không phải FDR control); GCMR thua Naive Bayes và max-entropy (Brier 0,1775 so với 0,1456 và
+  0,1545), có gain âm ở 5/12 lần lật nhãn, và "max_entropy_brier" thực ra là phép chiếu bình phương có trọng số.

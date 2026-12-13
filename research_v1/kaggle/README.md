@@ -24,7 +24,7 @@ kaggle kernels status <kaggle_user_B>/research-v1-m2
 kaggle kernels output <kaggle_user_B>/research-v1-m2 -p MIRAGE/outputs/
 ```
 Each kernel embeds the code, so it needs no repo access. It records the commit hash in run metadata.
-The cloud session that built this cannot reach kaggle.com, and Kaggle credentials have not been provided.
+Network: the session uses the cloud environment "ML" (allows kaggle.com, api.kaggle.com, www.kaggle.com, www.kaggleusercontent.com).
 
 ## Experience from the actual run (2026-12-12/13)
 * Accounts used: caohuyen74 and duckzuykobip, with no queueing. nhannguyen24 was busy with another project
