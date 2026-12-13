@@ -1,0 +1,23 @@
+# M4 locked confirmatory config — written 2026-12-13 BEFORE any M4 run. Do not edit after launch.
+status_note: OWNER_OVERRIDE. M3 failed its gate ("no demonstrated advantage"); the repo owner explicitly asked to run M4 anyway.
+code: MIRAGE/scripts/m4_confirm.py (reuses m2_synthetic.composite_bounds), commit recorded in run metadata
+datasets_unseen:            # never used in M1-M3
+  - {name: credit_default, openml_id: 42477}
+  - {name: magic_telescope, openml_id: 1120}
+label_rule: positive class = minority class
+x2_rule: numeric column with the largest |Spearman corr| with Y, computed on the TRAIN split only; tertiles (K=3); removed from W
+split: random (no timestamps): TRAIN 50%; rest split at random into REF 40% / DEPLOY 60%
+missingness_unseen_mechanism: theta_k = log(Gamma) * pattern, non-monotone pattern [0, 1, 0.5]; MAR part as in M3 (sd 0.5)
+scenarios:
+  P_noshift_MNAR:    {train: [2.5, "[0,1,0.5]", -1.0], deploy: [2.5, "[0,1,0.5]", -1.0]}
+  Q_shift_pattern:   {train: [2.5, "[0,1,0.5]", -1.0], deploy: [2.5, "[1,0,0.5]", -0.5]}
+  R_MAR_to_MNAR:     {train: [1.0, "[0,1,0.5]", -1.0], deploy: [2.5, "[0,1,0.5]", -1.0]}
+gamma_decl: [1.0, 2.5, 4.0]     # 2.5 = true value, 4.0 = conservative
+bootstrap_B: 10 (envelope 10%-90% of endpoints, union with the plain interval)
+seeds: [100, 101, 102, 103, 104]
+abstention_tau: 0.1
+baselines: lgbm_native_nan, mice_lgbm, pattern_lgbm, mar_plugin
+gate (all required):
+  G1: "decile calibration coverage of the bootstrap interval at gamma_decl >= 2.5, mean over seeds and datasets, >= 0.90 in every scenario"
+  G2: "selective Brier of MIRAGE-boot at tau=0.1 (Gamma_decl=2.5) <= selective Brier of lgbm_native_nan when it abstains on the least confident rows (|p-0.5| smallest) at the SAME keep fraction, in >= 2 of 3 scenarios (mean over datasets and seeds)"
+  G3: "no MNAR identification claim; report width and keep fraction"
