@@ -1,0 +1,24 @@
+{
+ "adult": {
+  "rows_dup": 300,
+  "rows_main": 300,
+  "matched": 300,
+  "max_abs_diff": {
+   "brier": 0.0,
+   "mse_to_mu_ref": 0.0,
+   "coverage": 0.0,
+   "mean_width": 0.0
+  }
+ },
+ "bank": {
+  "rows_dup": 300,
+  "rows_main": 300,
+  "matched": 300,
+  "max_abs_diff": {
+   "brier": 0.0,
+   "mse_to_mu_ref": 0.0,
+   "coverage": 0.0,
+   "mean_width": 0.0
+  }
+ }
+}

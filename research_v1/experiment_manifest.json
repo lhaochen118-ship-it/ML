@@ -295,9 +295,28 @@
   }
  ],
  "kaggle_accounts_used": {
-  "caohuyen74": "D2 S1-S2, D3 synthetic, M3 adult, D4 synthetic",
-  "duckzuykobip": "D2 S3-S4, D3 real, M3 bank, D4 real",
-  "nhannguyen24": "M3 pushed but stuck in queue (account busy with another project); moved; queued duplicates may still run"
+  "caohuyen74": "D2 S1-S2, D3 synthetic, M3 adult, D4 synthetic, M4 credit_default",
+  "duckzuykobip": "D2 S3-S4, D3 real, M3 bank, D4 real, M4 magic_telescope (v1 error, v2 OK)",
+  "nhannguyen24": "M3 adult+bank first pushed here; queued >75 min behind other projects, so moved. The queued copies later completed and were used as an independent reproducibility check: bit-identical (MIRAGE/outputs/M3/reproducibility_check_duplicate_run.json)"
  },
- "gpu_hours_used": 0
+ "gpu_hours_used": 0,
+ "measured_runtime_sec_by_metadata": {
+  "DICE/outputs/D2/run_metadata_D2_S1.json": 3150.24,
+  "DICE/outputs/D2/run_metadata_D2_S2.json": 3203.38,
+  "DICE/outputs/D2/run_metadata_D2_S3.json": 3233.62,
+  "DICE/outputs/D2/run_metadata_D2_S4.json": 3017.59,
+  "DICE/outputs/D3/run_metadata_D3_real.json": 449.94,
+  "DICE/outputs/D3/run_metadata_D3_synthetic.json": 840.21,
+  "DICE/outputs/D4/run_metadata_D4_real.json": 318.2,
+  "DICE/outputs/D4/run_metadata_D4_synthetic.json": 812.07,
+  "DICE/outputs/run_metadata_D1.json": 0.99,
+  "LQSA/outputs/run_metadata_L1.json": 33.14,
+  "MIRAGE/outputs/M2/run_metadata_M2.json": 170.28,
+  "MIRAGE/outputs/M3/run_metadata_M3_adult.json": 723.19,
+  "MIRAGE/outputs/M3/run_metadata_M3_bank.json": 891.86,
+  "MIRAGE/outputs/M4/run_metadata_M4_credit_default.json": 588.0,
+  "MIRAGE/outputs/M4/run_metadata_M4_magic_telescope.json": 422.06,
+  "MIRAGE/outputs/run_metadata_M1.json": 9.31
+ },
+ "kaggle_environment": "Python 3.13.18, LightGBM 4.6.0, 4 CPUs (local lock has LightGBM 4.7.0)"
 }

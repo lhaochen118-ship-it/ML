@@ -426,3 +426,26 @@ pmc, proceedings bị chặn). Ma trận prior art: DICE 26 dòng, LQSA 26, MIRA
   `qtri-asset-qmoe-*`, `cdq-e05-*`, `req-r0x-*`). Chúng chiếm slot và có thể làm job xếp hàng.
 * **Quyết định không chạy lại 26 legacy job** (blueprint §3): không có pilot nào trong archive V3.1 được chạy lại trong
   phiên này.
+
+## 16. Kiểm tra tái lập và tổng thời gian tính toán (rà soát lần 3)
+* **Tái lập độc lập M3:** hai kernel M3 bị kẹt trên `nhannguyen24` cuối cùng đã chạy xong. Chúng chạy cùng code và cùng
+  seed nhưng trên tài khoản khác, máy khác và commit khác (`d96a574` so với `a82dc5f`; code M3 giữa hai commit không
+  đổi). So với kết quả chính thức: **600/600 dòng khớp, sai lệch tuyệt đối tối đa = 0** trên Brier, MSE, coverage và
+  width (`MIRAGE/outputs/M3/reproducibility_check_duplicate_run.json`). Pipeline seed + LightGBM tất định trên cùng
+  image Kaggle.
+* **Môi trường Kaggle thực tế:** Python 3.13.18, **LightGBM 4.6.0** (bản lock tại chỗ là 4.7.0), 4 CPU. Kết quả tại chỗ
+  và trên Kaggle có thể lệch nhẹ do khác phiên bản LightGBM. Mọi kết quả chính thức của D2–D4 và M3–M4 đều chạy trên
+  Kaggle với 4.6.0.
+* **Tổng runtime đo được** (16 file run_metadata): **khoảng 4,96 CPU-kernel-giờ**, so với kế hoạch blueprint là 76
+  CPU-giờ + 12 GPU-giờ. Chi tiết từng job nằm trong `experiment_manifest.json` (`measured_runtime_sec_by_metadata`).
+* **Thời gian thực:** Wave 0–3 từ khoảng 15:30 đến 17:50 UTC ngày 12/12. M4 từ khoảng 03:00 đến 03:25 UTC ngày 13/12.
+* **Branch:** archive V3.1 có prompt yêu cầu tạo các branch `research/srrg-v1`, `research/cisir-v2`, `research/gcmr-v3`.
+  Phiên này **không** tạo chúng, vì blueprint V1.0 thay thế kế hoạch legacy và quy định làm trong `research_v1/`; ngoài
+  ra phiên chỉ được push lên `claude/kind-brown-mmpr29`.
+* Rủi ro của DICE do audit D0 nêu, ghi lại đầy đủ:
+  * khi tương quan rất cao, vùng overlap sụp, nên DICE mất power thay vì tách được tương tác trực tiếp và bắc cầu
+    (D3/ρ=0,9 xác nhận);
+  * guarantee có thể bị xem là hệ quả của Williamson 2023 cộng DML;
+  * mảng sensitivity analysis với input phụ thuộc chưa được tìm kiếm hết.
+* Điều kiện mở lại LQSA do audit L0 nêu: phải chứng minh được lợi ích vượt hằng số so với audit tuần tự (kiểu DISCERN),
+  hoặc chỉ ra setting khác về bản chất.

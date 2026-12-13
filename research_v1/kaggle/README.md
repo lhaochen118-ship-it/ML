@@ -10,7 +10,7 @@ Rule used: each account runs **at most 1 GPU job + 3 CPU jobs at once** (3 rathe
 Remaining planned compute: CPU 5+6+5 (DICE) + 4+6+6 (MIRAGE) = 32 CPUh, GPU 1+2+1+2+2 = 8 GPUh.
 Measured Wave 0 runtimes were seconds, not hours, so the planned figures are upper bounds.
 
-Account assignment:
+Account assignment (original plan; the actual assignment is in the next section and in experiment_manifest.json):
 * **Account A → DICE**: D2 (GPU optional) → D3 (GPU) → D4 (GPU)
 * **Account B → MIRAGE**: M2 (CPU) → M3 (GPU) → M4 (GPU)
 
@@ -34,3 +34,5 @@ Network: the session uses the cloud environment "ML" (allows kaggle.com, api.kag
   committed. Downloading kernel outputs needs the host `www.kaggleusercontent.com`.
 * Helpers: `kpush.sh` (build + push), `kwait.sh` (background polling every 120 s), `kget.sh` (download outputs).
 * All jobs ran on CPU (0 GPU-hours). Measured runtimes: 8–54 minutes per kernel.
+* The M3 copies queued on nhannguyen24 completed later and reproduced the official results bit for bit (600/600 rows).
+* Kaggle image: Python 3.13.18, LightGBM 4.6.0, 4 CPUs.
