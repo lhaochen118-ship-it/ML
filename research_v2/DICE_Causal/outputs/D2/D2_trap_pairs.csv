@@ -6,6 +6,13 @@ direct_linear,mediator_omitted,ols_pairwise_hc3,1.0,0.01
 direct_linear,oracle_parents,dsi_flex,,0.04
 direct_linear,oracle_parents,dsi_product,,0.1
 direct_linear,oracle_parents,ols_pairwise_hc3,,0.04
+direct_nonlinear,full_with_descendant,dsi_flex,0.12,1.0
+direct_nonlinear,full_with_descendant,ols_pairwise_hc3,0.02,1.0
+direct_nonlinear,mediator_omitted,dsi_flex,1.0,0.08
+direct_nonlinear,mediator_omitted,ols_pairwise_hc3,1.0,0.04
+direct_nonlinear,oracle_parents,dsi_flex,,0.15
+direct_nonlinear,oracle_parents,dsi_product,,0.47
+direct_nonlinear,oracle_parents,ols_pairwise_hc3,,0.06
 null_hetero,full_with_descendant,dsi_flex,0.1,1.0
 null_hetero,full_with_descendant,ols_pairwise_hc3,0.06,1.0
 null_hetero,mediator_omitted,dsi_flex,1.0,0.09

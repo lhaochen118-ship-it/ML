@@ -1,21 +1,25 @@
 {
  "typeI_oracle_dsi_flex_by_regime": {
   "direct_linear": 0.1011,
+  "direct_nonlinear": 0.0889,
   "null_hetero": 0.068,
   "null_linear": 0.107,
   "null_nonlinear": 0.125
  },
  "typeI_wilson_hi": {
   "direct_linear": 0.1225,
+  "direct_nonlinear": 0.1093,
   "null_hetero": 0.0853,
   "null_linear": 0.1277,
   "null_nonlinear": 0.1469
  },
  "power_oracle_dsi_flex": {
-  "direct_linear": 1.0
+  "direct_linear": 1.0,
+  "direct_nonlinear": 1.0
  },
  "worst_single_null_pair_rate": {
   "direct_linear": 0.23,
+  "direct_nonlinear": 0.19,
   "null_hetero": 0.12,
   "null_linear": 0.22,
   "null_nonlinear": 0.23
