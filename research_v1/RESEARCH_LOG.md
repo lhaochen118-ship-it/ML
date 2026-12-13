@@ -449,3 +449,21 @@ pmc, proceedings bị chặn). Ma trận prior art: DICE 26 dòng, LQSA 26, MIRA
   * mảng sensitivity analysis với input phụ thuộc chưa được tìm kiếm hết.
 * Điều kiện mở lại LQSA do audit L0 nêu: phải chứng minh được lợi ích vượt hằng số so với audit tuần tự (kiểu DISCERN),
   hoặc chỉ ra setting khác về bản chất.
+
+## 17. Các sửa lỗi kỹ thuật nhỏ còn thiếu (rà soát lần 4)
+
+Những lỗi dưới đây chỉ là lỗi code hoặc hạ tầng. Không lỗi nào làm đổi config khoa học hay kết quả đã báo cáo.
+
+* **LQSA `coverage_simulation.py`**: gặp `ZeroDivisionError` khi tính tỉ lệ phương sai lúc `var_d = 0` (không có cặp
+  nào bất đồng). Đã sửa để trả về `None` thay vì chia cho 0. Lỗi này xảy ra trước lần chạy chính thức.
+* **`common/runmeta.py` (RunRecorder)**: script ghi output trước khi thư mục `out_dir` tồn tại. Đã sửa để `makedirs`
+  ngay khi vào context.
+* **Bộ đóng gói kernel Kaggle (`kaggle/build_kernel.py`)**:
+  * Bỏ bước `pip install -r requirements.lock.txt`, vì Kaggle chạy Python 3.13, khác bản local, nên dễ vỡ.
+    Kernel dùng thư viện có sẵn của Kaggle; phiên bản thực tế được ghi trong `run_metadata_*.json` (xem §16).
+  * Thêm fallback `extractall` khi giải nén tar base64.
+  * Truyền commit qua `RESEARCH_COMMIT`.
+* **M3 smoke test**: gặp `KeyError` do index pandas không liên tục sau khi lọc. Đã sửa bằng `reset_index(drop=True)`
+  và `np.asarray(y)`. Lỗi này được phát hiện trước lần chạy chính thức.
+* **M4 magic v1**: LightGBM báo lỗi "Do not support special JSON characters in feature name". Đã sửa bằng
+  `re.sub(r"[^0-9A-Za-z_]", "_", name)` rồi chạy v2 (xem §5); config không đổi.
