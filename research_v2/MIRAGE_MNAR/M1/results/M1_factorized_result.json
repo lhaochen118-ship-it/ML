@@ -1,0 +1,8 @@
+{
+  "instances": 20,
+  "rows_with_finite_inner": 120,
+  "provably_tighter_cases": "120/120",
+  "median_mccormick_over_relaxed": 0.954758644236585,
+  "median_inner_over_relaxed": 0.827512617663706,
+  "runtime_sec": 49.00186038017273
+}

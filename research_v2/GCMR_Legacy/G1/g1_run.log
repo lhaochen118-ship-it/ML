@@ -1,0 +1,62 @@
+      scenario            method  brier    gain  harmed  median_cert  median_width  deployed labels_feasible  xonly_flag_rate   n
+coupling_shift              BBSE 0.1891 -0.0071      83       0.0000           NaN         0             NaN             0.00 100
+coupling_shift          EM_prior 0.1892 -0.0072      82       0.0000           NaN         0             NaN             0.00 100
+coupling_shift          GCMR_all 0.1689  0.0130       0       0.0017           NaN        90             1.0             0.00 100
+coupling_shift        GCMR_fixed 0.1748  0.0072       0       0.0005        0.8730        78             1.0             0.00 100
+coupling_shift        GCMR_graph 0.1749  0.0071       0       0.0005        0.7977        74             1.0             0.00 100
+coupling_shift      GCMR_maxcert 0.1693  0.0127       0       0.0017        0.8963        90             1.0             0.00 100
+coupling_shift GCMR_misspec_pair 0.1732  0.0088       0       0.0008        0.9344        79             1.0             0.00 100
+coupling_shift GCMR_oracle_valid 0.1689  0.0130       0       0.0017           NaN        90             1.0             0.00 100
+coupling_shift       GCMR_random 0.1737  0.0083       0       0.0005        0.8974        81             1.0             0.00 100
+coupling_shift   max_entropy_all 0.1564  0.0256      24       0.0000           NaN         0             NaN             0.00 100
+coupling_shift       naive_bayes 0.1426  0.0394      14       0.0000           NaN         0             NaN             0.00 100
+coupling_shift            source 0.1820  0.0000       0       0.0000           NaN         0             NaN             0.00 100
+    label_flip              BBSE 0.6990 -0.0002      62       0.0000           NaN         0             NaN             0.00 100
+    label_flip          EM_prior 0.6991 -0.0002      57       0.0000           NaN         0             NaN             0.00 100
+    label_flip          GCMR_all 0.6989  0.0000       0       0.0000           NaN         0             0.0             0.00 100
+    label_flip        GCMR_fixed 0.6989  0.0000       0       0.0000        0.8703         0             0.0             0.00 100
+    label_flip        GCMR_graph 0.6989  0.0000       0       0.0000        0.8218         0             0.0             0.00 100
+    label_flip      GCMR_maxcert 0.6989  0.0000       0       0.0000        0.8703         0             0.0             0.00 100
+    label_flip GCMR_misspec_pair 0.6989  0.0000       0       0.0000        0.9341         0             0.0             0.00 100
+    label_flip GCMR_oracle_valid 0.6989  0.0000       0       0.0000           NaN         0             0.0             0.00 100
+    label_flip       GCMR_random 0.6989  0.0000       0       0.0000        0.9102         0             0.0             0.00 100
+    label_flip   max_entropy_all 0.4326  0.2662       0       0.0000           NaN         0             NaN             0.00 100
+    label_flip       naive_bayes 0.5827  0.1162       2       0.0000           NaN         0             NaN             0.00 100
+    label_flip            source 0.6989  0.0000       0       0.0000           NaN         0             NaN             0.00 100
+      no_shift              BBSE 0.0994 -0.0000      61       0.0000           NaN         0             NaN             0.00 100
+      no_shift          EM_prior 0.0994 -0.0000      63       0.0000           NaN         0             NaN             0.00 100
+      no_shift          GCMR_all 0.0993  0.0000       0       0.0000           NaN         0             1.0             0.00 100
+      no_shift        GCMR_fixed 0.0993  0.0000       0       0.0000        0.8773         0             1.0             0.00 100
+      no_shift        GCMR_graph 0.0993  0.0000       0       0.0000        0.8203         0             1.0             0.00 100
+      no_shift      GCMR_maxcert 0.0993  0.0000       0       0.0000        0.8773         0             1.0             0.00 100
+      no_shift GCMR_misspec_pair 0.0993  0.0000       0       0.0000        0.9315         0             1.0             0.00 100
+      no_shift GCMR_oracle_valid 0.0993  0.0000       0       0.0000           NaN         0             1.0             0.00 100
+      no_shift       GCMR_random 0.0993  0.0000       0       0.0000        0.9079         0             1.0             0.00 100
+      no_shift   max_entropy_all 0.1554 -0.0561     100       0.0000           NaN         0             NaN             0.00 100
+      no_shift       naive_bayes 0.1408 -0.0415     100       0.0000           NaN         0             NaN             0.00 100
+      no_shift            source 0.0993  0.0000       0       0.0000           NaN         0             NaN             0.00 100
+ partial_shift              BBSE 0.2387 -0.0078      80       0.0000           NaN         0             NaN             0.01 100
+ partial_shift          EM_prior 0.2395 -0.0085      74       0.0000           NaN         0             NaN             0.01 100
+ partial_shift          GCMR_all 0.2200  0.0109      30       0.0080           NaN        95             0.0             0.01 100
+ partial_shift        GCMR_fixed 0.2187  0.0122       0       0.0015        0.8742        81             1.0             0.01 100
+ partial_shift        GCMR_graph 0.2239  0.0070      32       0.0048        0.7088        94            0.21             0.01 100
+ partial_shift      GCMR_maxcert 0.2211  0.0099      33       0.0082        0.8344        96             0.3             0.01 100
+ partial_shift GCMR_misspec_pair 0.2292  0.0017      50       0.0047        0.9123        93             0.0             0.01 100
+ partial_shift GCMR_oracle_valid 0.2131  0.0178       0       0.0033           NaN        91             1.0             0.01 100
+ partial_shift       GCMR_random 0.2236  0.0074      23       0.0023        0.8942        89            0.49             0.01 100
+ partial_shift   max_entropy_all 0.1981  0.0328      23       0.0000           NaN         0             NaN             0.01 100
+ partial_shift       naive_bayes 0.1878  0.0431      15       0.0000           NaN         0             NaN             0.01 100
+ partial_shift            source 0.2309  0.0000       0       0.0000           NaN         0             NaN             0.01 100
+   prior_shift              BBSE 0.0799  0.0181       0       0.0000           NaN         0             NaN             1.00 100
+   prior_shift          EM_prior 0.0799  0.0181       0       0.0000           NaN         0             NaN             1.00 100
+   prior_shift          GCMR_all 0.0981  0.0000       0       0.0000           NaN         0             0.0             1.00 100
+   prior_shift        GCMR_fixed 0.0981  0.0000       0       0.0000           NaN         0             0.0             1.00 100
+   prior_shift        GCMR_graph 0.1106 -0.0125      27       0.0000        0.7868        27             0.0             1.00 100
+   prior_shift      GCMR_maxcert 0.1106 -0.0125      27       0.0000        0.7868        27             0.0             1.00 100
+   prior_shift GCMR_misspec_pair 0.0981  0.0000       0       0.0000           NaN         0             0.0             1.00 100
+   prior_shift GCMR_oracle_valid 0.0981  0.0000       0       0.0000           NaN         0             0.0             1.00 100
+   prior_shift       GCMR_random 0.1003 -0.0022       5       0.0000        0.7784         5             0.0             1.00 100
+   prior_shift   max_entropy_all 0.0981  0.0000       0       0.0000           NaN         0             NaN             1.00 100
+   prior_shift       naive_bayes 0.1393 -0.0413     100       0.0000           NaN         0             NaN             1.00 100
+   prior_shift            source 0.0981  0.0000       0       0.0000           NaN         0             NaN             1.00 100
+{"A_graph_selection": false, "B_beyond_simple_baselines": false, "decision": "NO_GO"}

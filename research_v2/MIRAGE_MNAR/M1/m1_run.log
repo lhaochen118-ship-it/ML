@@ -1,0 +1,31 @@
+{
+  "T1_reproduces_package_illustration_max_abs_err": 1.1102230246251565e-16,
+  "T2_gamma1_max_width (point identification)": 2.7755575615628914e-17,
+  "T3_gamma_inf_vs_manski_EY_max_abs_err": 2.368368537009058e-06,
+  "T4_attainment_max_constraint_violation": 1.7763568394002505e-15,
+  "T5_coverage_failures_when_gamma>=gamma_star": "0/447",
+  "T6_KILL_a_max_gap_joint_LP_vs_per_pattern_closed_form (preregistered Gamma grid 1..16)": 2.220446049250313e-16,
+  "T6b_same_gap_at_Gamma_1e6_sanity_limit (LP scaling, not part of kill test)": 0.0007255268012018035,
+  "T7_width_monotonicity_failures": 0,
+  "instances": 50,
+  "KILL_b_instances_minimax_regret_differs_from_maximin": "110/240",
+  "minimax_regret_differs_from_plugin": "70/240",
+  "maximin_differs_from_plugin": "117/240",
+  "runtime_sec": 277.9087519645691
+}
+                   target  gamma    mean    50%    max
+                       EY    1.0 -0.0000 0.0000 0.0000
+                       EY    2.0  0.0893 0.0802 0.1718
+                       EY    4.0  0.1656 0.1489 0.3184
+                       EY    8.0  0.2221 0.2013 0.4263
+                       EY   16.0  0.2592 0.2321 0.4955
+  brier_risk_fixed_policy    1.0  0.0000 0.0000 0.0000
+  brier_risk_fixed_policy    2.0  0.0228 0.0207 0.0581
+  brier_risk_fixed_policy    4.0  0.0433 0.0387 0.1151
+  brier_risk_fixed_policy    8.0  0.0598 0.0521 0.1658
+  brier_risk_fixed_policy   16.0  0.0716 0.0608 0.2043
+brier_risk_shifted_policy    1.0  0.0000 0.0000 0.0000
+brier_risk_shifted_policy    2.0  0.0306 0.0271 0.0681
+brier_risk_shifted_policy    4.0  0.0584 0.0522 0.1339
+brier_risk_shifted_policy    8.0  0.0812 0.0731 0.1925
+brier_risk_shifted_policy   16.0  0.0980 0.0877 0.2369

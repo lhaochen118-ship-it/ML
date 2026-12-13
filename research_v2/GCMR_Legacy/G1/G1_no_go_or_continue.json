@@ -1,0 +1,14 @@
+{
+  "job": "G1",
+  "status": "COMPLETED",
+  "gate_decision": "NO_GO",
+  "gate_A_graph_selection": false,
+  "gate_B_beyond_baselines": false,
+  "key_findings": [
+    "graph-width selection picks witnesses containing the shifted feature in 79/100 partial_shift runs (labels feasible 21%, 32 harmed)",
+    "coupling_shift: GCMR_graph loses to naive Bayes by 0.032 [0.026,0.039] and to minimax-Brier by 0.019 [0.012,0.025]",
+    "prior_shift: X-only global infeasibility flag 100/100, but single-pair selections still deploy and harm in 27 runs",
+    "valid witnesses: 0 harmed runs (certified safe repair holds)"
+  ],
+  "next": "No further GCMR jobs"
+}

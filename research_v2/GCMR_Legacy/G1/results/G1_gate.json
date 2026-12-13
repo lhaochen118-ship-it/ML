@@ -1,0 +1,81 @@
+{
+  "A_graph_selection": false,
+  "A_detail": {
+    "coupling_shift": {
+      "beats_fixed": false,
+      "beats_random": false,
+      "not_worse_than_maxcert": false,
+      "graph": {
+        "median_cert": 0.00046482337268635536,
+        "median_width": 0.7977266732130235,
+        "brier": 0.17491506987097172
+      },
+      "fixed": {
+        "median_cert": 0.0005145337638303129,
+        "median_width": 0.8730316694722482
+      },
+      "random": {
+        "median_cert": 0.00048029992041118477,
+        "median_width": 0.8973633366065117
+      },
+      "maxcert": {
+        "median_cert": 0.001720587363007172,
+        "brier": 0.16933061896758508
+      }
+    },
+    "partial_shift": {
+      "beats_fixed": false,
+      "beats_random": true,
+      "not_worse_than_maxcert": false,
+      "graph": {
+        "median_cert": 0.004847012452414605,
+        "median_width": 0.7088283464260468,
+        "brier": 0.22394178139978585
+      },
+      "fixed": {
+        "median_cert": 0.0014557622510842031,
+        "median_width": 0.8741566694722481
+      },
+      "random": {
+        "median_cert": 0.0022779632409680468,
+        "median_width": 0.8942316718102327
+      },
+      "maxcert": {
+        "median_cert": 0.008210772832918982,
+        "brier": 0.22105804139888022
+      }
+    }
+  },
+  "B_beyond_simple_baselines": false,
+  "B_detail_coupling_shift": {
+    "naive_bayes": {
+      "diff": 0.032349243496392004,
+      "ci": [
+        0.02558144372455475,
+        0.03911704326822926
+      ]
+    },
+    "max_entropy_all": {
+      "diff": 0.01853318075819587,
+      "ci": [
+        0.012171185061629107,
+        0.024895176454762635
+      ]
+    },
+    "BBSE": {
+      "diff": -0.014138909090062069,
+      "ci": [
+        -0.01778105889754339,
+        -0.010496759282580748
+      ]
+    },
+    "EM_prior": {
+      "diff": -0.014298410308181124,
+      "ci": [
+        -0.01819348219599936,
+        -0.010403338420362888
+      ]
+    }
+  },
+  "decision": "NO_GO"
+}

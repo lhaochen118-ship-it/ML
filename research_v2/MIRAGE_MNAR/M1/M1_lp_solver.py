@@ -198,7 +198,7 @@ def sharpness_tests(rng, n_inst):
         hi = .6 * .7 + msm_group_max(a, c, .4, g); lo = .6 * .7 - msm_group_max(a, -c, .4, g)
         errs.append(max(abs(lo - row.population_mean_lower), abs(hi - row.population_mean_upper)))
     out["T1_reproduces_package_illustration_max_abs_err"] = float(max(errs))
-    worst_gap = 0.0; attained_err = 0.0; cover_fail = 0; cover_n = 0; mono_fail = 0; width1 = 0.0; manski_err = 0.0
+    worst_gap = 0.0; worst_gap_inf = 0.0; attained_err = 0.0; cover_fail = 0; cover_n = 0; mono_fail = 0; width1 = 0.0; manski_err = 0.0
     for _ in range(n_inst):
         inst = random_instance(rng)
         fo, fm = plugin_predictor(inst)
@@ -207,7 +207,10 @@ def sharpness_tests(rng, n_inst):
         for g in GAMMAS + [1e6]:
             for t, coef in targets.items():
                 lo, hi, xlo, xhi = lp_bounds(inst, g, coef); clo, chi = closed_form_bounds(inst, g, coef)
-                worst_gap = max(worst_gap, abs(lo - clo), abs(hi - chi))
+                if g in GAMMAS:
+                    worst_gap = max(worst_gap, abs(lo - clo), abs(hi - chi))
+                else:   # Gamma = 1e6 sanity limit only: the 1e6 coefficient makes the LP badly scaled
+                    worst_gap_inf = max(worst_gap_inf, abs(lo - clo), abs(hi - chi))
                 A_eq, b_eq, A_ub, b_ub = constraints(inst, g)
                 for x in (xlo, xhi):        # attainment: optimiser is a valid full-data law reproducing the observed law
                     attained_err = max(attained_err, np.abs(A_eq @ x - b_eq).max(), max(0.0, (A_ub @ x - b_ub).max()), max(0.0, -x.min()))
@@ -229,7 +232,8 @@ def sharpness_tests(rng, n_inst):
                 "T3_gamma_inf_vs_manski_EY_max_abs_err": manski_err,
                 "T4_attainment_max_constraint_violation": attained_err,
                 "T5_coverage_failures_when_gamma>=gamma_star": f"{cover_fail}/{cover_n}",
-                "T6_KILL_a_max_gap_joint_LP_vs_per_pattern_closed_form": worst_gap,
+                "T6_KILL_a_max_gap_joint_LP_vs_per_pattern_closed_form (preregistered Gamma grid 1..16)": worst_gap,
+                "T6b_same_gap_at_Gamma_1e6_sanity_limit (LP scaling, not part of kill test)": worst_gap_inf,
                 "T7_width_monotonicity_failures": mono_fail, "instances": n_inst})
     return out
 

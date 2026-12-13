@@ -159,7 +159,7 @@ def one_run(args):
         if feats is not None:
             A = masks(feats); L, U = bounds(A, w, cal); feas = bool(np.all(A @ q >= L - 1e-8) and np.all(A @ q <= U + 1e-8))
         rows.append(dict(scenario=scenario, seed=seed, method=name, brier=br, gain=base - br, certificate=cert,
-                         features="".join(map(str, feats)) if feats is not None else "", width=W, labels_feasible=feas,
+                         features="+".join(f"X{f + 1}" for f in feats) if feats is not None else "", width=W, labels_feasible=feas,
                          xonly_infeasible_flag=flag_infeasible, target_prior=float(q.sum())))
     return rows
 

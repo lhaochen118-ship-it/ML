@@ -1,0 +1,15 @@
+                   target  gamma  relaxed_width  mccormick_width  inner_width  mccormick_over_relaxed  inner_over_relaxed
+                       EY    4.0         0.1595           0.1494       0.1250                  0.9661              0.8171
+                       EY    8.0         0.1989           0.1940       0.1776                  0.9841              0.8984
+                       EY   16.0         0.2224           0.2198       0.2087                  0.9887              0.9438
+brier_risk_shifted_policy    4.0         0.0522           0.0494       0.0403                  0.9293              0.7399
+brier_risk_shifted_policy    8.0         0.0698           0.0641       0.0546                  0.9167              0.7748
+brier_risk_shifted_policy   16.0         0.0808           0.0703       0.0631                  0.8864              0.8156
+{
+  "instances": 20,
+  "rows_with_finite_inner": 120,
+  "provably_tighter_cases": "120/120",
+  "median_mccormick_over_relaxed": 0.954758644236585,
+  "median_inner_over_relaxed": 0.827512617663706,
+  "runtime_sec": 49.00186038017273
+}

@@ -1,0 +1,15 @@
+{
+  "T1_reproduces_package_illustration_max_abs_err": 1.1102230246251565e-16,
+  "T2_gamma1_max_width (point identification)": 2.7755575615628914e-17,
+  "T3_gamma_inf_vs_manski_EY_max_abs_err": 2.368368537009058e-06,
+  "T4_attainment_max_constraint_violation": 1.7763568394002505e-15,
+  "T5_coverage_failures_when_gamma>=gamma_star": "0/447",
+  "T6_KILL_a_max_gap_joint_LP_vs_per_pattern_closed_form (preregistered Gamma grid 1..16)": 2.220446049250313e-16,
+  "T6b_same_gap_at_Gamma_1e6_sanity_limit (LP scaling, not part of kill test)": 0.0007255268012018035,
+  "T7_width_monotonicity_failures": 0,
+  "instances": 50,
+  "KILL_b_instances_minimax_regret_differs_from_maximin": "110/240",
+  "minimax_regret_differs_from_plugin": "70/240",
+  "maximin_differs_from_plugin": "117/240",
+  "runtime_sec": 277.9087519645691
+}
