@@ -77,6 +77,9 @@ def main():
         # Owner-approved grant (13/12): exactly ONE grant per push, matching the requested shape; without it Kaggle
         # silently gives T4 or never schedules; two grants at once gave T4 x2 (HMM-Develop lesson A96).
         meta["competition_sources"] = [GRANTS[a.accel]] if a.accel in GRANTS else []
+        # Kaggle refuses internet for these grant competitions on these accelerators (400 FAILED_PRECONDITION, 13/12);
+        # the job needs none: code is embedded, lightgbm/torch/scipy are preinstalled.
+        meta["enable_internet"] = False
     with open(os.path.join(out, "kernel-metadata.json"), "w") as f:
         json.dump(meta, f, indent=1)
     print("built", out)
