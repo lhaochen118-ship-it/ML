@@ -25,3 +25,12 @@ kaggle kernels output <kaggle_user_B>/research-v1-m2 -p MIRAGE/outputs/
 ```
 Each kernel embeds the code, so it needs no repo access. It records the commit hash in run metadata.
 The cloud session that built this cannot reach kaggle.com, and Kaggle credentials have not been provided.
+
+## Experience from the actual run (2026-12-12/13)
+* Accounts used: caohuyen74 and duckzuykobip, with no queueing. nhannguyen24 was busy with another project
+  (`req-r0x` kernels) and queued for more than 75 minutes, so the jobs were moved. Check
+  `kaggle kernels list --mine --sort-by dateRun` before assigning a job.
+* Tokens (`KGAT_...`) go in `~/.kaggle/tokens/<user>` (chmod 600), are used via `KAGGLE_API_TOKEN` and are never
+  committed. Downloading kernel outputs needs the host `www.kaggleusercontent.com`.
+* Helpers: `kpush.sh` (build + push), `kwait.sh` (background polling every 120 s), `kget.sh` (download outputs).
+* All jobs ran on CPU (0 GPU-hours). Measured runtimes: 8–54 minutes per kernel.
