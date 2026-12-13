@@ -24,3 +24,10 @@ python3 plots/make_wave0_plots.py
 (cd MIRAGE_MNAR/M1 && python3 M1_lp_solver.py)
 (cd MIRAGE_MNAR/M1 && python3 M1_factorized_exploratory.py)
 python3 plots/make_wave1_plots.py
+
+# ---------------- Wave 1b (user-approved options A and B) ----------------
+(cd DICE_Causal && python3 -m pytest -q dice_causal/tests)                       # 17 tests
+(cd DICE_Causal/D2bis && OMP_NUM_THREADS=1 python3 run_d2bis.py --workers 4 --out results 2>&1 | tee d2bis_run.log)   # ~29 min, 4 vCPU
+(cd DICE_Causal/D2bis && python3 summarise_d2bis.py)                             # -> results/D2bis_summary.csv, D2bis_gate.json
+python3 plots/make_wave1_plots.py
+# MF0 is a literature audit (no code).

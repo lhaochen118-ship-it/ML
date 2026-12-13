@@ -13,8 +13,8 @@ d["reject"] = d.p < CFG["alpha"]
 
 def summ(g):
     k, n = int(g.reject.sum()), len(g); lo, hi = proportion_confint(k, n, method="wilson")
-    nul = g.truth.str.startswith("null").all()
-    return pd.Series(dict(n=n, rejections=k, rate=k / n, wilson_lo=lo, wilson_hi=hi, mean_z=g.stat.mean(), sd_z=g.stat.std(),
+    nul = str(g.name[-1]).startswith("null")
+    return pd.Series(dict(reps=n, rejections=k, rate=k / n, wilson_lo=lo, wilson_hi=hi, mean_z=g.stat.mean(), sd_z=g.stat.std(),
                           ks_uniform_p=kstest(g.p, "uniform").pvalue if nul else np.nan))
 
 

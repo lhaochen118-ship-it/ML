@@ -1,0 +1,124 @@
+{
+  "type_I": {
+    "pass_": true,
+    "max_pair_rate": 0.065,
+    "worst": [
+      "S5_child_of_Y",
+      "X1-X2"
+    ],
+    "pooled": 0.044833333333333336,
+    "pair_rates": {
+      "S1_linear M-X1": 0.0425,
+      "S1_linear M-X2": 0.06,
+      "S1_linear X1-X2": 0.0525,
+      "S2_nonlinear M-X1": 0.0375,
+      "S2_nonlinear M-X2": 0.025,
+      "S2_nonlinear X1-X2": 0.03,
+      "S3_heteroskedastic M-X1": 0.0625,
+      "S3_heteroskedastic M-X2": 0.0425,
+      "S3_heteroskedastic X1-X2": 0.0475,
+      "S4_correlated_nonlinear_additive M-X1": 0.0325,
+      "S4_correlated_nonlinear_additive M-X2": 0.035,
+      "S4_correlated_nonlinear_additive X1-X2": 0.0475,
+      "S5_child_of_Y M-X1": 0.05,
+      "S5_child_of_Y M-X2": 0.0425,
+      "S5_child_of_Y X1-X2": 0.065
+    }
+  },
+  "calibration": {
+    "pass_": true,
+    "by_scenario": {
+      "S1_linear": {
+        "rates": {
+          "0.01": 0.009166666666666667,
+          "0.05": 0.051666666666666666,
+          "0.1": 0.1
+        },
+        "ks_p": 0.35406259028589937,
+        "pass_": true
+      },
+      "S2_nonlinear": {
+        "rates": {
+          "0.01": 0.0075,
+          "0.05": 0.030833333333333334,
+          "0.1": 0.0875
+        },
+        "ks_p": 0.2173858054390947,
+        "pass_": true
+      },
+      "S3_heteroskedastic": {
+        "rates": {
+          "0.01": 0.0075,
+          "0.05": 0.050833333333333335,
+          "0.1": 0.0975
+        },
+        "ks_p": 0.0778302182129953,
+        "pass_": true
+      },
+      "S4_correlated_nonlinear_additive": {
+        "rates": {
+          "0.01": 0.006666666666666667,
+          "0.05": 0.03833333333333333,
+          "0.1": 0.085
+        },
+        "ks_p": 0.002159154264779676,
+        "pass_": true
+      },
+      "S5_child_of_Y": {
+        "rates": {
+          "0.01": 0.014166666666666666,
+          "0.05": 0.0525,
+          "0.1": 0.10666666666666667
+        },
+        "ks_p": 0.4455098344432905,
+        "pass_": true
+      }
+    }
+  },
+  "power": {
+    "pass_": true,
+    "by_scenario": {
+      "S1_linear": 0.865,
+      "S2_nonlinear": 0.945,
+      "S3_heteroskedastic": 0.82,
+      "S4_correlated_nonlinear_additive": 0.07,
+      "S5_child_of_Y": 0.875
+    }
+  },
+  "D2_original_rule_would_pass": false,
+  "variants_null": {
+    "orth_k4_hc2": {
+      "pooled": 0.04816666666666667,
+      "max_pair": 0.06
+    },
+    "orth_k6_hc2": {
+      "pooled": 0.044833333333333336,
+      "max_pair": 0.065
+    },
+    "orth_k6_m0none": {
+      "pooled": 0.04516666666666667,
+      "max_pair": 0.065
+    },
+    "orth_k6_oracle_m0": {
+      "pooled": 0.04616666666666667,
+      "max_pair": 0.065
+    },
+    "orth_k6_uncentred": {
+      "pooled": 0.02666666666666667,
+      "max_pair": 0.04
+    },
+    "orth_k8_hc2": {
+      "pooled": 0.042833333333333334,
+      "max_pair": 0.0625
+    }
+  },
+  "secondary": {
+    "fullcond S5_child_of_Y n=2000 beta=0.0 fullcond_orth_k4 X1-X2": 0.03,
+    "fullcond S5_child_of_Y n=2000 beta=0.0 fullcond_orth_k4 X3-C": 1.0,
+    "fullcond S5_child_of_Y n=2000 beta=0.2 fullcond_orth_k4 X1-X2": 0.06,
+    "fullcond S5_child_of_Y n=2000 beta=0.2 fullcond_orth_k4 X3-C": 1.0,
+    "nscale S4_correlated_nonlinear_additive n=8000 beta=0.0 orth_k6_hc2 X1-X2": 0.06,
+    "nscale S4_correlated_nonlinear_additive n=8000 beta=0.2 orth_k6_hc2 X1-X2": 0.23
+  },
+  "decision": "PASS"
+}

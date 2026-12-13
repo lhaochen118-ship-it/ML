@@ -25,3 +25,18 @@ for k, (v, c) in enumerate(zip(vs, ["#2a6f97", "#c9a227", "#3a7d44"])):
 ax.axhline(0.05, color="k", lw=0.8); ax.set_xticks(range(len(cases))); ax.set_xticklabels([c.split("_")[0] + " " + c.split()[-1] for c in cases])
 ax.set_ylabel("null rejection (60 reps)"); ax.set_title("D2 diagnosis: oracle m0 restores size"); ax.legend(fontsize=8)
 fig.tight_layout(); fig.savefig(P / "D2_diagnosis.png", dpi=150); print("ok")
+
+# ---- Wave 1b: D2 vs D2-bis null size ----
+b = pd.read_csv(P.parent / "DICE_Causal/D2bis/results/D2bis_summary.csv", keep_default_na=False)
+b = b[(b.kind == "main") & (b.beta == 0) & (b.method == "orth_k6_hc2")]
+a = pd.read_csv(P.parent / "DICE_Causal/D2/results/D2_summary.csv", keep_default_na=False)
+a = a[(a.beta == 0) & (a.method == "structural_ML") & (a.truth == "null")]
+fig, ax = plt.subplots(figsize=(9, 4))
+for k, (df, c, lab) in enumerate([(a, "#b5483b", "D2 (three-way, boosting projection)"), (b, "#2a6f97", "D2-bis (in-sample sieve projection)")]):
+    df = df.assign(lab=df.scenario.str.split("_").str[0] + " " + df.pair).set_index("lab").sort_index()
+    xx = np.arange(len(df)) + (k - 0.5) * 0.3
+    ax.errorbar(xx, df.rate, yerr=[df.rate - df.wilson_lo, df.wilson_hi - df.rate], fmt="o", ms=4, color=c, label=lab, capsize=2)
+ax.set_xticks(range(len(df))); ax.set_xticklabels(df.index, rotation=60, ha="right", fontsize=8)
+ax.axhline(0.05, color="k", lw=0.8); ax.axhline(0.075, color="k", lw=0.8, ls="--")
+ax.set_ylabel("null rejection rate (α = 0.05)"); ax.set_title("Structural null size: D2 vs D2-bis (Wilson 95% CI; dashed = D2-bis per-pair gate)")
+ax.legend(fontsize=8); fig.tight_layout(); fig.savefig(P / "D2bis_vs_D2_null_size.png", dpi=150); print("ok wave1b")

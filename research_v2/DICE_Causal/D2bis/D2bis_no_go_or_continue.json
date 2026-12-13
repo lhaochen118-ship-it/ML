@@ -1,0 +1,11 @@
+{
+  "job": "D2bis",
+  "status": "COMPLETED",
+  "gate_decision": "PASS",
+  "type_I": {"pooled": 0.0448, "max_pair": 0.065, "worst": "S5 X1-X2"},
+  "calibration": "all tail checks pass; KS p >= 0.08 except S4 0.002 on the conservative side",
+  "power_beta_0_2": {"S1": 0.865, "S2": 0.945, "S3": 0.82, "S4": 0.07, "S5": 0.875},
+  "key_secondary": ["full-conditional flags descendant pair X3-C 100/100 and loses direct-pair power (0.06 vs 0.875)", "S4 weakly identifiable: 4.5% orthogonal signal; power 0.23 at n=8000"],
+  "limitations": ["validity comes from the sieve at |W|=1 (m0 ablations identical); model-agnostic claim untested for |W|>=3", "oracle parents only", "S2 non-direct pairs 0.08-0.09 under beta=0.2 (watch item)"],
+  "next": "D3 eligible (CPU): estimated parents / graph uncertainty, FDR over pairs, |W|>=3, abstention under weak identifiability. Requires user approval."
+}

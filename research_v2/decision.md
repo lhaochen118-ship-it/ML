@@ -53,3 +53,16 @@ Wave 1 is CPU-only, about 11 CPU-hours in total (D2 6, M1 2, G1 3), and fits in 
 
 ## Compute and accounts
 - Still **0 Kaggle accounts** and 0 GPU needed. Option A runs in this container.
+
+---
+
+# Decisions after Wave 1b
+
+| Direction | Decision | Next |
+|---|---|---|
+| DICE-CAUSAL | **Estimator stage PASS** (D2-bis). The claims are limited to oracle parents, \|W\| = 1 and simulation. | D3 eligible (CPU, about 4–6 h): estimated parent sets / graph uncertainty, FDR across pairs, \|W\| ≥ 3 (tests the doubly-robust route), abstention when the orthogonal signal is weak (S4-type), and real data only after that. **Needs user approval.** |
+| MIRAGE-MNAR | **STOP** (MF0 NO_GO). | MF1 only on an explicit override. Kill criteria K1–K6 are in `MIRAGE_MNAR/MF0/`. |
+| GCMR, LQSA, PRISM | STOP (unchanged) | — |
+
+## Kaggle
+Still not needed. All remaining DICE jobs are CPU jobs that run in about an hour in this container.

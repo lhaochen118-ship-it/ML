@@ -240,8 +240,8 @@
         "D3_calibration_plots/",
         "D3_theory_gap.md"
       ],
-      "status": "BLOCKED_BY_GATE",
-      "note": "D2 FAIL: estimator review required before any discovery/FDR or GPU work"
+      "status": "ELIGIBLE_PENDING_USER_APPROVAL",
+      "note": "D2bis PASS; D3 must add estimated parents, FDR over pairs, |W|>=3, abstention under weak identifiability"
     },
     {
       "id": "D4",
@@ -658,6 +658,25 @@
         "MIRAGE_MNAR/MF0/MF0_gap_statement.md",
         "MIRAGE_MNAR/MF0/MF0_no_go_or_continue.json"
       ]
+    },
+    {
+      "id": "D2bis",
+      "direction": "DICE-CAUSAL",
+      "wave": "1b",
+      "cpu_hours": 2,
+      "gpu_hours": 0,
+      "depends_on": [
+        "D2"
+      ],
+      "title": "Estimator review: in-sample sieve-orthogonalised cross-fitted interaction test",
+      "status": "COMPLETED",
+      "gate_decision": "PASS",
+      "origin": "user-approved option A after Wave 1 gate review",
+      "output_paths": [
+        "DICE_Causal/dice_causal/orthogonal.py",
+        "DICE_Causal/dice_causal/tests/test_orthogonal.py",
+        "DICE_Causal/D2bis/"
+      ]
     }
   ],
   "version": "2.0-wave0-executed",
@@ -694,5 +713,17 @@
       "G1": "NO_GO"
     },
     "runnable_wave_2": []
+  },
+  "wave1b_execution": {
+    "date_utc": "2026-12-13",
+    "hardware": "4 vCPU, 15 GB RAM, no GPU",
+    "kaggle_jobs_run": 0,
+    "gpu_hours_used": 0,
+    "D2bis_wall_min": 29.3,
+    "D2bis_seeds": "20_000_000 + 1_000_003*scenario_idx + 500_000*[beta>0] + rep; n-scaling 30_000_000+...; dev seeds 9.5e6+",
+    "gate_outcome": {
+      "D2bis": "PASS",
+      "MF0": "NO_GO"
+    }
   }
 }

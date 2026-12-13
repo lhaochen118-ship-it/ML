@@ -37,3 +37,23 @@
   - L2 and P2 were already skipped.
   - GCMR has no descendants.
 - Any further work needs the user's gate review. See the options in `decision.md`.
+
+---
+
+# Wave 1b (after the user's gate review: options A and B)
+
+| Job | Question | Gate decision | Key evidence |
+|---|---|---|---|
+| D2-bis | Does an orthogonalised re-design control size on the same five SCMs? | **PASS** | Pooled null rejection .045 (max pair .065). Tail calibration passes everywhere. Power at β = .2: S1 .865, S2 .945. Fresh seeds. Gate committed before the run. |
+| MF0 | Is the factorised (indicator-independent) Γ-MNAR bound new? | **NO_GO** | A special case of discrete polynomial-programming partial identification (Duarte et al., arXiv 2109.13471). The product-of-itemwise-odds structure is in Li et al. (arXiv 2207.08535). Tighter bounds from an added assumption are automatic. |
+
+## Positive results
+- The D2 failure is fixed by an estimator change, not a change of target. Projecting the direction onto a sieve of the null class *in-sample* (covariates of the evaluation fold only) removes the nuisance-product bias. See `plots/D2bis_vs_D2_null_size.png`.
+- With a calibrated estimator, the full-conditional test still flags descendant pairs 100/100. Its direct-pair power falls to .06, against .875 for the structural test.
+
+## Negative results and caveats
+- **D2-bis has lower power than D2**, partly because D2 was anti-conservative.
+- **At |W| = 1 validity comes from the sieve.** The m0 ablations are identical, so the "model-agnostic, doubly-robust" claim is not yet tested.
+- **S4 (corr .8) is weakly identifiable.** Power is .07 at n = 2000 and .23 at n = 8000.
+- **The D2 per-pair gate rule was mis-specified.** An exactly valid test fails it with probability ≈ 1. The D2 FAIL still stands on its other evidence.
+- **MF0:** one cited detail (McCormick / branch-and-bound in Bellot 2026) was not independently confirmed. The decision does not rest on it.
