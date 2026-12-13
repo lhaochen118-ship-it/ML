@@ -47,16 +47,37 @@ def _direction(m, Xfit, Xev, i, j, kind, seed, n_mc=8):
 class DSITester:
     """Tests all pairs within a conditioning set S (column indices of X). Unconstrained fits are shared across pairs."""
 
-    def __init__(self, X, y, S, seed=0, learner="lgbm", k_oof=2):
-        self.learner = learner; self.k_oof = k_oof
+    def __init__(self, X, y, S, seed=0, learner="lgbm", k_oof=2, scheme="oof"):
+        """scheme='oof' (v1): 2 halves, OOF residuals on the evaluation half (variance under-estimated, see D2 report).
+        scheme='split3' (rev2): thirds A/B/C rotated; A fits m_hat and h, B fits the additive nuisances, C evaluates.
+        Conditional on A and B the products on C are iid, so the plug-in variance is valid; p = min(1, 3 min p_r)."""
+        self.learner = learner; self.k_oof = k_oof; self.scheme = scheme
         self.X = np.asarray(X, float)[:, S]; self.y = np.asarray(y, float); self.S = list(S); self.seed = seed
-        rng = np.random.default_rng(seed); perm = rng.permutation(len(y)); h = len(y) // 2
-        self.splits = [(perm[:h], perm[h:]), (perm[h:], perm[:h])]
-        self.m = [_fit(self.X[a], self.y[a], seed + 11 * s, None, learner) for s, (a, _) in enumerate(self.splits)]
+        rng = np.random.default_rng(seed); perm = rng.permutation(len(y))
+        if scheme == "split3":
+            t = np.array_split(perm, 3); self.splits = [(t[r], t[(r + 1) % 3], t[(r + 2) % 3]) for r in range(3)]
+        else:
+            h = len(y) // 2; self.splits = [(perm[:h], perm[h:]), (perm[h:], perm[:h])]
+        self.m = [_fit(self.X[sp[0]], self.y[sp[0]], seed + 11 * s, None, learner) for s, sp in enumerate(self.splits)]
+
+    def _test_split3(self, i, j, kind):
+        ps, zs = [], []; W = [c for c in range(self.X.shape[1]) if c not in (i, j)]; cons = [[i] + W, [j] + W]
+        for s, (a, b, c) in enumerate(self.splits):
+            Xa, Xb, Xc = self.X[a], self.X[b], self.X[c]
+            hb = _direction(self.m[s], Xa, Xb, i, j, kind, self.seed + 101 * s)
+            hc = _direction(self.m[s], Xa, Xc, i, j, kind, self.seed + 103 * s)
+            ry = self.y[c] - _fit(Xb, self.y[b], self.seed + 7 * s, cons, self.learner).predict(Xc)
+            rh = hc - _fit(Xb, hb, self.seed + 13 * s, cons, self.learner).predict(Xc)
+            prod = ry * rh; sd = prod.std(ddof=1)
+            z = 0.0 if sd == 0 else np.sqrt(len(prod)) * prod.mean() / sd
+            zs.append(z); ps.append(1 - norm.cdf(z))
+        return dict(p=min(1.0, 3 * min(ps)), p_split1=ps[0], z1=zs[0], z2=zs[1], z3=zs[2])
 
     def test(self, gi, gj, kind="flex"):
         """gi, gj: global column ids (must be in S). Returns dict with combined and single-split p-values."""
         i, j = self.S.index(gi), self.S.index(gj); ps, zs = [], []
+        if self.scheme == "split3":
+            return self._test_split3(i, j, kind)
         for s, (a, b) in enumerate(self.splits):
             Xa, Xb, yb = self.X[a], self.X[b], self.y[b]
             hb = _direction(self.m[s], Xa, Xb, i, j, kind, self.seed + 101 * s)
