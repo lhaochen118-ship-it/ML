@@ -1,0 +1,47 @@
+{
+  "job": "MF0",
+  "status": "COMPLETED",
+  "gate_decision": "NO_GO",
+  "reasons": [
+    "The factorised assumption (missingness indicators conditionally independent given full data; m-DAG with V->R edges and no R-R edges) is standard: Mohan-Pearl-Tian 2013 and Mohan-Pearl 2021 (F8). Malinsky et al. 2022 name it as a known submodel (F6), and Li et al. 2023 strict self-censoring is a special case (F5).",
+    "The product-of-itemwise-odds structure across missingness patterns is explicit in Li et al. 2023: OR(y,r|x) = prod_i Gamma_i(x,y_i)^(1-r_i) (F5).",
+    "Per-indicator Gamma bounds are the marginal sensitivity model (F12). Written in joint probabilities they are unanchored bilinear inequalities, and the CI restriction is a bilinear equality, so the model is a direct special case of discrete polynomial-programming partial identification (Duarte et al. JASA 2024 / autobounds, F1; Zhang-Tian-Bareinboim 2022, F13).",
+    "Bellot (arXiv 2611.33950, Nov 2026; F2) already states the mechanism: anchored odds bounds give an LP, unanchored odds bounds or products of latent laws give a bilinear program solved by McCormick envelopes inside branch-and-bound. It also gives an LP-sharpness criterion. This is the same anchored-vs-product distinction that separates M1's pattern-level model from the factorised one. Only the application domain (missing data vs confounding) differs.",
+    "Tightening under an added restriction is automatic. The observed gain is modest (5-17% of width) and rests on an untestable, fragile indicator-independence assumption.",
+    "A deployment mask-policy shift only changes the linear objective (M1 Lemma), so it adds no structural novelty.",
+    "The only remaining gap is an analytic one (a closed-form or finite threshold-enumeration characterisation of sharp factorised-MSM bounds). It is speculative and low-payoff, so it does not justify continuing by default."
+  ],
+  "closest_prior_art": [
+    "F1",
+    "F2",
+    "F5",
+    "F6",
+    "F12"
+  ],
+  "kill_criteria_for_MF1": [
+    "Applies only if the user explicitly reopens. Toy: binary (X1,X2,Y), M1 instances, Gamma in {2,4,8,16}.",
+    "K1: a generic global solver (exact spatial B&B / SCIP / Gurobi nonconvex, or autobounds if it accepts custom polynomial constraints) certifies the sharp bounds within 1e-6 in <60 s per instance. Combined with K3, this makes NO_GO final.",
+    "K2: the median sharp width ratio (factorised / pattern-level) is >= 0.90 at every Gamma, or >= 0.95 for the deployment-risk target. Kill as practically irrelevant.",
+    "K3: in fewer than 95% of instances are the global optima at threshold-type (two-level) rho configurations, or a finite enumeration of threshold configurations solved as LPs fails to reproduce the certified optimum within 1e-6. Kill: no analytic structure, and the Section 3(d) gap is empty.",
+    "K4: the McCormick outer bound equals the global optimum on >= 95% of instances, or a lifting to joint response types makes the problem a single LP. Kill: secretly linear, covered by Bellot's (F2) criterion.",
+    "K5: with a bounded R_X2-R_Y conditional odds ratio in [1/1.25, 1.25] in place of exact independence, more than 50% of the factorised improvement in bound width is lost. Kill: the assumption is too fragile.",
+    "K6: the late prior-art check (Li et al. 2023 Biometrics supplement; Bellot 2026 appendices on sensitivity models; Shpitser/Nabi/Bhattacharya group) finds Gamma-type bounds for self-censoring m-graphs without R-R edges. Kill."
+  ],
+  "open_checks": [
+    "Li et al. 2023 (Biometrics version and supplement): is the 'global sensitivity analysis anchored at self-censoring' set-valued? The section was not found in the arXiv v2 text.",
+    "autobounds current API: can arbitrary polynomial inequalities (Gamma odds constraints) be added? The README documents only linear symbolic constraints, and the GitHub repo was not reachable via API in this session.",
+    "Bellot 2026 partialid: can it encode missingness indicators and NA-coarsened observations? The missing-data passages in the full appendices were not seen.",
+    "Duarte 2026 (arXiv 2611.02239): read beyond the abstract.",
+    "Daly-Grafstein 2026, Canadian Journal of Statistics (cjs.70037): seen only as a search snippet (fetch returned 403); not listed in the matrix.",
+    "Suen & Chen 2026 (arXiv 2602.16992): is its sensitivity analysis set-valued?"
+  ],
+  "gpu_allowed": false,
+  "next_job": "none by default; MF1 (exact CPU toy, analytic-structure test) only on explicit user override",
+  "citation_check": {
+    "F1": "confirmed (arXiv 2109.13471; polynomial programming + spatial B&B; nonresponse)",
+    "F3": "confirmed",
+    "F5": "confirmed title/authors/product form; venue unconfirmed",
+    "F2": "confirmed LP criterion + partialid; McCormick/B&B content NOT independently confirmed",
+    "decision_depends_on_F2": false
+  }
+}

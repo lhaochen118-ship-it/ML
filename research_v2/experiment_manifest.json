@@ -639,6 +639,25 @@
         "GCMR_Legacy/G1/G1_report.md",
         "GCMR_Legacy/G1/G1_no_go_or_continue.json"
       ]
+    },
+    {
+      "id": "MF0",
+      "direction": "MIRAGE-MNAR",
+      "wave": "1b",
+      "cpu_hours": 0,
+      "gpu_hours": 0,
+      "depends_on": [
+        "M1"
+      ],
+      "title": "Prior-art audit: factorised (indicator-independent) Gamma-MNAR bounds",
+      "status": "COMPLETED",
+      "gate_decision": "NO_GO",
+      "origin": "user-approved option B after Wave 1 gate review",
+      "output_paths": [
+        "MIRAGE_MNAR/MF0/MF0_prior_art_matrix.csv",
+        "MIRAGE_MNAR/MF0/MF0_gap_statement.md",
+        "MIRAGE_MNAR/MF0/MF0_no_go_or_continue.json"
+      ]
     }
   ],
   "version": "2.0-wave0-executed",

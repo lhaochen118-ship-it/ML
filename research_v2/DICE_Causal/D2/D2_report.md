@@ -64,3 +64,11 @@ Per the gate in `D2_config.json`, the next step is estimator review. There is **
   2. Better m0 (stacked or additive-model learners such as backfitting / GAM on the pair), checked against the oracle-m0 diagnostic.
   3. A size-correcting resampling null (conditional randomisation is not available here because the null is not a CI statement).
 - A theory gate should come before any rerun: a rate condition under which the bias is o(n^{-1/2}).
+
+## Addendum (written during D2-bis): the per-pair gate rule was mis-specified
+- The D2 rule "every null pair has Wilson upper ≤ 0.08 with 200 reps" allows at most 8/200 rejections.
+  - An exactly valid level-0.05 test passes one pair with probability 0.33, and all 15 pairs with probability 5e-8.
+  - The rule could therefore not be passed even by a perfect test.
+- **The D2 FAIL does not depend on this.** S4 X1-X2 0.22 [0.17, 0.28] and the pooled rate 0.0865 are each far outside what a valid test produces, and the calibration failures are separate.
+- D2-bis uses a corrected gate written before its run (`../D2bis/D2bis_config.json`). It also reports the old rule.
+- **S4 power is mostly not real power.** When corr(X1, X2) = 0.8, only ~4.5% of Var(x1·x2) is orthogonal to the null class (D2-bis check), so the identifiable interaction signal is weak. The 0.37 "power" in S4 was largely inflated by the test's own null bias (0.22).

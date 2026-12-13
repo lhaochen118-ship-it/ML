@@ -1,0 +1,29 @@
+{
+  "job": "D2bis",
+  "written": "2026-12-13, before any D2bis evaluation-seed run",
+  "question": "Does the in-sample sieve-orthogonalised cross-fitted test (dice_causal/orthogonal.py) control size on the five D2 SCMs at n=2000 while keeping power in S1/S2?",
+  "development_disclosure": "Design choices (in-sample projection, HC2 variance, n_basis=6, m0 column) were tuned on diagnostic seeds 9,500,000-9,505,999 (S1,S2,S3,S4,S5; <=60 reps per cell). All evaluation seeds below are disjoint from D2 (1e6-5.6e6), D2 diagnostics (9.0e6-9.003e6) and development seeds.",
+  "n": 2000,
+  "alpha": 0.05,
+  "betas": [0.0, 0.2],
+  "scenarios": "identical to ../D2/D2_config.json (simulate() imported from ../D2/run_d2.py)",
+  "reps": {"null": 400, "alt": 200, "fullcond_S5": 100, "n_scaling_S4": 100},
+  "seed_formula": "20_000_000 + 1_000_003*scenario_idx + 500_000*[beta>0] + rep ; n-scaling: 30_000_000 + 500_000*[beta>0] + rep",
+  "primary_method": {"name": "orth_k6_hc2", "n_basis": 6, "variance": "hc2", "m0": "boost", "add_m0_column": true},
+  "secondary_variants": {
+    "orth_k4_hc2": {"n_basis": 4}, "orth_k8_hc2": {"n_basis": 8}, "orth_k6_uncentred": {"variance": "uncentred"},
+    "orth_k6_m0none": {"m0": "none"}, "orth_k6_oracle_m0": {"m0": "oracle", "note": "positive control"}
+  },
+  "secondary_analyses": [
+    "S5 full-conditional pairs X3-C and X1-X2 (W = all other observed variables, n_basis=4): expected to flag X3-C (population-level, descendant-induced)",
+    "S4 X1-X2 at n=8000 (null and beta=0.2): size and power growth; pre-registered expectation: S4 power is low at n=2000 because only ~4.5% of Var(x1*x2) is orthogonal to the null class when corr(X1,X2)=0.8"
+  ],
+  "gate": {
+    "type_I": "primary method, structural null pairs (15 = 5 scenarios x 3 pairs at beta=0, plus the 10 non-direct pairs at beta=0.2 reported but not gated): every pair rejection rate <= 0.075 (400 reps) AND pooled rate <= 0.06",
+    "calibration": "per scenario, pooled structural null p-values (1200): rejection at alpha=0.01 <= 0.02, at 0.05 <= 0.065, at 0.10 <= 0.12",
+    "power": "primary method, X1-X2 at beta=0.2: >= 0.5 in S1 and S2",
+    "pass_probabilities_for_an_exactly_valid_test": {"all_15_pairs": 0.84, "each_tail_check": ">0.989", "note": "computed from Binomial; pairs/p-values treated as independent"},
+    "why_the_gate_changed_from_D2": "The D2 per-pair rule (Wilson upper <= 0.08 with 200 reps) allows at most 8/200 rejections; an exactly valid level-0.05 test passes one pair w.p. 0.33 and all 15 w.p. 5e-8. That rule was mis-specified. D2's FAIL does not depend on it (S4 0.22 [0.17,0.28], pooled 0.0865). The D2 rule is still reported for transparency.",
+    "decision_rule": "PASS on all three -> DICE estimator stage passes; D3 (graph uncertainty / FDR) becomes eligible but still needs user approval. FAIL -> stop DICE at the estimator stage."
+  }
+}
