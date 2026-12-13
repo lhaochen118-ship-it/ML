@@ -6,6 +6,7 @@ import lightgbm as lgb
 
 LGB = dict(n_estimators=200, learning_rate=0.05, num_leaves=15, min_child_samples=20, subsample=0.8,
            subsample_freq=1, colsample_bytree=1.0, num_threads=1, verbose=-1)
+LGB_BASE = dict(LGB)
 BATCH_LOG = []
 
 

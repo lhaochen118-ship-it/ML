@@ -11,7 +11,7 @@ import argparse, itertools, os, sys, time, json
 import numpy as np, pandas as pd
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..")); sys.path.insert(0, os.path.join(HERE, "..", ".."))
-from dice_causal.estimator import DSITester, ols_pairwise_pvalues
+from dice_causal.estimator import DSITester, ols_pairwise_pvalues, configure
 from dice_causal.knockoff_pairs import knockoff_pairs
 from dice_causal.learners import fit_lgbm, BATCH_LOG
 from dice_causal import scm_hd as H
@@ -30,7 +30,11 @@ def bh(p, q, by=False):
 
 
 def one(args):
-    p, regime, rep, n, learner, modes = args
+    p, regime, rep, n, learner, modes, preset = args
+    kw = configure(preset)
+    if learner:
+        kw["learner"] = learner
+    learner = kw["learner"]
     seed = BASE + 100000 * [20, 50, 100].index(p) + 10000 * (regime == "sparse_direct") + rep
     X, y = H.generate(p, regime, n, seed); L = H.layout(p); rows = []; t0 = time.time()
 
@@ -48,19 +52,19 @@ def one(args):
                                  sec=round(time.time() - t0, 1), learner=learner))
 
     if "oracle" in modes:
-        S = L["parents"]; pairs = list(itertools.combinations(S, 2)); t = DSITester(X, y, S, seed=seed, learner=learner)
+        S = L["parents"]; pairs = list(itertools.combinations(S, 2)); t = DSITester(X, y, S, seed=seed, **kw)
         record("oracle", f"dsi_flex_{learner}", pairs, [t.test(*pr)["p"] for pr in pairs])
-        if learner == "lgbm":
+        if learner.startswith("lgbm"):
             ols = ols_pairwise_pvalues(X, y, S, pairs); record("oracle", "ols_pairwise_hc3", pairs, [ols[pr] for pr in pairs])
     if "screened" in modes:
         rng = np.random.default_rng(seed); perm = rng.permutation(n); scr, te = perm[: int(0.3 * n)], perm[int(0.3 * n):]
         ND = L["non_descendants"]; m = fit_lgbm(X[scr][:, ND], y[scr], seed)
         g = m.booster_.feature_importance("gain"); g = g / g.sum(); keep = [ND[k] for k in np.argsort(-g)[:16] if g[k] >= 0.02]
-        pairs = list(itertools.combinations(sorted(keep), 2)); t = DSITester(X[te], y[te], ND, seed=seed, learner=learner)
+        pairs = list(itertools.combinations(sorted(keep), 2)); t = DSITester(X[te], y[te], ND, seed=seed, **kw)
         missed = sorted(set(L["parents"]) - set(keep))
         record("screened", f"dsi_flex_{learner}", pairs, [t.test(*pr)["p"] for pr in pairs])
         rows[-1]["screen_missed_parents"] = len(missed); rows[-1]["screen_size"] = len(keep)
-    if "knockoff" in modes and learner == "lgbm":
+    if "knockoff" in modes and learner.startswith("lgbm"):
         for mode, cols in (("knockoff_all", list(range(p))), ("knockoff_nd", L["non_descendants"])):
             sel, pairs_loc, _ = knockoff_pairs(X, y, cols, QS, seed)
             pairs = [(cols[i], cols[j]) for i, j in pairs_loc]
@@ -72,11 +76,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--p", type=int, required=True); ap.add_argument("--regime", required=True, choices=["null_only", "sparse_direct"])
     ap.add_argument("--reps", type=int, default=50); ap.add_argument("--rep0", type=int, default=0); ap.add_argument("--n", type=int, default=2000)
-    ap.add_argument("--learner", default="lgbm"); ap.add_argument("--modes", default="oracle,screened")  # knockoff mode: see outputs/D3/naive_knockoff_note.md
+    ap.add_argument("--learner", default=None); ap.add_argument("--preset", default="rev2", choices=["v1", "rev2"]); ap.add_argument("--modes", default="oracle,screened")  # knockoff mode: see outputs/D3/naive_knockoff_note.md
     ap.add_argument("--procs", type=int, default=os.cpu_count()); ap.add_argument("--out", default=os.path.join(HERE, "..", "outputs", "D3"))
-    a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); tag = f"p{a.p}_{a.regime}_{a.learner}_r{a.rep0}"
+    a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); tag = f"p{a.p}_{a.regime}_{a.learner or a.preset}_r{a.rep0}"
     with RunRecorder(f"D3_{tag}", a.out, seed=BASE, extra=dict(vars(a))) as rec:
-        jobs = [(a.p, a.regime, r, a.n, a.learner, a.modes.split(",")) for r in range(a.rep0, a.rep0 + a.reps)]
+        jobs = [(a.p, a.regime, r, a.n, a.learner, a.modes.split(","), a.preset) for r in range(a.rep0, a.rep0 + a.reps)]
         rows = []; t0 = time.time()
         if a.procs > 1:
             with Pool(a.procs) as pool:

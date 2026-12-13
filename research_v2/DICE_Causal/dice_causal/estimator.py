@@ -12,7 +12,20 @@ Validity needs the product of nuisance L2 errors to be o(n^-1/2) (stated assumpt
 """
 import numpy as np
 from scipy.stats import norm
+from . import learners as _L
 from .learners import fit as _fitl, LGB  # noqa: F401  (LGB re-exported for configs)
+
+# v1 = estimator used for the first D2 run (type-I inflated, see D2_report.md);
+# rev2 = chosen on DEV seeds (scripts/d2_dev_calib.py, variant v6) before the D2 rerun on the original seeds.
+PRESETS = {"v1": dict(learner="lgbm", scheme="oof", k_oof=2, lgb={}),
+           "rev2": dict(learner="lgbm_lin", scheme="split3", k_oof=2,
+                        lgb=dict(n_estimators=500, learning_rate=0.03, num_leaves=7, min_child_samples=10))}
+
+
+def configure(preset):
+    """Set the global LightGBM params for a preset; return DSITester kwargs. Call at the start of each worker job."""
+    c = PRESETS[preset]; _L.LGB.clear(); _L.LGB.update(_L.LGB_BASE); _L.LGB.update(c["lgb"])
+    return dict(learner=c["learner"], scheme=c["scheme"], k_oof=c["k_oof"])
 
 
 def _fit(X, y, seed, constraints=None, learner="lgbm"):
