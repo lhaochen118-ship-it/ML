@@ -1,12 +1,12 @@
 {
   "job": "M4_magic_telescope",
-  "status_of_run": "error",
-  "error": "LightGBMError('Do not support special JSON characters in feature name.')",
-  "start_utc": "2026-12-13T03:03:49.327519+00:00",
-  "runtime_sec": 15.01,
-  "peak_rss_mb": 264.2,
+  "status_of_run": "finished",
+  "error": null,
+  "start_utc": "2026-12-13T03:14:31.757934+00:00",
+  "runtime_sec": 422.06,
+  "peak_rss_mb": 292.9,
   "command_line": "/usr/bin/python3 MIRAGE/scripts/m4_confirm.py --dataset magic_telescope --out /kaggle/working/out",
-  "commit_hash_at_run": "085bba40a702b5d5992d08b60eafaf8298bf65dd",
+  "commit_hash_at_run": "5217ab7ffc82dcc8a79ccc14b4c545295d623500",
   "seed": null,
   "hardware": {
     "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",

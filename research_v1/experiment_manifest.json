@@ -1,6 +1,6 @@
 {
  "blueprint": "ML_Independent_Research_Blueprint_V1.0.pdf",
- "updated_utc": "2026-12-12T17:49:46.494599+00:00",
+ "updated_utc": "2026-12-13T03:23:40.269626+00:00",
  "status_vocabulary": [
   "PENDING",
   "RUNNING",
@@ -231,9 +231,12 @@
    "depends_on": [
     "M3"
    ],
-   "status": "SKIPPED_BY_GATE",
-   "reason": "M3 failed its gate",
-   "outputs": []
+   "status": "FAILED",
+   "reason": "OWNER_OVERRIDE run (M3 had failed its gate). Config was locked before the run. G1 calibration PASS (decile coverage 0.97-1.00 at Gamma>=2.5). G2 FAIL: in all 6 dataset x scenario cells (credit_default, magic_telescope), selective Brier of MIRAGE-boot at tau=0.1 is worse than confidence-based abstention of LightGBM-NaN at the same keep fraction (e.g. 0.083 vs 0.074; 0.037 vs 0.029). The midpoint never beats LightGBM-NaN or MICE in point Brier. magic v1 hit a LightGBM feature-name error; v2 reran after a technical fix with no config change.",
+   "outputs": [
+    "MIRAGE/outputs/M4/",
+    "MIRAGE/configs_locked_M4.yaml"
+   ]
   },
   {
    "job": "P0",

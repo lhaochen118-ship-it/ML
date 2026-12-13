@@ -62,7 +62,7 @@ Kaggle need from here on: **2 accounts** (see `kaggle/README.md`).
 | **D4** | **COMPLETED (PASS, locked)** | Unseen DGP and seeds: FDR 0.113, power 0.988, traps 2.5%/5% (OLS curvature 100%). Wine: 0 stable DICE pairs (OLS: 7, several off-support). |
 | M2 | COMPLETED (PASS*) | Coverage correct when Γ ≥ Γ_true; midpoint not the best point predictor. |
 | M3 | **FAILED** | No advantage on adult. Bank concept drift breaks coverage (calibration 0–12%). |
-| M4 | SKIPPED_BY_GATE | — |
+| M4 | **FAILED** (owner override, locked) | Calibration OK (0.97–1.00). Selective Brier worse than confidence-matched LightGBM-NaN in 6/6 cells. |
 
 ## Conclusions (evidence-scoped, no novelty or acceptance claim)
 * **DICE is the only direction that passed every gate, including the locked confirmation.** Supported claim:
@@ -77,8 +77,10 @@ Kaggle need from here on: **2 accounts** (see `kaggle/README.md`).
   * real-data results show stability only.
   Before any paper route: a full-text prior-art check, an interaction-VIM baseline, a formal proof of the
   boundary-null validity, and continuous features.
-* **MIRAGE**: the theory is correct (sharp LP bounds, composite shift set). Empirically there is no point-prediction
-  advantage, and it does not cover concept drift. Stopped at M3.
+* **MIRAGE**: the theory is correct (sharp LP bounds, composite shift set), and the bootstrap intervals are calibrated
+  on unseen data (M4 G1). But it has no point-prediction advantage, it does not cover concept drift (M3 bank), and
+  its abstention is **worse** than plain confidence-based abstention (M4 G2, 0/6). It fails as a practical method;
+  its value is limited to sensitivity analysis.
 * **LQSA, PRISM**: stopped at Wave 0 because the ideas are already covered by prior work.
 
 Compute: 0 GPU-hours. Kaggle CPU kernels ran 8–54 minutes each.

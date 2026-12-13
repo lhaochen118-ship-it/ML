@@ -30,7 +30,7 @@ lỗi gặp phải, kinh nghiệm vận hành, giả thuyết, suy luận và h�
 | Hướng | Wave 0 | Wave 1 | Wave 2 | Wave 3 | Kết luận |
 |---|---|---|---|---|---|
 | **DICE** | D0 CONTINUE (claim thu hẹp, độ tin cậy thấp); D1 PASS | D2 PASS* | D3 PASS* | **D4 PASS (locked)** | Hướng duy nhất qua mọi gate |
-| **MIRAGE** | M0 CONTINUE; M1 PASS | M2 PASS* | **M3 FAIL** | M4: chạy theo owner override (xem §5.6) | Lý thuyết đúng; thực nghiệm chưa có lợi thế |
+| **MIRAGE** | M0 CONTINUE; M1 PASS | M2 PASS* | **M3 FAIL** | **M4 FAIL** (owner override; G1 hiệu chỉnh đạt, G2 abstention 0/6) | Lý thuyết đúng, khoảng có hiệu chỉnh; không có lợi thế quyết định |
 | **LQSA** | L0 **NO_GO**; L1 PASS | L2–L4 SKIPPED_BY_GATE | | | Ý tưởng đã có trong prior art |
 | **PRISM** | P0 **NO_GO**; P1 SKIPPED | P2–P3 SKIPPED_BY_GATE | | | Ý tưởng đã có trong prior art (MLKR 2007) |
 
@@ -75,6 +75,7 @@ GPU đã dùng: **0 giờ**. Toàn bộ job chạy trên CPU (container cloud 4 
 | D4 synthetic / real | Kaggle | khoảng 15 phút |
 | M2 | container | khoảng 2 phút (100 run) |
 | M3 adult / bank | Kaggle | khoảng 12 / 15 phút |
+| M4 credit / magic | Kaggle | khoảng 10–15 phút (magic chạy 2 lần) |
 
 Số CPU-giờ trong blueprint là cận trên rất rộng: thực tế chỉ khoảng 5–10% con số kế hoạch.
 
@@ -227,7 +228,18 @@ Chủ repo yêu cầu chạy M4 dù M3 fail. Config `MIRAGE/configs_locked_M4.ya
 * Γ_decl ∈ {1; 2,5; 4};
 * so sánh abstention với LightGBM-NaN và MICE ở cùng tỉ lệ giữ lại.
 
-Kết quả: xem `MIRAGE/outputs/M4/` và `wave_report.md` (phần M4).
+Kết quả (`MIRAGE/outputs/M4/mirage_confirmatory_report.json`): **FAIL.**
+* X2 được chọn theo quy tắc khóa: credit_default chọn `x6` (trạng thái trả nợ gần nhất); magic chọn `fAlpha`.
+* **G1 PASS:** decile calibration của khoảng bootstrap ở Γ ≥ 2,5 đạt 0,97 / 0,97 / 1,00 (P / Q / R).
+* **G2 FAIL (0/3 kịch bản, 0/6 ô):** Brier chọn lọc của MIRAGE ở τ = 0,1 luôn tệ hơn abstention theo |p−0,5| của
+  LightGBM-NaN ở cùng tỉ lệ giữ lại. Credit: 0,080–0,086 so với 0,074–0,079. Magic: 0,031–0,037 so với 0,024–0,029.
+* Brier điểm của trung điểm không thắng LightGBM-NaN hay MICE-LightGBM. Pattern model luôn tệ nhất.
+* Sự cố kỹ thuật: lần chạy magic đầu lỗi vì LightGBM không nhận ký tự đặc biệt trong tên feature. Đã sửa bằng chuẩn
+  hoá tên cột rồi chạy lại; không đổi config khoa học.
+* **Kết luận MIRAGE:** khoảng nhận diện hợp lệ và có hiệu chỉnh trên dữ liệu chưa dùng, nhưng **không** có giá trị
+  quyết định vượt baseline đơn giản. Abstention theo độ rộng khoảng kém hơn abstention theo độ tự tin. Chỉ nên định vị
+  như công cụ phân tích độ nhạy (sensitivity analysis), không phải predictor. Lý do suy luận: độ rộng khoảng phản ánh
+  sự mơ hồ của X2, không phản ánh độ khó dự đoán Y; còn độ tự tin của model đo trực tiếp rủi ro Brier.
 
 ## 6. PRISM — dừng ở Wave 0
 * Mục tiêu tối ưu chính là MLKR (Weinberger & Tesauro 2007), cộng ARD/low-rank GP được tune bằng LOO/CV (từ
@@ -251,7 +263,8 @@ Kết quả: xem `MIRAGE/outputs/M4/` và `wave_report.md` (phần M4).
 4. **Kiểm tra không cần truth proxy** (decile calibration với Y thật) đáng tin hơn so với proxy μ_ref ước lượng.
 5. **Chia theo thời gian lộ ra concept drift.** Đây là kiểm tra quan trọng mà chia ngẫu nhiên che mất.
 6. **Abstention cần baseline khớp độ tự tin.** Khoảng hẹp thường trùng với dự đoán tự tin, nên selective risk thấp
-   chưa phải bằng chứng.
+   chưa phải bằng chứng. M4 xác nhận: khi có baseline khớp, MIRAGE thua 6/6.
+9. Tên feature từ OpenML có thể chứa ký tự LightGBM không nhận; luôn chuẩn hoá tên cột khi nạp dữ liệu.
 7. Kế hoạch compute trong blueprint là cận trên rất rộng. Nên đo thực tế ở Wave 0 (blueprint cũng yêu cầu vậy).
 8. Audit prior-art chỉ dựa trên abstract là chưa đủ. Mọi quyết định NO_GO/CONTINUE đều ghi độ tin cậy.
 
@@ -269,7 +282,8 @@ Kết quả: xem `MIRAGE/outputs/M4/` và `wave_report.md` (phần M4).
 ### MIRAGE
 1. Chứng minh tính sharp của tập composite với K > 2 (bilinear).
 2. Kết hợp với phát hiện concept drift; kịch bản bank cho thấy đây là điều kiện tiên quyết.
-3. Thay trung điểm bằng predictor tối ưu theo selective risk; so sánh với conformal và selective classification.
+3. Abstention nên kết hợp độ rộng khoảng với độ tự tin, ví dụ abstain khi khoảng cắt qua ngưỡng quyết định. M4 cho thấy
+   độ rộng khoảng đơn thuần là tín hiệu abstention kém. So sánh với conformal và selective classification.
 4. Nhiều biến MNAR đồng thời (nghiệm xấp xỉ có cấu trúc).
 
 ### LQSA / PRISM

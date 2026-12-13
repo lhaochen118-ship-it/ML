@@ -1,0 +1,29 @@
+{
+ "job": "M4",
+ "status_note": "OWNER_OVERRIDE after M3 gate failure; config locked before run (configs_locked_M4.yaml)",
+ "G1_decile_calibration_by_scenario": {
+  "P_noshift_MNAR": 0.98,
+  "Q_shift_pattern": 0.97,
+  "R_MAR_to_MNAR": 1.0
+ },
+ "G1_pass": true,
+ "G2_selective_brier_mirage_vs_lgbm_nan_matched": {
+  "P_noshift_MNAR": {
+   "sel_brier": 0.06,
+   "sel_brier_lgbm_native_nan_matched": 0.0516
+  },
+  "Q_shift_pattern": {
+   "sel_brier": 0.0591,
+   "sel_brier_lgbm_native_nan_matched": 0.0514
+  },
+  "R_MAR_to_MNAR": {
+   "sel_brier": 0.0558,
+   "sel_brier_lgbm_native_nan_matched": 0.051
+  }
+ },
+ "G2_wins": 0,
+ "G2_pass": false,
+ "G3_pass": true,
+ "gate_passed": false,
+ "technical_note": "magic_telescope v1 failed (LightGBM rejects special characters in feature names); rerun v2 with sanitized names, no config change"
+}
