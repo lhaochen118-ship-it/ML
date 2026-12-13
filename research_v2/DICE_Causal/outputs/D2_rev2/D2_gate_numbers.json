@@ -1,0 +1,42 @@
+{
+ "typeI_oracle_dsi_flex_by_regime": {
+  "direct_linear": 0.0622,
+  "direct_nonlinear": 0.0678,
+  "null_hetero": 0.055,
+  "null_linear": 0.06,
+  "null_nonlinear": 0.062
+ },
+ "typeI_wilson_hi": {
+  "direct_linear": 0.0799,
+  "direct_nonlinear": 0.0861,
+  "null_hetero": 0.0709,
+  "null_linear": 0.0765,
+  "null_nonlinear": 0.0787
+ },
+ "power_oracle_dsi_flex": {
+  "direct_linear": 1.0,
+  "direct_nonlinear": 1.0
+ },
+ "worst_single_null_pair_rate": {
+  "direct_linear": 0.07,
+  "direct_nonlinear": 0.1,
+  "null_hetero": 0.09,
+  "null_linear": 0.1,
+  "null_nonlinear": 0.1
+ },
+ "typeI_oracle_dsi_flex_wilson_lo": {
+  "direct_linear": 0.0482,
+  "direct_nonlinear": 0.0531,
+  "null_hetero": 0.0425,
+  "null_linear": 0.0469,
+  "null_nonlinear": 0.0487
+ },
+ "typeI_valid_all_regimes(<=0.05 nominal, wilson_lo<=0.05)": false,
+ "prereg_rev2": {
+  "c1_typeI": false,
+  "c2_worst_pair": true,
+  "c3_power": true,
+  "max_excess_over_0.05": 0.0178,
+  "decision": "INCONCLUSIVE"
+ }
+}
