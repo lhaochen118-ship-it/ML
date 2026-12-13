@@ -12,20 +12,14 @@ Validity needs the product of nuisance L2 errors to be o(n^-1/2) (stated assumpt
 """
 import numpy as np
 from scipy.stats import norm
-import lightgbm as lgb
-
-LGB = dict(n_estimators=200, learning_rate=0.05, num_leaves=15, min_child_samples=20, subsample=0.8,
-           subsample_freq=1, colsample_bytree=1.0, num_threads=1, verbose=-1)
+from .learners import fit as _fitl, LGB  # noqa: F401  (LGB re-exported for configs)
 
 
-def _fit(X, y, seed, constraints=None):
-    p = dict(LGB, random_state=seed)
-    if constraints is not None:
-        p["interaction_constraints"] = constraints
-    return lgb.LGBMRegressor(**p).fit(X, y)
+def _fit(X, y, seed, constraints=None, learner="lgbm"):
+    return _fitl(learner, X, y, seed, constraints)
 
 
-def _oof_additive(X, t, i, j, seed, k=2):
+def _oof_additive(X, t, i, j, seed, k=2, learner="lgbm"):
     """Out-of-fold predictions of target t from the additive-in-(i,j) class on X (local column indices)."""
     W = [c for c in range(X.shape[1]) if c not in (i, j)]
     cons = [[i] + W, [j] + W]
@@ -33,7 +27,7 @@ def _oof_additive(X, t, i, j, seed, k=2):
     folds = rng.permutation(len(t)) % k
     for f in range(k):
         tr, te = folds != f, folds == f
-        pred[te] = _fit(X[tr], t[tr], seed + f, cons).predict(X[te])
+        pred[te] = _fit(X[tr], t[tr], seed + f, cons, learner).predict(X[te])
     return t - pred
 
 
@@ -53,11 +47,12 @@ def _direction(m, Xfit, Xev, i, j, kind, seed, n_mc=8):
 class DSITester:
     """Tests all pairs within a conditioning set S (column indices of X). Unconstrained fits are shared across pairs."""
 
-    def __init__(self, X, y, S, seed=0):
+    def __init__(self, X, y, S, seed=0, learner="lgbm"):
+        self.learner = learner
         self.X = np.asarray(X, float)[:, S]; self.y = np.asarray(y, float); self.S = list(S); self.seed = seed
         rng = np.random.default_rng(seed); perm = rng.permutation(len(y)); h = len(y) // 2
         self.splits = [(perm[:h], perm[h:]), (perm[h:], perm[:h])]
-        self.m = [_fit(self.X[a], self.y[a], seed + 11 * s) for s, (a, _) in enumerate(self.splits)]
+        self.m = [_fit(self.X[a], self.y[a], seed + 11 * s, None, learner) for s, (a, _) in enumerate(self.splits)]
 
     def test(self, gi, gj, kind="flex"):
         """gi, gj: global column ids (must be in S). Returns dict with combined and single-split p-values."""
@@ -65,8 +60,8 @@ class DSITester:
         for s, (a, b) in enumerate(self.splits):
             Xa, Xb, yb = self.X[a], self.X[b], self.y[b]
             hb = _direction(self.m[s], Xa, Xb, i, j, kind, self.seed + 101 * s)
-            ry = _oof_additive(Xb, yb, i, j, self.seed + 7 * s)
-            rh = _oof_additive(Xb, hb, i, j, self.seed + 13 * s)
+            ry = _oof_additive(Xb, yb, i, j, self.seed + 7 * s, learner=self.learner)
+            rh = _oof_additive(Xb, hb, i, j, self.seed + 13 * s, learner=self.learner)
             prod = ry * rh; sd = prod.std(ddof=1)
             z = 0.0 if sd == 0 else np.sqrt(len(prod)) * prod.mean() / sd
             zs.append(z); ps.append(1 - norm.cdf(z))
