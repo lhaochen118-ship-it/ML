@@ -1,0 +1,30 @@
+{
+  "job": "G1",
+  "status_of_run": "finished",
+  "error": null,
+  "start_utc": "2026-12-13T08:29:28.633918+00:00",
+  "runtime_sec": 4.82,
+  "peak_rss_mb": 109.7,
+  "command_line": "/usr/local/bin/python3 GCMR_Legacy/scripts/g1_ablation.py",
+  "commit_hash_at_run": "f52e1c197d3221c7d89ef68e5b48acbbe6ffaa68",
+  "seed": 5400,
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "packages": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "pandas": "3.0.5",
+    "matplotlib": "3.11.2",
+    "statsmodels": "0.15.0",
+    "lightgbm": "4.7.0"
+  },
+  "extra": {
+    "seeds": 50
+  }
+}

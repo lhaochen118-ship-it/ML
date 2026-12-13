@@ -1,0 +1,8 @@
+{"job":"G1","status":"COMPLETED","gate":"FAIL","decision":"STOP_GCMR","seeds":50,
+ "graph_structure_effect_within_GCMR":{"coupling_shift_gain_vs_source":{"oracle_graph":0.0250,"one_view":0.0122,"misspecified_graph":0.0029},"misspecified_negative_runs":"10/50"},
+ "vs_simple_baselines_coupling_shift_gain":{"naive_bayes":0.0584,"constraint_center_oracle":0.0460,"GCMR_oracle":0.0250},
+ "prior_shift":"GCMR constraints infeasible -> returns source (gain 0); EM prior adjustment gains 0.0086 (correct method for this shift)",
+ "label_flip":"truth infeasible 0/50 yet GCMR changes predictions; 13/50 negative-gain runs; certificate silently invalid under assumption violation",
+ "certified_selection":"never selects NB/center (their worst-case gain over the feasible set is negative) -> identical to GCMR; the certificate is too conservative to exploit the better baselines",
+ "no_shift":"GCMR = source (no harm); NB and center lose 0.068-0.113",
+ "conclusion":"Graph witness gives a repeatable within-method benefit (oracle > one-view > wrong graph) but no benefit beyond Naive Bayes / constraint-center; only distinct property is conservative no-harm, which fails silently under label flip. GCMR retired."}
