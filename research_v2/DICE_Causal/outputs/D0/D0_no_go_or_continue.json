@@ -1,0 +1,8 @@
+{"job":"D0","decision":"CONTINUE_NARROWED","confidence":"low-moderate",
+ "estimand_distinct_from_predictive_interaction":true,
+ "estimand_novel":false,
+ "estimand_known_as":"interaction contrast of controlled (all-other-parents fixed) intervention; VanderWeele & Robins 2007, VanderWeele 2014 four-way decomposition",
+ "identifiable_under":["acyclic SCM","parents of Y observed","eps_Y independent of Pa(Y)","positivity on declared support","known Pa(Y) or stable Pa(Y) across admissible DAG set"],
+ "required_contribution":"multi-pair DSI discovery with valid cross-fitted p-values + pair-level FDR + graph-uncertainty abstention; NOT estimand novelty",
+ "new_falsification_case_added":"descendant/collider of Y included in the conditioning set (full-conditioning predictive methods expected to report spurious interactions)",
+ "audit_method":"abstract-level + recall + 2 web searches on 2026-12-13; full texts not read (network allowlist)"}

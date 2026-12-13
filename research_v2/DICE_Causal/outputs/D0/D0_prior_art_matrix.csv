@@ -1,0 +1,16 @@
+reference,year,venue,target,uses_causal_graph,fdr_or_error_control,distinguishes_direct_vs_transitive,verification_level,impact_on_DICE
+Chen et al. Diamond (Error-controlled non-additive interaction discovery),2025,Nature Mach. Intell. (arXiv 2408.17016),non-additive predictive interactions,no,model-X knockoff FDR,no (stated limitation),abstract+V1 audit,main baseline; gap = direct vs transitive
+Chen et al. DeepROCK (Error-controlled interaction detection in DNNs),2024,NeurIPS 2024 (arXiv 2309.15319),predictive interactions in DNNs,no,knockoff FDR,no,abstract,baseline family
+Gablenz Sesia Sun Sabatti (Local knockoff filter),2026,JASA (arXiv 2412.02182),local conditional associations,no,FDR without splitting,no,abstract+V1 audit,closest FDR machinery for context-dependent effects
+VanderWeele & Robins (Four types of effect modification),2007,Epidemiology,causal interaction vs effect modification,yes (DAG),no (single pair),conceptually yes,recall (not re-fetched),estimand is known -> no estimand-novelty claim
+VanderWeele (A unification of mediation and interaction: 4-way decomposition),2014,Epidemiology,CDE / reference / mediated interaction,yes (mediator),no,yes (mediated vs reference interaction),recall (not re-fetched),closest conceptual prior art for direct vs mediated interaction
+Egami & Imai (Causal interaction in factorial experiments),2019,JASA,AMIE causal interaction,randomized factors,no,no,recall,interventional estimand variant
+Williamson et al. (General framework for inference on algorithm-agnostic VIM),2023,JASA,variable-importance incl. interaction VIM,no,per-test validity (no FDR),no,V1 audit,strong nuisance-robust inference baseline
+Fruth Roustant Kuhnt (Total interaction index),2014,J. Stat. Plan. Inf.,functional-ANOVA interaction index,no,no,no,V1 audit,definition of pairwise FANOVA component
+Hooker (Generalized functional ANOVA),2007,JCGS,FANOVA under dependence,no,no,no,recall,support-aware decomposition
+Friedman & Popescu H-statistic,2008,Ann. Appl. Stat.,predictive interaction strength,no,no (permutation only),no,recall,explanation baseline only
+Tsang et al. NID,2018,ICLR,interactions from NN weights,no,no,no,recall,explanation baseline only
+Chernozhukov et al. DML,2018,Econometrics J.,orthogonal scores + cross-fitting,optional,per-parameter CIs,n/a,recall,inference engine for D2
+Shah & Peters GCM test,2020,Ann. Stat.,conditional independence via residual products,no,per-test,no,recall,template for residual-product interaction score
+m-conservative PC with FDR (arXiv 2611.25376),2026,arXiv,causal edges,yes,FDR on edges (BY variant),edge-level only,search snippet,possible graph module for D4
+Heinze-Deml/Peters ICP (perturbation graphs paper arXiv 2109.00404),2021,arXiv,direct causes via invariance,yes,coverage of parent set,direct causes (not interactions),search snippet,parent-set uncertainty module for D4

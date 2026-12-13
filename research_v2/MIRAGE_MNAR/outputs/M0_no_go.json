@@ -1,0 +1,1 @@
+{"job":"M0","status":"COMPLETED","decision":"NO_GO","confidence":"moderate-high","descendants":{"M1":"SKIPPED_BY_GATE","M2":"SKIPPED_BY_GATE"},"owner_requested_exploratory":"MX1 threshold-crossing abstention vs conformal/selective"}

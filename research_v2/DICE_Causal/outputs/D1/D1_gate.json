@@ -1,0 +1,25 @@
+{
+ "job": "D1",
+ "status": "COMPLETED",
+ "gate": "PASS",
+ "rerun_command": "python DICE_Causal/scripts/DICE_SCM_Sanity_Pilot.py --replicates 500 --n 1200 --seed 20261213",
+ "rerun": {
+  "mediated/p_reduced_x1_z": "500/500",
+  "mediated/p_structural_x1_z": "26/500",
+  "mediated/p_structural_x1_x2": "16/500",
+  "mixed/p_reduced_x1_z": "500/500",
+  "mixed/p_structural_x1_z": "24/500",
+  "mixed/p_structural_x1_x2": "500/500"
+ },
+ "package_csv": {
+  "mediated/reduced_x1z": "500/500",
+  "mediated/struct_x1z": "24/500",
+  "mediated/struct_x1x2": "23/500",
+  "mixed/reduced_x1z": "500/500",
+  "mixed/struct_x1z": "29/500",
+  "mixed/struct_x1x2": "500/500"
+ },
+ "bit_identical": false,
+ "reproducibility_finding": "Shipped script does not regenerate shipped raw CSV: regime labels differ (mediated vs mediated_only), shipped CSV has p_reduced_x1_x2 column absent from script, and null-test p-values differ (seed scheme differs). Reduced-form columns match to 1e-94 so the DGP is the same; structural null rejections differ within binomial noise (rerun 26,16,24 vs 24,23,29 of 500). Qualitative conclusion reproduces.",
+ "limitations": "linear-Gaussian, known mediator, correctly specified OLS, 3 tests per replicate; says nothing about FDR, unknown graph, nonlinear nuisance"
+}

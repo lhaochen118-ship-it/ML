@@ -1,0 +1,8 @@
+reference,year,target,policy_shift,joint_mnar,decision_focused,verification
+Ma Wang Samworth PENNs,2026,excess risk under arbitrary missingness,no,yes,no,abstract
+Chen Simchi-Levi Xiong weak shadow LP (2602.16061),2026,sharp MNAR mean bounds via LPs,no,no (outcome),no,abstract via search
+Rockenschaub et al. robust prediction under missingness shifts (2406.16484),2024,prediction under mask shift,yes,yes,no,title/abstract
+Zhou Balakrishnan Lipton domain adaptation under missingness shift,2023,adaptation,yes,yes,no,recall
+Catoire Genuer Proust-Lima (2603.17599),2026,prediction targets under MNAR,deployment stages,yes,no,abstract via search
+Tan marginal sensitivity model,2006,Γ odds sensitivity,no,no,no,recall
+research_v1 MIRAGE M1-M4 (this repo),2026,composite train/deploy bounds,yes,no,abstention,empirical FAIL (M3,M4)

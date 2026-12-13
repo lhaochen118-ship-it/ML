@@ -1,0 +1,5 @@
+{"job":"G0","status":"COMPLETED","gate":"INCONCLUSIVE","next":"G1 minimal discriminating experiment",
+ "key_numbers":{"coupling_shift_brier":{"GCMR":0.1775,"naive_bayes":0.1456,"constraint_center":0.1545,"source":0.2050,"oracle":0.0818},
+  "iid_brier":{"GCMR":0.0825,"naive_bayes":0.1501,"constraint_center":0.1607},
+  "label_flip_negative_gain_runs":"5/12","label_flip_truth_feasible":"0/12"},
+ "finding":"max_entropy_brier is the GCMR constraint set with a 0.5 reference, not an independent baseline"}

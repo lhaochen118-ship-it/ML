@@ -1,0 +1,5 @@
+reference,year,learns_metric,objective,kernel_machine,overlap_with_PRISM
+Weinberger & Tesauro MLKR,2007,full/low-rank PSD,leave-one-out kernel regression risk,yes,objective-level overlap
+Radhakrishnan et al. RFM / AGOP,2024,AGOP matrix,iterative gradient outer product,yes,learned geometry for kernels
+Beaglehole et al. xRFM,2026,AGOP + tree partitions,predictive risk,yes,scalable tabular version
+Kulis metric learning survey,2013,PSD metrics,various,partly,general family

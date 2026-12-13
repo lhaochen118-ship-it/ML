@@ -1,0 +1,5 @@
+{"job":"L0","status":"COMPLETED","decision":"NO_GO","confidence":"moderate",
+ "reason":"The decision-focused reformulation (query labels to identify the action with lowest target risk, deploy only under a confidence bound) reduces to structured fixed-confidence best-arm identification (Garivier-Kaufmann lower bound, transductive designs) combined with high-confidence policy improvement; decision-focused label selection is already done by Model Selector (AISTATS 2025) and CODA (2025). V1 L0 already found the risk-estimation part covered.",
+ "descendants":{"L1":"SKIPPED_BY_GATE","L2":"SKIPPED_BY_GATE","L3":"SKIPPED_BY_GATE"},
+ "reopen_condition":"a lower bound or algorithm that exploits the TTA-specific structure (unlabeled-evidence-compatible world set shrinking with labels) and is provably not an instance of structured BAI, verified against full texts of Model Selector, CODA, PPAT, OAT",
+ "audit_method":"abstract/recall + 1 web search 2026-12-13; no full texts"}

@@ -1,0 +1,9 @@
+claim_component,closest_prior_art,covered,note
+paired risk-difference estimator with importance-weighted labels,Hara et al. 2024 active model selection; Sawade et al. 2012,yes,V1 L0 already NO_GO on this
+prediction-powered control variates,PPAT (arXiv 2607.08347) ; Zrnic & Candes 2024 active inference,yes,
+streaming active risk estimation,OAT (arXiv 2612.05567),yes,
+label queries chosen to identify the best action (decision-focused),Model Selector (Okanovic et al. AISTATS 2025); CODA consensus-driven active model selection (arXiv 2507.23771),yes,both pick labels to identify the best model rather than to minimise risk-estimate variance
+fixed-confidence action identification + instance lower bound,Garivier & Kaufmann 2016 (track-and-stop); Fiez et al. 2019 transductive linear bandits,yes,a pool-based query design over x with all candidates' losses revealed per label is a structured best-arm-identification instance; the characteristic-time lower bound applies directly
+deploy only if upper bound on harm < tolerance else keep source,Thomas et al. 2015 high-confidence policy improvement; Seldonian algorithms 2019; DISCERN 2026,yes,
+anytime-valid no-harm rule,Waudby-Smith & Ramdas 2024 betting confidence sequences,yes,
+unlabeled action-identifiability,Jhawar & Wang 2026 (arXiv 2609.11235),yes,motivates labels but already characterises the unlabeled limit

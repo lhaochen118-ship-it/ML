@@ -1,0 +1,3 @@
+{"job":"P0","status":"COMPLETED","decision":"NO_GO","confidence":"moderate-high",
+ "reason":"Risk-optimised low-rank PSD metric for kernel regression = MLKR (Weinberger & Tesauro 2007) objective family; RFM/AGOP (Radhakrishnan et al. 2024) and xRFM (ICLR 2026) learn feature geometry for kernel machines with trees and AGOP. No theorem distinguishing PRISM was found. Same verdict as research_v1 P0.",
+ "descendants":{"P1":"SKIPPED_BY_GATE","P2":"SKIPPED_BY_GATE"}}
