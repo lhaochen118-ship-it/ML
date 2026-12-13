@@ -1,0 +1,13 @@
+dataset,scenario,method,keep_frac,sel_err
+credit_default,P_noshift_MNAR,conformal_lac_singleton,0.7439,0.1421
+credit_default,P_noshift_MNAR,mirage_crossing_rule,0.8547,0.1655
+credit_default,Q_shift_pattern,conformal_lac_singleton,0.7247,0.1431
+credit_default,Q_shift_pattern,mirage_crossing_rule,0.8668,0.1717
+credit_default,R_MAR_to_MNAR,conformal_lac_singleton,0.7363,0.1406
+credit_default,R_MAR_to_MNAR,mirage_crossing_rule,0.8676,0.1661
+magic_telescope,P_noshift_MNAR,conformal_lac_singleton,0.8709,0.1361
+magic_telescope,P_noshift_MNAR,mirage_crossing_rule,0.7135,0.1128
+magic_telescope,Q_shift_pattern,conformal_lac_singleton,0.8864,0.1288
+magic_telescope,Q_shift_pattern,mirage_crossing_rule,0.7222,0.0952
+magic_telescope,R_MAR_to_MNAR,conformal_lac_singleton,0.8845,0.1353
+magic_telescope,R_MAR_to_MNAR,mirage_crossing_rule,0.7416,0.1063

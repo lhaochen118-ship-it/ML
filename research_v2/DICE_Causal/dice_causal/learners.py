@@ -62,5 +62,23 @@ def fit_mlp(X, y, seed, groups=None, epochs=80, hidden=64, lr=2e-3):
     return _MLPModel(net, groups, mu, sd, ymu, ysd, device)
 
 
+class _LinPlus:
+    """OLS on main effects (always inside the additive null class) + boosted residual."""
+    def __init__(self, beta, booster):
+        self.beta, self.booster = beta, booster
+
+    def predict(self, X):
+        return np.column_stack([np.ones(len(X)), X]) @ self.beta + self.booster.predict(X)
+
+
+def fit_lgbm_lin(X, y, seed, groups=None):
+    D = np.column_stack([np.ones(len(X)), X]); beta = np.linalg.lstsq(D, y, rcond=None)[0]
+    return _LinPlus(beta, fit_lgbm(X, y - D @ beta, seed, groups))
+
+
 def fit(learner, X, y, seed, groups=None):
-    return fit_lgbm(X, y, seed, groups) if learner == "lgbm" else fit_mlp(X, y, seed, groups)
+    if learner == "lgbm":
+        return fit_lgbm(X, y, seed, groups)
+    if learner == "lgbm_lin":
+        return fit_lgbm_lin(X, y, seed, groups)
+    return fit_mlp(X, y, seed, groups)

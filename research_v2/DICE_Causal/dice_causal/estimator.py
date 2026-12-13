@@ -47,8 +47,8 @@ def _direction(m, Xfit, Xev, i, j, kind, seed, n_mc=8):
 class DSITester:
     """Tests all pairs within a conditioning set S (column indices of X). Unconstrained fits are shared across pairs."""
 
-    def __init__(self, X, y, S, seed=0, learner="lgbm"):
-        self.learner = learner
+    def __init__(self, X, y, S, seed=0, learner="lgbm", k_oof=2):
+        self.learner = learner; self.k_oof = k_oof
         self.X = np.asarray(X, float)[:, S]; self.y = np.asarray(y, float); self.S = list(S); self.seed = seed
         rng = np.random.default_rng(seed); perm = rng.permutation(len(y)); h = len(y) // 2
         self.splits = [(perm[:h], perm[h:]), (perm[h:], perm[:h])]
@@ -60,8 +60,8 @@ class DSITester:
         for s, (a, b) in enumerate(self.splits):
             Xa, Xb, yb = self.X[a], self.X[b], self.y[b]
             hb = _direction(self.m[s], Xa, Xb, i, j, kind, self.seed + 101 * s)
-            ry = _oof_additive(Xb, yb, i, j, self.seed + 7 * s, learner=self.learner)
-            rh = _oof_additive(Xb, hb, i, j, self.seed + 13 * s, learner=self.learner)
+            ry = _oof_additive(Xb, yb, i, j, self.seed + 7 * s, k=self.k_oof, learner=self.learner)
+            rh = _oof_additive(Xb, hb, i, j, self.seed + 13 * s, k=self.k_oof, learner=self.learner)
             prod = ry * rh; sd = prod.std(ddof=1)
             z = 0.0 if sd == 0 else np.sqrt(len(prod)) * prod.mean() / sd
             zs.append(z); ps.append(1 - norm.cdf(z))

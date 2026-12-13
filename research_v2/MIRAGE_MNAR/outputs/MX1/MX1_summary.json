@@ -1,0 +1,19 @@
+{
+ "cells_mirage_better_than_best_baseline": {
+  "mirage_margin": {
+   "cells": 36,
+   "cells_better": 1,
+   "mean_diff": 0.00472688218396183
+  },
+  "mirage_mid_conf": {
+   "cells": 36,
+   "cells_better": 3,
+   "mean_diff": 0.00345465521799448
+  },
+  "mirage_width": {
+   "cells": 36,
+   "cells_better": 1,
+   "mean_diff": 0.011826567824033928
+  }
+ }
+}
