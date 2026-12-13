@@ -1,0 +1,32 @@
+{
+  "job": "D2",
+  "written_before_running": true,
+  "n": 2000,
+  "alpha": 0.05,
+  "betas": {"null": 0.0, "alt": 0.2},
+  "replicates": {"null": 200, "alt": 100, "baselines_per_condition": 100, "two_fold_ablation": 100},
+  "learner": "HistGradientBoostingRegressor(max_iter=200, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=20, l2_regularization=1.0, early_stopping=False); null class via interaction_cst",
+  "test_scheme": "three_way cross-fitting (see dice_causal/estimator.py)",
+  "scenarios": {
+    "S1_linear": "M = X1*Z + .7e; Y = M + X1 + X2 + beta*X1*X2 + e",
+    "S2_nonlinear": "M = X1*Z + .7e; Y = sin(1.5M) + .5*X1^2 + tanh(2*X2) + beta*X1*X2 + e",
+    "S3_heteroskedastic": "M = X1*Z + .7e; Y = M + X1 + X2 + beta*X1*X2 + (.5 + .5|X1*X2|) e   (variance, not mean, depends on X1*X2)",
+    "S4_correlated_nonlinear_additive": "corr(X1,X2)=.8; M = X1*Z + .7e; Y = M + X1^2 + X2^2 + beta*X1*X2 + e",
+    "S5_child_of_Y": "S1 plus observed child C = X3*Y + .5e"
+  },
+  "oracle_parent_set": ["M", "X1", "X2"],
+  "structural_pairs": ["X1-X2 | M", "M-X1 | X2", "M-X2 | X1"],
+  "ground_truth": "X1-X2 is a direct pair iff beta != 0; every other pair is null for the direct-interaction hypothesis",
+  "gate_preregistered": {
+    "type_I": "For the ML test with the oracle parent set, every structural null pair in every scenario has rejection rate with Wilson-95 upper bound <= 0.08, and the pooled structural-null rejection rate <= 0.065",
+    "calibration": "Pooled structural-null p-values per scenario: KS test vs Uniform(0,1) p >= 0.01",
+    "power": "Direct pair X1-X2 at beta = 0.2: rejection >= 0.5 in S1_linear and S2_nonlinear",
+    "decision": "PASS only if all three hold; otherwise FAIL (estimator review, no scale-up to D3)"
+  },
+  "reported_not_gated": [
+    "Full-conditional predictive baseline (same test, W = all other observed variables) on X1-X2, X1-Z and, in S5, X3-C and X1-X3",
+    "Reduced-form baseline (W excludes the mediator M) on X1-Z",
+    "Parametric OLS-product test with oracle parents (the D1 test) on the three structural pairs",
+    "Two-fold scheme ablation on S1 null X1-X2"
+  ]
+}

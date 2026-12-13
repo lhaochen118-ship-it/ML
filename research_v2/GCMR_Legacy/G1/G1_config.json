@@ -1,0 +1,34 @@
+{
+  "job": "G1",
+  "written_before_running": true,
+  "simulator": "4 features x 3 bins (81 cells), binary Y. Class-conditional law = Gaussian copula: latent Z|y ~ N(mu_y, R_y), unit variances, cut at N(0,1) tertiles. mu_1 = (.6,.4,.5,.3), mu_0 = -mu_1. R_y random factor-model correlation per seed. Cell probabilities from 400k latent draws per class; train/cal/test drawn multinomially from that discrete law (12000 each).",
+  "scenarios": {
+    "no_shift": "target law = source law (negative control)",
+    "coupling_shift": "new random R_y in target; mu_y, unit variances and prior unchanged => every class-conditional feature marginal is invariant (all witnesses valid)",
+    "partial_shift": "coupling shift plus mu_y[X3] set to 0 in target => witnesses involving X3 are invalid (misspecified graph)",
+    "prior_shift": "P(Y=1) 0.5 -> 0.25, class-conditionals unchanged (label shift; GCMR moment assumption violated, BBSE/EM assumptions hold)",
+    "label_flip": "class laws swapped (assumptions of every method violated)"
+  },
+  "seeds": "100 per scenario (0..99)",
+  "witness_family_locked": "the 6 feature pairs; each witness = class-positive masses of the 3 bins of each of its two features; one Hoeffding radius with a union bound over all 12 feature-bin masks x 2 classes",
+  "methods": {
+    "source": "Laplace-smoothed cell frequencies on train",
+    "naive_bayes": "per-class product of feature marginals x prior (Laplace)",
+    "BBSE": "black-box shift estimation with hard source classifier",
+    "EM_prior": "Saerens et al. prior re-estimation",
+    "max_entropy_all": "minimax-Brier projection of 0.5 onto the all-feature constraint set",
+    "GCMR_all": "repair with all 4 feature marginals",
+    "GCMR_graph": "single witness pair with minimum bipartite LP width W (graph-aware), tie-break max certificate",
+    "GCMR_fixed": "pair (X1,X2)",
+    "GCMR_random": "seeded random pair",
+    "GCMR_maxcert": "pair with maximum certificate (graph-agnostic)",
+    "GCMR_misspec_pair": "pair (X3,X4) (invalid only in partial_shift)",
+    "GCMR_oracle_valid": "all features whose class-conditional marginals truly transport (excludes X3 in partial_shift) - uses knowledge of the shift"
+  },
+  "gate_preregistered": {
+    "A_graph_selection (V3.0 K2 criterion)": "In coupling_shift AND partial_shift: GCMR_graph improves median certificate by >= 0.005 OR reduces median width W by >= 20% versus both GCMR_fixed and GCMR_random, and is not worse than GCMR_maxcert on both certificate and Brier",
+    "B_beyond_simple_baselines": "In at least one valid-shift scenario (coupling_shift), some graph-aware GCMR variant (GCMR_graph) has lower mean Brier than each of naive_bayes, max_entropy_all, BBSE and EM_prior, with paired 95% CI excluding 0",
+    "decision": "RETAIN GCMR only if A and B both hold; otherwise NO_GO as a method (the certified-repair property is reported as a diagnostic finding only)"
+  },
+  "falsification_reported": ["harm rate (gain < 0) per scenario", "certificate violations on runs whose true labels satisfy the constraints", "X-only infeasibility flag rate (L > U or empty LP) as an assumption-violation detector"]
+}
