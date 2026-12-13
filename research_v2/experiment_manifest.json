@@ -203,7 +203,19 @@
         "dice_causal/tests/",
         "D2_report.md"
       ],
-      "status": "PENDING"
+      "status": "COMPLETED",
+      "gate_decision": "FAIL (type I / calibration); power pass",
+      "output_paths": [
+        "DICE_Causal/D2/D2_config.json",
+        "DICE_Causal/D2/run_d2.py",
+        "DICE_Causal/D2/summarise_d2.py",
+        "DICE_Causal/D2/results/",
+        "DICE_Causal/D2/D2_gate.json",
+        "DICE_Causal/D2/D2_report.md",
+        "DICE_Causal/D2/D2_no_go_or_continue.json",
+        "DICE_Causal/D2/diagnostics/",
+        "DICE_Causal/dice_causal/"
+      ]
     },
     {
       "id": "D3",
@@ -228,7 +240,8 @@
         "D3_calibration_plots/",
         "D3_theory_gap.md"
       ],
-      "status": "PENDING"
+      "status": "BLOCKED_BY_GATE",
+      "note": "D2 FAIL: estimator review required before any discovery/FDR or GPU work"
     },
     {
       "id": "D4",
@@ -254,7 +267,7 @@
         "D4_graph_uncertainty.csv",
         "D4_stress_report.pdf"
       ],
-      "status": "PENDING"
+      "status": "BLOCKED_BY_GATE"
     },
     {
       "id": "D5",
@@ -277,7 +290,7 @@
         "D5_external_results.csv",
         "D5_case_study_report.pdf"
       ],
-      "status": "PENDING"
+      "status": "BLOCKED_BY_GATE"
     },
     {
       "id": "D6",
@@ -302,7 +315,7 @@
         "D6_confirmatory_report.pdf",
         "reproducibility_bundle/"
       ],
-      "status": "PENDING"
+      "status": "BLOCKED_BY_GATE"
     },
     {
       "id": "L0",
@@ -455,7 +468,15 @@
         "M1_sharpness_tests.json",
         "M1_sensitivity_report.pdf"
       ],
-      "status": "PENDING"
+      "status": "COMPLETED",
+      "gate_decision": "NO_GO (kill a: joint LP = per-pattern closed-form MSM bounds)",
+      "output_paths": [
+        "MIRAGE_MNAR/M1/M1_lp_solver.py",
+        "MIRAGE_MNAR/M1/M1_factorized_exploratory.py",
+        "MIRAGE_MNAR/M1/results/",
+        "MIRAGE_MNAR/M1/M1_sensitivity_report.md",
+        "MIRAGE_MNAR/M1/M1_no_go_or_continue.json"
+      ]
     },
     {
       "id": "M2",
@@ -479,7 +500,7 @@
         "M2_semisynthetic_results.csv",
         "M2_robustness_report.pdf"
       ],
-      "status": "PENDING"
+      "status": "SKIPPED_BY_GATE"
     },
     {
       "id": "P0",
@@ -609,7 +630,15 @@
         "G1_graph_witness_ablation.csv",
         "G1_no_go_or_continue.json"
       ],
-      "status": "PENDING"
+      "status": "COMPLETED",
+      "gate_decision": "NO_GO (graph selection fails; no gain over NB / minimax-Brier)",
+      "output_paths": [
+        "GCMR_Legacy/G1/G1_config.json",
+        "GCMR_Legacy/G1/G1_ablation.py",
+        "GCMR_Legacy/G1/results/",
+        "GCMR_Legacy/G1/G1_report.md",
+        "GCMR_Legacy/G1/G1_no_go_or_continue.json"
+      ]
     }
   ],
   "version": "2.0-wave0-executed",
@@ -620,5 +649,31 @@
     "kaggle_jobs_run": 0,
     "gpu_hours_used": 0,
     "wall_clock_compute_min": "< 2 for all computational jobs"
+  },
+  "wave1_execution": {
+    "date_utc": "2026-12-13",
+    "base_commit": "07648c7 (Wave 0)",
+    "hardware": "4 vCPU, 15 GB RAM, no GPU (cloud container)",
+    "kaggle_jobs_run": 0,
+    "gpu_hours_used": 0,
+    "compute": {
+      "D2_wall_min": 39,
+      "D2_cpu_hours": 2.6,
+      "D2_diagnostic_wall_min": 2.2,
+      "G1_wall_min": "~6",
+      "M1_wall_min": "<5"
+    },
+    "seeds": {
+      "D2": "1_000_003*(scenario_idx+1) + 500_000*[beta>0] + rep",
+      "D2_diagnostic": "9_000_000 + 1000*case + rep (disjoint)",
+      "G1": "see G1_config.json",
+      "M1": "see M1_lp_solver.py"
+    },
+    "gate_outcome": {
+      "D2": "FAIL",
+      "M1": "NO_GO",
+      "G1": "NO_GO"
+    },
+    "runnable_wave_2": []
   }
 }

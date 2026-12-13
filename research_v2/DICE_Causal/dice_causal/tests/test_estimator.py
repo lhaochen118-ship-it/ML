@@ -75,3 +75,14 @@ def test_two_fold_scheme_is_anticonservative_documented():
 def test_three_way_requires_three_folds():
     with pytest.raises(ValueError):
         pair_interaction_test(*_data(300, 0.0, 1), n_folds=2)
+
+
+def test_linear_first_learner_stays_in_null_class():
+    """linear_first = OLS + constrained boosting; a linear term is additive, so the fit must stay in N."""
+    from dice_causal.estimator import _learner, additive_pair_constraints
+    rng = np.random.default_rng(3)
+    X = rng.normal(size=(1500, 3)); y = X[:, 0] * X[:, 1] + X[:, 2] + rng.normal(size=1500)
+    m = _learner(additive_pair_constraints(3), 0, dict(linear_first=True)).fit(X, y)
+    a, b = np.array([-1.0, 1.0]), np.array([-1.0, 1.0])
+    G = np.array([[m.predict(np.array([[ai, bj, 0.3]]))[0] for bj in b] for ai in a])
+    assert abs(G[1, 1] - G[1, 0] - G[0, 1] + G[0, 0]) < 1e-8

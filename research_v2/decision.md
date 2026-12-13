@@ -27,3 +27,29 @@
 
 ## Compute
 Wave 1 is CPU-only, about 11 CPU-hours in total (D2 6, M1 2, G1 3), and fits in this container. No Kaggle account or GPU is needed before Wave 2 (D3), and only if D2 passes.
+
+---
+
+# Decisions after Wave 1
+
+| Direction | Decision | Why | Next |
+|---|---|---|---|
+| DICE-CAUSAL | **HOLD: estimator review** (D2 FAIL) | The estimand's discriminating property is confirmed. The cross-fitted ML test over-rejects (pooled .0865; S4 .22) because of null-model nuisance error (oracle m0 → nominal size). | D3+ blocked. Option A below. |
+| MIRAGE-MNAR | **STOP** (M1 NO_GO, kill a) | The joint Γ-LP separates into closed-form per-pattern MSM bounds. | M2 skipped. Option B below is a *new* question. |
+| GCMR-LEGACY | **STOP** (G1 NO_GO) | The graph-width criterion picks invalid witnesses, and there is no gain over NB or minimax-Brier. | No further jobs. The certified no-harm property can stay a footnote. |
+| LQSA, PRISM | STOP (unchanged) | — | — |
+
+## Options for the user's gate review (none started)
+- **A. DICE D2-bis (CPU, about 3 h).** Redesign the test to be properly orthogonal: double-residualise Y and the direction on the null class N, and use better m0 learners (additive or backfitting on the pair).
+  - First write down the rate condition under which the bias is o(n^{-1/2}).
+  - Then rerun D2 on fresh seeds with a new pre-registered gate, keeping the oracle-m0 diagnostic as a positive control.
+- **B. Factorised MNAR (new direction).** A prior-art audit of shared-slope / factorised selection models (bilinear coupling, McCormick bounds) before any code.
+- **C. Stop** the V2.0 programme at this point and write up the negative results.
+
+## Claims to drop now (in addition to Wave 0)
+- "The DICE cross-fitted test is valid / calibrated" (it is not, at n = 2000).
+- "The joint multivariate Γ-MNAR LP gives sharper bounds than per-pattern MSM" (it is identical).
+- "Graph-width witness selection makes GCMR reliable."
+
+## Compute and accounts
+- Still **0 Kaggle accounts** and 0 GPU needed. Option A runs in this container.

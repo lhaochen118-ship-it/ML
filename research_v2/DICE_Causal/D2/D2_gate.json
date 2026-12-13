@@ -1,0 +1,34 @@
+{
+  "type_I": {
+    "pass_": false,
+    "every_null_pair_wilson_hi_le_0_08": false,
+    "pooled_rate": 0.0865,
+    "worst": {
+      "scenario": "S4_correlated_nonlinear_additive",
+      "pair": "X1-X2",
+      "rate": 0.22,
+      "wilson_hi": 0.2823879991829367
+    }
+  },
+  "calibration": {
+    "pass_": false,
+    "ks_p_by_scenario": {
+      "S1_linear": 2.2473906903806616e-07,
+      "S2_nonlinear": 0.03291219388143696,
+      "S3_heteroskedastic": 7.19292811774688e-09,
+      "S4_correlated_nonlinear_additive": 0.0012032973069864667,
+      "S5_child_of_Y": 6.646049633671398e-12
+    }
+  },
+  "power": {
+    "pass_": true,
+    "direct_pair_power_beta_0_2": {
+      "S1_linear": 0.96,
+      "S2_nonlinear": 0.99,
+      "S3_heteroskedastic": 0.89,
+      "S4_correlated_nonlinear_additive": 0.37,
+      "S5_child_of_Y": 0.98
+    }
+  },
+  "decision": "FAIL"
+}

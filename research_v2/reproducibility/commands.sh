@@ -14,3 +14,13 @@ for n in 300 600 1200; do (cd DICE_Causal/D1 && python3 DICE_SCM_Sanity_Pilot.py
 # Plots
 python3 plots/make_wave0_plots.py
 # L0/M0/P0 and the D0 prior-art matrix are literature audits (no code).
+
+# ---------------- Wave 1 (run from research_v2/). CPU only. ----------------
+(cd DICE_Causal && python3 -m pytest -q dice_causal/tests)                       # 10 tests
+(cd DICE_Causal/D2 && OMP_NUM_THREADS=1 python3 run_d2.py --workers 4 2>&1 | tee d2_run.log)   # ~39 min on 4 vCPU
+(cd DICE_Causal/D2 && python3 summarise_d2.py)                                   # -> results/D2_summary.csv, D2_gate.json
+(cd DICE_Causal/D2 && OMP_NUM_THREADS=1 python3 diagnostics/diagnose_typeI.py --reps 60)   # failure diagnosis, ~2 min
+(cd GCMR_Legacy/G1 && OMP_NUM_THREADS=1 python3 G1_ablation.py --workers 1 --out results)
+(cd MIRAGE_MNAR/M1 && python3 M1_lp_solver.py)
+(cd MIRAGE_MNAR/M1 && python3 M1_factorized_exploratory.py)
+python3 plots/make_wave1_plots.py

@@ -1,0 +1,11 @@
+{
+  "job": "D2",
+  "status": "COMPLETED",
+  "gate_decision": "FAIL",
+  "gate_failures": ["type_I (pooled 0.0865; worst S4 X1-X2 0.22, Wilson hi 0.28)", "calibration (KS p<0.01 in S1,S3,S4,S5)"],
+  "gate_passes": ["power at beta=0.2 in S1 (0.96) and S2 (0.99)"],
+  "diagnosis": "excess size is driven by null-model nuisance error: oracle m0 restores size (S4 0.25 -> 0.05); linear-first learner fixes near-linear cases only",
+  "estimand_evidence_retained": ["full-conditional test flags descendant-induced pairs 100/100 in S5", "reduced-form test flags transitive pairs 100/100 in all scenarios"],
+  "descendants_blocked": ["D3", "D4", "D5", "D6"],
+  "next": "Estimator review (orthogonal/double-residualised construction + rate condition), then a re-run of D2 with a fresh pre-registered gate; requires user approval. No GPU, no Kaggle."
+}

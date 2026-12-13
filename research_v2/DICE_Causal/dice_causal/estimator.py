@@ -46,8 +46,26 @@ class PairTestResult:
     n_folds: int
 
 
+class LinearThenBoost:
+    """OLS on all columns, then (interaction-constrained) boosting on the OLS residual.
+    A linear function of [x_i, x_j, w] is additive in (x_i, x_j), so the null class N is preserved exactly."""
+
+    def __init__(self, constraints, seed, kw):
+        self.hgb = HistGradientBoostingRegressor(interaction_cst=constraints, random_state=seed, **kw)
+
+    def fit(self, X, y):
+        Xa = np.column_stack([np.ones(len(X)), X]); self.coef_ = np.linalg.lstsq(Xa, y, rcond=None)[0]
+        self.hgb.fit(X, y - Xa @ self.coef_); return self
+
+    def predict(self, X):
+        return np.column_stack([np.ones(len(X)), X]) @ self.coef_ + self.hgb.predict(X)
+
+
 def _learner(constraints, seed, learner_kw):
     kw = {**DEFAULT_LEARNER, **(learner_kw or {})}
+    linear_first = kw.pop("linear_first", False)
+    if linear_first:
+        return LinearThenBoost(constraints, seed, kw)
     return HistGradientBoostingRegressor(interaction_cst=constraints, random_state=seed, **kw)
 
 
