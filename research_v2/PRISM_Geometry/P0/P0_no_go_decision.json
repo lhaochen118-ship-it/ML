@@ -1,0 +1,12 @@
+{
+  "job": "P0",
+  "status": "COMPLETED",
+  "gate_decision": "NO_GO",
+  "descendants_skipped": [
+    "P1",
+    "P2"
+  ],
+  "reason": "Low-rank PSD metric learned by minimising (LOO-)validation risk is MLKR (AISTATS 2007); its statistical theory (CMS consistency, rates, dimension estimation) is Dai et al. (Statistica Sinica 2022); KRR metric learning low-rank/CMS theory (Chen-Li-Liu-Ruan) and AGOP CMS recovery (Zhu et al. 2026) and xRFM empirical bar cover the rest. SRRG local-linear gradient geometry = OPG/MAVE / gradient learning / AGOP.",
+  "reopen_condition": "A precise separation theorem where a validation-risk metric provably beats both AGOP/RFM and the training-objective KRR minimiser on a natural class, checked against Dai et al. full text. No compute before that.",
+  "verification_caveat": "Only MLKR read in full; other entries abstract-level. MLKR and Dai et al. re-verified independently."
+}

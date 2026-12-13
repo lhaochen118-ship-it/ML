@@ -1,0 +1,12 @@
+regime,test,truth,rejections,replicates,rate,wilson_lo,wilson_hi
+sink,full-conditional X1-X2,direct,500.0,500,1.0,0.9923756595384479,1.0
+sink,full-conditional X1-Z,transitive,20.0,500,0.04,0.02604079738977726,0.06097359583485082
+sink,structural X1-X2,direct,500.0,500,1.0,0.9923756595384479,1.0
+sink,structural X1-Z,transitive,19.0,500,0.038,0.02446011805583039,0.0585847725306439
+sink,mean beta X1X2 full / structural,0.8,,500,,0.7995829724403901,0.7996259478361102
+child,full-conditional X1-X2,direct,500.0,500,1.0,0.9923756595384479,1.0
+child,full-conditional X1-Z,transitive,22.0,500,0.044,0.02923395562860718,0.06571944287232848
+child,full-conditional X3-C,none (C is a child of Y),500.0,500,1.0,0.9923756595384479,1.0
+child,structural X1-X2,direct,500.0,500,1.0,0.9923756595384479,1.0
+child,structural X1-Z,transitive,17.0,500,0.034,0.021334519808532192,0.05377136550163451
+child,mean beta X1X2 full / structural,0.8,,500,,0.6894726499478046,0.7993879946021856

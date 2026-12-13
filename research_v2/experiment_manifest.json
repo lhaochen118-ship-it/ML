@@ -1,0 +1,624 @@
+{
+  "project": "ML NeurIPS Research Reassessment V2.0",
+  "repository": "https://github.com/lhaochen118-ship-it/ML",
+  "branch": "main",
+  "audit_date": "2026-12-13",
+  "repository_audit": {
+    "latest_commit": "6dd47553277ffcba7ba3f909e7e140e7aab96664",
+    "latest_commit_date_utc": "2026-12-12T15:29:24Z",
+    "latest_commit_file": "ML_Independent_Research_Blueprint_V1.0.pdf",
+    "archive": "ML_Three_Independent_Research_Directions_V3.1.zip",
+    "archive_entries": 36,
+    "archive_crc32_pass": 36,
+    "archive_crc32_fail": 0,
+    "root_readme": "README.md",
+    "implementation_status": "No complete ML training/evaluation implementation found at repository root; current root stores planning artifacts and archive."
+  },
+  "legacy_directions": {
+    "SRRG": "Do not scale up until differentiated from xRFM/AGOP and local geometry literature.",
+    "CISIR": "Pivot from generic predictive interaction discovery to causal direct-interaction estimand; Diamond is a close prior art.",
+    "GCMR": "Current pilot loses to Naive Bayes and max-entropy baseline; only run targeted graph-witness falsification."
+  },
+  "new_candidate_ranking": [
+    {
+      "direction": "DICE-CAUSAL",
+      "priority": "Primary",
+      "decision": "Proceed to Wave 0/1; strongest research gap but estimand and FDR theory must be rebuilt."
+    },
+    {
+      "direction": "LQSA-DECISION",
+      "priority": "Conditional",
+      "decision": "Audit only; continue if decision-focused query lower bound differs from active model selection/PPAT/OAT."
+    },
+    {
+      "direction": "MIRAGE-MNAR",
+      "priority": "Conditional low",
+      "decision": "Audit and exact toy reproduction only; PENNs, weak-shadow variables and missingness-shift work are close."
+    },
+    {
+      "direction": "PRISM-GEOMETRY",
+      "priority": "Hold/no-go likely",
+      "decision": "No GPU or large benchmark before a theorem/novelty distinction beyond xRFM/AGOP."
+    },
+    {
+      "direction": "GCMR-LEGACY",
+      "priority": "Diagnostic only",
+      "decision": "Retain only if graph-witness ablation beats strong simple baselines."
+    }
+  ],
+  "execution_waves": {
+    "wave_0": [
+      "D0",
+      "D1",
+      "L0",
+      "M0",
+      "P0",
+      "G0"
+    ],
+    "wave_1": [
+      "D2",
+      "L1",
+      "M1",
+      "P1",
+      "G1"
+    ],
+    "wave_2": [
+      "D3",
+      "L2",
+      "M2",
+      "P2"
+    ],
+    "wave_3": [
+      "D4",
+      "L3"
+    ],
+    "wave_4": [
+      "D5"
+    ],
+    "wave_5": [
+      "D6"
+    ],
+    "wave_1_runnable": [
+      "D2",
+      "M1",
+      "G1"
+    ]
+  },
+  "resource_estimates": {
+    "jobs": 19,
+    "cpu_hours": 68,
+    "gpu_hours": 8,
+    "peak_gpu_sessions_scheduled": 3,
+    "peak_cpu_sessions_estimated": 6,
+    "recommended_kaggle_accounts": 3,
+    "minimum_kaggle_accounts": 2,
+    "note": "Estimates are planning estimates, not Kaggle quota guarantees or wall-clock promises. Most early jobs are CPU-only."
+  },
+  "pilot_evidence": {
+    "DICE_SCM_pilot": {
+      "replicates_per_regime": 500,
+      "n": 1200,
+      "mediated_only_reduced_form_transitive_rejection": 1.0,
+      "mediated_only_structural_transitive_rejection": 0.048,
+      "mixed_reduced_form_transitive_rejection": 1.0,
+      "mixed_structural_transitive_rejection": 0.058,
+      "mixed_structural_direct_power": 1.0,
+      "limitations": [
+        "Known mediator and correct linear structural model",
+        "Single low-dimensional SCM",
+        "No estimated DAG",
+        "No unmeasured confounding",
+        "No high-dimensional FDR or real-data validation"
+      ]
+    },
+    "MIRAGE_sensitivity_illustration": {
+      "observed_response_rate": 0.6,
+      "observed_positive_rate": 0.7,
+      "interval_width_gamma_2": 0.1140271493212669,
+      "interval_width_gamma_8": 0.28933843630399125,
+      "note": "Illustrative pattern-mixture odds sensitivity calculation only; not a new MIRAGE method."
+    }
+  },
+  "jobs": [
+    {
+      "id": "D0",
+      "direction": "DICE-CAUSAL",
+      "wave": 0,
+      "cpu_hours": 2,
+      "gpu_hours": 0,
+      "depends_on": [],
+      "title": "Causal estimand and prior-art audit",
+      "status": "COMPLETED",
+      "objective": "Formalize direct structural interaction and compare it to Diamond, local knockoff associations, functional ANOVA and causal interaction literature.",
+      "cases": [
+        "Known-DAG vs unknown-DAG problem definitions",
+        "Structural interaction vs reduced-form predictive interaction",
+        "Identifiability assumptions and graph uncertainty"
+      ],
+      "gate": "Continue only if the estimand is distinct, identifiable under explicit assumptions, and not a restatement of existing causal interaction tests.",
+      "outputs": [
+        "D0_estimand_spec.md",
+        "D0_prior_art_matrix.csv",
+        "D0_no_go_or_continue.json"
+      ],
+      "gate_decision": "CONTINUE_WITH_NARROWED_SCOPE",
+      "output_paths": [
+        "DICE_Causal/D0/D0_estimand_spec.md",
+        "DICE_Causal/D0/D0_prior_art_matrix.csv",
+        "DICE_Causal/D0/D0_no_go_or_continue.json",
+        "DICE_Causal/D0/D0_discriminating_check.py",
+        "DICE_Causal/D0/D0_discriminating_check_summary.csv"
+      ]
+    },
+    {
+      "id": "D1",
+      "direction": "DICE-CAUSAL",
+      "wave": 0,
+      "cpu_hours": 2,
+      "gpu_hours": 0,
+      "depends_on": [],
+      "title": "SCM direct-versus-transitive sanity pilot",
+      "status": "COMPLETED",
+      "objective": "Test whether reduced-form interaction scores mistake mediated interactions for direct interactions in a known-mediator SCM.",
+      "cases": [
+        "Mediated-only: M=X1*Z+noise; Y=M+noise",
+        "Mixed: same mediator plus direct beta*X1*X2 in Y",
+        "n=300,600,1200 sensitivity; n=1200 with 500 seeds per main regime"
+      ],
+      "gate": "The structural test must separate direct and transitive effects in this controlled SCM; failures trigger estimand/model review, not scale-up.",
+      "outputs": [
+        "DICE_SCM_Sanity_Pilot.py",
+        "DICE_SCM_Sanity_Pilot_Raw.csv",
+        "DICE_SCM_Sanity_Pilot_Summary.csv",
+        "DICE_SCM_Sample_Size_Check.csv"
+      ],
+      "gate_decision": "PASS (controlled toy only)",
+      "output_paths": [
+        "DICE_Causal/D1/D1_report.md",
+        "DICE_Causal/D1/rerun/",
+        "DICE_Causal/D1/summarise_rerun.py"
+      ]
+    },
+    {
+      "id": "D2",
+      "direction": "DICE-CAUSAL",
+      "wave": 1,
+      "cpu_hours": 6,
+      "gpu_hours": 0,
+      "depends_on": [
+        "D0",
+        "D1"
+      ],
+      "title": "Cross-fitted structural interaction estimator",
+      "objective": "Build a model-agnostic structural outcome mechanism estimator and orthogonalized pairwise interaction score.",
+      "cases": [
+        "Linear/additive structural functions",
+        "Smooth nonlinear structural functions",
+        "Heteroskedastic additive noise",
+        "Known DAG and oracle parent set"
+      ],
+      "gate": "Valid type-I behavior under structural null, useful power under direct interaction, and calibrated uncertainty under nuisance estimation.",
+      "outputs": [
+        "dice_causal/estimator.py",
+        "dice_causal/tests/",
+        "D2_report.md"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "D3",
+      "direction": "DICE-CAUSAL",
+      "wave": 2,
+      "cpu_hours": 8,
+      "gpu_hours": 1,
+      "depends_on": [
+        "D2"
+      ],
+      "title": "High-dimensional pair testing and FDR",
+      "objective": "Establish valid pair-level inference and multiplicity control; do not inherit Diamond's FDR guarantee without proof.",
+      "cases": [
+        "p=20,50,100; sparse direct-parent sets",
+        "q=0.05 and 0.10",
+        "Correlated parents; null-only; sparse direct pairs; mixed direct/transitive pairs",
+        "BH/BY with valid p-values vs pair-level knockoff proposal"
+      ],
+      "gate": "Empirical FDR must track target under stated assumptions; report power and graph-estimation cost. No claim of formal FDR absent proof.",
+      "outputs": [
+        "D3_fdr_power.csv",
+        "D3_calibration_plots/",
+        "D3_theory_gap.md"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "D4",
+      "direction": "DICE-CAUSAL",
+      "wave": 3,
+      "cpu_hours": 8,
+      "gpu_hours": 1,
+      "depends_on": [
+        "D3"
+      ],
+      "title": "Graph uncertainty and adversarial stress tests",
+      "objective": "Test whether direct-interaction conclusions survive imperfect causal graph knowledge and weak support.",
+      "cases": [
+        "Oracle DAG vs estimated DAG",
+        "Markov-equivalent DAG sets",
+        "Mediator omitted or measured with error",
+        "Unmeasured confounding sensitivity",
+        "Positivity/support violations",
+        "Correlated parents and nonlinear nuisance"
+      ],
+      "gate": "Ambiguous pairs must be marked non-identifiable/abstained rather than falsely reported as direct; error rates remain calibrated.",
+      "outputs": [
+        "D4_graph_uncertainty.csv",
+        "D4_stress_report.pdf"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "D5",
+      "direction": "DICE-CAUSAL",
+      "wave": 4,
+      "cpu_hours": 8,
+      "gpu_hours": 2,
+      "depends_on": [
+        "D4"
+      ],
+      "title": "External/interventional benchmark validation",
+      "objective": "Validate on one controlled network benchmark and one real interventional case study.",
+      "cases": [
+        "DREAM-style synthetic ground-truth network benchmark after data/license audit",
+        "Sachs interventional signaling data as a limited case study, not complete pairwise ground truth",
+        "Compare Diamond, functional-ANOVA interaction tests, hierarchical sparse baselines and causal baselines"
+      ],
+      "gate": "At least one externally meaningful setting must support the direct-vs-transitive claim; report limitations of available ground truth.",
+      "outputs": [
+        "D5_external_results.csv",
+        "D5_case_study_report.pdf"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "D6",
+      "direction": "DICE-CAUSAL",
+      "wave": 5,
+      "cpu_hours": 4,
+      "gpu_hours": 1,
+      "depends_on": [
+        "D5"
+      ],
+      "title": "Locked confirmatory run",
+      "objective": "Freeze the estimator, graph protocol, thresholds and splits; replicate on untouched seeds/data.",
+      "cases": [
+        "Preregistered config",
+        "Untouched random seeds",
+        "Independent benchmark split",
+        "Clean-environment rerun"
+      ],
+      "gate": "Confirmatory results must reproduce; if not, narrow claims or stop the paper route.",
+      "outputs": [
+        "D6_locked_config.yaml",
+        "D6_confirmatory_report.pdf",
+        "reproducibility_bundle/"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "L0",
+      "direction": "LQSA-DECISION",
+      "wave": 0,
+      "cpu_hours": 1,
+      "gpu_hours": 0,
+      "depends_on": [],
+      "title": "Novelty audit against active testing and TTA identifiability",
+      "status": "COMPLETED",
+      "objective": "Compare the idea with active model selection, PPAT, OAT, TTA risk monitoring, MORPHEUS and unlabeled TTA identifiability.",
+      "cases": [
+        "Pairwise risk-difference estimation",
+        "Prediction-powered control variates",
+        "Action-identifiability under unlabeled evidence",
+        "Safe deployment / no-harm certification"
+      ],
+      "gate": "No continuation if the method reduces to variance-minimizing active model selection or a PPAT/OAT wrapper.",
+      "outputs": [
+        "L0_claim_chart.csv",
+        "L0_no_go_or_continue.json"
+      ],
+      "gate_decision": "NO_GO",
+      "output_paths": [
+        "LQSA_Decision/L0/L0_claim_chart.csv",
+        "LQSA_Decision/L0/L0_no_go_or_continue.json"
+      ]
+    },
+    {
+      "id": "L1",
+      "direction": "LQSA-DECISION",
+      "wave": 1,
+      "cpu_hours": 3,
+      "gpu_hours": 0,
+      "depends_on": [
+        "L0"
+      ],
+      "title": "Decision-focused label-query lower bound",
+      "objective": "Investigate a genuinely distinct minimax query problem: labels are acquired to resolve action ambiguity and reduce worst-case decision regret, not merely estimate risk.",
+      "cases": [
+        "Two observationally equivalent target worlds with opposite optimal actions",
+        "Finite label-budget action identification",
+        "Adaptive candidate updates and selection bias",
+        "Anytime-valid no-harm decision rule"
+      ],
+      "gate": "Must produce a nontrivial theorem or algorithmic distinction beyond active model selection, PPAT and OAT; otherwise terminate LQSA.",
+      "outputs": [
+        "L1_lower_bound_note.md",
+        "L1_identifiability_theorems.md"
+      ],
+      "status": "SKIPPED_BY_GATE"
+    },
+    {
+      "id": "L2",
+      "direction": "LQSA-DECISION",
+      "wave": 2,
+      "cpu_hours": 3,
+      "gpu_hours": 0,
+      "depends_on": [
+        "L1"
+      ],
+      "title": "Toy decision-focused acquisition pilot",
+      "objective": "Only if L1 passes, compare query strategies under action ambiguity and negative transfer.",
+      "cases": [
+        "Uniform labels",
+        "Disagreement sampling",
+        "Active model selection baseline",
+        "PPAT/OAT baseline where compatible",
+        "Proposed decision-regret acquisition",
+        "Oracle query policy"
+      ],
+      "gate": "Improve decision regret/false-safe at fixed label budget without losing valid coverage; estimator variance alone is not sufficient.",
+      "outputs": [
+        "L2_label_budget_results.csv",
+        "L2_false_safe_report.pdf"
+      ],
+      "status": "SKIPPED_BY_GATE"
+    },
+    {
+      "id": "L3",
+      "direction": "LQSA-DECISION",
+      "wave": 3,
+      "cpu_hours": 4,
+      "gpu_hours": 1,
+      "depends_on": [
+        "L2"
+      ],
+      "title": "Small real TTA validation",
+      "objective": "Evaluate only after theory and toy gate pass.",
+      "cases": [
+        "CIFAR-100-C or DomainNet-126 with matched deployment regimes",
+        "Source/KEEP vs Tent/DeYO/ROID or documented candidate set",
+        "Target label budgets 1%, 2%, 5%, 10%"
+      ],
+      "gate": "No-harm guarantee and label efficiency must survive a benchmark with a frozen action set and independent evaluation labels.",
+      "outputs": [
+        "L3_real_tta_results.csv",
+        "L3_report.pdf"
+      ],
+      "status": "SKIPPED_BY_GATE"
+    },
+    {
+      "id": "M0",
+      "direction": "MIRAGE-MNAR",
+      "wave": 0,
+      "cpu_hours": 1,
+      "gpu_hours": 0,
+      "depends_on": [],
+      "title": "MNAR prior-art and problem-gap audit",
+      "status": "COMPLETED",
+      "objective": "Compare with PENNs, weak shadow variables, robust prediction under missingness shifts, and domain adaptation under missingness shift.",
+      "cases": [
+        "MNAR covariates vs MNAR outcomes",
+        "Fixed missingness vs target policy shift",
+        "Single vs joint missingness",
+        "Prediction risk vs scalar estimand bounds"
+      ],
+      "gate": "Stop if the proposed Gamma sensitivity LP is only a generic re-expression of existing partial-identification or robust-missingness work.",
+      "outputs": [
+        "M0_prior_art_matrix.csv",
+        "M0_gap_statement.md"
+      ],
+      "gate_decision": "CONDITIONAL_CONTINUE (exact toy, pre-registered kill criteria)",
+      "output_paths": [
+        "MIRAGE_MNAR/M0/M0_prior_art_matrix.csv",
+        "MIRAGE_MNAR/M0/M0_gap_statement.md",
+        "MIRAGE_MNAR/M0/M0_no_go_or_continue.json"
+      ]
+    },
+    {
+      "id": "M1",
+      "direction": "MIRAGE-MNAR",
+      "wave": 1,
+      "cpu_hours": 2,
+      "gpu_hours": 0,
+      "depends_on": [
+        "M0"
+      ],
+      "title": "Exact low-dimensional sensitivity-set reproduction",
+      "objective": "Reproduce sharp bounds in a binary/categorical MNAR toy and compare with weak-shadow-variable constraints.",
+      "cases": [
+        "Gamma grid 1,2,4,8,16",
+        "Single and two-feature MNAR",
+        "Fixed vs shifted mask policy",
+        "Coverage and interval-width diagnostics"
+      ],
+      "gate": "Continue only if a new, decision-relevant bound or impossibility result remains after reproducing prior art.",
+      "outputs": [
+        "M1_lp_solver.py",
+        "M1_sharpness_tests.json",
+        "M1_sensitivity_report.pdf"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "M2",
+      "direction": "MIRAGE-MNAR",
+      "wave": 2,
+      "cpu_hours": 4,
+      "gpu_hours": 1,
+      "depends_on": [
+        "M1"
+      ],
+      "title": "Semi-synthetic joint-missingness stress test",
+      "objective": "Only if M1 identifies a defensible gap.",
+      "cases": [
+        "Correlated multi-feature MNAR",
+        "Missingness-policy shift",
+        "Weak shadow predictions",
+        "Compare MICE, missForest, PENNs, weak-shadow LP and simple robust baselines"
+      ],
+      "gate": "Risk coverage and decision utility must improve without intervals becoming practically vacuous.",
+      "outputs": [
+        "M2_semisynthetic_results.csv",
+        "M2_robustness_report.pdf"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "P0",
+      "direction": "PRISM-GEOMETRY",
+      "wave": 0,
+      "cpu_hours": 1,
+      "gpu_hours": 0,
+      "depends_on": [],
+      "title": "xRFM/AGOP and metric-learning novelty audit",
+      "status": "COMPLETED",
+      "objective": "Determine whether risk-optimized low-rank PSD metrics differ scientifically from RFM, AGOP, xRFM and supervised metric learning.",
+      "cases": [
+        "Objective comparison",
+        "Theoretical guarantee comparison",
+        "Nested-validation and computational complexity audit"
+      ],
+      "gate": "Stop if the method is only a validation-risk wrapper around established feature geometry.",
+      "outputs": [
+        "P0_prior_art_matrix.csv",
+        "P0_no_go_decision.json"
+      ],
+      "gate_decision": "NO_GO",
+      "output_paths": [
+        "PRISM_Geometry/P0/P0_prior_art_matrix.csv",
+        "PRISM_Geometry/P0/P0_no_go_decision.json"
+      ]
+    },
+    {
+      "id": "P1",
+      "direction": "PRISM-GEOMETRY",
+      "wave": 1,
+      "cpu_hours": 2,
+      "gpu_hours": 0,
+      "depends_on": [
+        "P0"
+      ],
+      "title": "Identity and numerical sanity controls",
+      "objective": "If P0 finds a gap, verify M=I recovers isotropic baseline and learned metric is numerically stable.",
+      "cases": [
+        "M=I identity",
+        "Low-rank collapse",
+        "Fold instability",
+        "Nested CV leakage checks"
+      ],
+      "gate": "No scale-up without a distinct theorem and stable out-of-fold gain.",
+      "outputs": [
+        "P1_identity_tests.json",
+        "P1_metric_stability.csv"
+      ],
+      "status": "SKIPPED_BY_GATE"
+    },
+    {
+      "id": "P2",
+      "direction": "PRISM-GEOMETRY",
+      "wave": 2,
+      "cpu_hours": 4,
+      "gpu_hours": 1,
+      "depends_on": [
+        "P1"
+      ],
+      "title": "Small tabular benchmark",
+      "objective": "Only if P1 and novelty gate pass.",
+      "cases": [
+        "Isotropic KRR",
+        "RFM/AGOP",
+        "xRFM",
+        "CatBoost/GBDT",
+        "Proposed metric"
+      ],
+      "gate": "Stable, statistically credible improvement plus mechanism ablation; otherwise retire PRISM.",
+      "outputs": [
+        "P2_tabular_results.csv",
+        "P2_go_no_go.md"
+      ],
+      "status": "SKIPPED_BY_GATE"
+    },
+    {
+      "id": "G0",
+      "direction": "GCMR-LEGACY",
+      "wave": 0,
+      "cpu_hours": 2,
+      "gpu_hours": 0,
+      "depends_on": [],
+      "title": "Targeted baseline and metric audit",
+      "status": "COMPLETED",
+      "objective": "Reconcile the current pilot where GCMR improves over source but loses to Naive Bayes and max-entropy Brier baseline.",
+      "cases": [
+        "Recompute Brier/calibration metrics",
+        "Check exact meaning of max_entropy_brier implementation",
+        "Compare BBSE/RLLS/EM where assumptions match",
+        "Verify target-shift assumptions"
+      ],
+      "gate": "Do not continue if GCMR cannot outperform or offer a distinct guarantee against simple baselines.",
+      "outputs": [
+        "G0_baseline_reconciliation.csv",
+        "G0_metric_audit.md"
+      ],
+      "gate_decision": "CONDITIONAL_PASS (certified no-harm only; Brier superiority dropped)",
+      "output_paths": [
+        "GCMR_Legacy/G0/G0_metric_audit.md",
+        "GCMR_Legacy/G0/G0_baseline_reconciliation.csv",
+        "GCMR_Legacy/G0/G0_no_go_or_continue.json",
+        "GCMR_Legacy/G0/G0_audit.py",
+        "GCMR_Legacy/G0/results/"
+      ]
+    },
+    {
+      "id": "G1",
+      "direction": "GCMR-LEGACY",
+      "wave": 1,
+      "cpu_hours": 3,
+      "gpu_hours": 0,
+      "depends_on": [
+        "G0"
+      ],
+      "title": "Graph-witness ablation and label-flip falsification",
+      "objective": "Test whether graph-aware witness selection adds value under coupling shift, label shift and label flip.",
+      "cases": [
+        "Graph oracle vs misspecified graph",
+        "Coupling shift",
+        "Prior shift",
+        "Label flip",
+        "No-shift negative control"
+      ],
+      "gate": "Retain only if graph structure provides a repeatable benefit beyond Naive Bayes/max-entropy/standard label-shift baselines.",
+      "outputs": [
+        "G1_graph_witness_ablation.csv",
+        "G1_no_go_or_continue.json"
+      ],
+      "status": "PENDING"
+    }
+  ],
+  "version": "2.0-wave0-executed",
+  "wave0_execution": {
+    "date_utc": "2026-12-13",
+    "base_commit": "6dd47553277ffcba7ba3f909e7e140e7aab96664",
+    "hardware": "4 vCPU, 15 GB RAM, no GPU (cloud container)",
+    "kaggle_jobs_run": 0,
+    "gpu_hours_used": 0,
+    "wall_clock_compute_min": "< 2 for all computational jobs"
+  }
+}

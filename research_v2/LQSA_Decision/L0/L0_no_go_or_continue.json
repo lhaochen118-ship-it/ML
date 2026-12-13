@@ -1,0 +1,13 @@
+{
+  "job": "L0",
+  "status": "COMPLETED",
+  "gate_decision": "NO_GO",
+  "descendants_skipped": [
+    "L1",
+    "L2",
+    "L3"
+  ],
+  "reason": "Distinct from variance-minimising active model selection (R3) and PPAT/OAT (estimation only), but the decision-focused label-query lower bound reduces to fixed-confidence (transductive) best-arm identification (Garivier-Kaufmann 2016, Fiez et al. 2019), decision-focused acquisition exists (Model Selector, CODA), and PORTAL (arXiv 2610.37658, Oct 2026) already combines TTA, source-as-incumbent, decision-value queries, a GK-type lower bound and certified selection.",
+  "only_remaining_question": "Label complexity of delta-correct no-harm gating on the realised finite batch when the TTA action is fit on the same unlabeled stream (order/batch-dependent arms; PORTAL transport assumption fails). Must first check finite-population / without-replacement BAI literature and the unread tail of PORTAL. Not started; needs explicit user decision to override NO_GO.",
+  "gpu_used": 0
+}

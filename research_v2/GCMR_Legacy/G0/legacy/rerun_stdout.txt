@@ -1,0 +1,23 @@
+         scenario            method    brier      gain  certificate  changed  feasible  failures  negative
+   coupling_shift              GCMR 0.177506  0.027528     0.009578       11        12         0         0
+   coupling_shift max_entropy_brier 0.154471  0.050563     0.000000       12        12         0         0
+   coupling_shift       naive_bayes 0.145551  0.059483     0.000000       12        12         0         0
+   coupling_shift          one_view 0.185812  0.019222     0.007051       12        12         0         0
+   coupling_shift            source 0.205034  0.000000     0.000000        0        12         0         0
+              iid              GCMR 0.082517  0.000000     0.000000        0        12         0         0
+              iid max_entropy_brier 0.160672 -0.078155     0.000000       12        12         0        12
+              iid       naive_bayes 0.150136 -0.067619     0.000000       12        12         0        12
+              iid          one_view 0.082517  0.000000     0.000000        0        12         0         0
+              iid            source 0.082517  0.000000     0.000000        0        12         0         0
+       label_flip              GCMR 0.574456  0.006219     0.009077       12         0         0         5
+       label_flip max_entropy_brier 0.441825  0.138850     0.000000       12         0         0         0
+       label_flip       naive_bayes 0.589728 -0.009053     0.000000       12         0         0         5
+       label_flip          one_view 0.569296  0.011379     0.006742       12         0         0         4
+       label_flip            source 0.580675  0.000000     0.000000        0         0         0         0
+mild_moment_shift              GCMR 0.217893  0.024732     0.009655       11        12         0         0
+mild_moment_shift max_entropy_brier 0.183996  0.058630     0.000000       12        12         0         0
+mild_moment_shift       naive_bayes 0.190815  0.051810     0.000000       12        12         0         0
+mild_moment_shift          one_view 0.224489  0.018137     0.007073       11        12         0         0
+mild_moment_shift            source 0.242625  0.000000     0.000000        0        12         0         0
+seconds 0.7725565750000101
+certificate verified on all feasible runs

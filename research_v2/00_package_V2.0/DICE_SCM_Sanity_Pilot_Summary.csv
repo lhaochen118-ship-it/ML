@@ -1,0 +1,7 @@
+regime,test,rejections,replicates,rejection_rate,wilson_95_low,wilson_95_high
+mediated_only,Reduced-form test: transitive pair X1-Z,500,500,1.0,0.9923756595384479,1.0
+mediated_only,Structural test: transitive pair X1-Z,24,500,0.048,0.03246520694135317,0.07042719683589008
+mediated_only,Structural test: direct pair X1-X2,23,500,0.046,0.030845108370816207,0.06807779276827325
+mixed_direct_plus_mediated,Reduced-form test: transitive pair X1-Z,500,500,1.0,0.9923756595384479,1.0
+mixed_direct_plus_mediated,Structural test: transitive pair X1-Z,29,500,0.058,0.0406837291117572,0.082056187856255
+mixed_direct_plus_mediated,Structural test: direct pair X1-X2,500,500,1.0,0.9923756595384479,1.0

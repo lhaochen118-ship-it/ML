@@ -1,0 +1,30 @@
+{
+  "job": "D0",
+  "status": "COMPLETED",
+  "gate_decision": "CONTINUE_WITH_NARROWED_SCOPE",
+  "gate_assessment": {
+    "distinct_estimand": "NO - with known DAG and observed parents Delta_ij is the CDE-level / mechanism interaction (VanderWeele 2014; Berzuini-Dawid 2016; Plecko 2024) and H0 is a classical additivity test",
+    "identifiable": "YES under A1-A4 (known Pa(Y), all parents observed, eps_Y independent of Pa(Y), positivity on declared support)",
+    "restatement": "YES at the estimand level; NO gap found (as of 2026-12-13) for graph-aware, pair-level FDR discovery of direct vs transitive interactions under graph uncertainty (named open problem in Diamond)"
+  },
+  "key_empirical_finding": "Lemma + check: if Y is a sink, full-conditional predictive test = structural test (X1-Z rejection 4.0% vs 3.8%). With an observed child of Y, full-conditional test flags X3-C in 500/500 runs and biases beta(X1X2) 0.80->0.69; structural test unaffected. V2.0 D1 pilot's reduced-form comparator omits the measured mediator and is a weak strawman.",
+  "narrowed_contribution": [
+    "Error-controlled discovery of direct interactions under graph uncertainty with abstention",
+    "Selective inference / FDR when Pa(Y) and pairs are chosen from the same data",
+    "Valid test at the degenerate null (PCM/split-type), support-restricted Hooker-style null",
+    "Formal separation of chained (Diamond), mediator-induced and descendant-induced interactions with counterexamples"
+  ],
+  "dropped_claims": [
+    "The estimand is new",
+    "Identification result is new",
+    "First DML interaction inference"
+  ],
+  "required_baselines_added": [
+    "LENS (arXiv 2611.13765)",
+    "aLKF (JASA 2026)",
+    "PCM-style additivity test on all covariates",
+    "Additive-GP test (arXiv 2610.10907)"
+  ],
+  "D2_design_change": "D2 must include scenarios where full-conditional methods fail in population: observed descendants/colliders of Y, near-collinear mediators (positivity), marginalising interaction scores; the omitted-mediator contrast alone is insufficient.",
+  "next_job": "D2 (cross-fitted structural interaction estimator), CPU only"
+}

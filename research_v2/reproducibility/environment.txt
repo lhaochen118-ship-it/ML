@@ -1,0 +1,7 @@
+python: Python 3.13.18
+os: Linux 6.18.44-fc-v1607 x86_64
+cpu: 4 vCPU (Intel(R) Xeon(R) Processor)
+ram_gb: 15
+gpu: none
+base_commit: 6dd47553277ffcba7ba3f909e7e140e7aab96664
+date_utc: 2026-12-13T09:27:09Z

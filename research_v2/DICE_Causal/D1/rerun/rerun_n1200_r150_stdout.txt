@@ -1,0 +1,8 @@
+REGIME=mediated, n=1200, reps=150
+  reduced-form transitive pair: 150/150 = 1.000; Wilson95=[0.975, 1.000]
+  structural transitive pair: 6/150 = 0.040; Wilson95=[0.018, 0.085]
+  structural direct pair: 6/150 = 0.040; Wilson95=[0.018, 0.085]
+REGIME=mixed, n=1200, reps=150
+  reduced-form transitive pair: 150/150 = 1.000; Wilson95=[0.975, 1.000]
+  structural transitive pair: 7/150 = 0.047; Wilson95=[0.023, 0.093]
+  structural direct pair: 150/150 = 1.000; Wilson95=[0.975, 1.000]

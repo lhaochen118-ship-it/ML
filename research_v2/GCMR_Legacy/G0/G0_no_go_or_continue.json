@@ -1,0 +1,22 @@
+{
+  "job": "G0",
+  "status": "COMPLETED",
+  "gate_decision": "CONDITIONAL_PASS",
+  "next_job": "G1 (diagnostic only, CPU)",
+  "evidence": {
+    "brier_metric_correct": true,
+    "legacy_pilot_reproduced": "yes for source/naive_bayes/max_entropy_brier/GCMR (<=8e-15); one_view differs due to SciPy SLSQP version",
+    "max_entropy_brier_is": "Grunwald-Dawid minimax-Brier predictor over GCMR's own feasible set",
+    "GCMR_vs_source_coupling_shift_brier_diff": [-0.0255, -0.0307, -0.0203],
+    "GCMR_vs_naive_bayes_coupling_shift_brier_diff": [0.0282, 0.0194, 0.0370],
+    "GCMR_vs_max_entropy_coupling_shift_brier_diff": [0.0170, 0.0080, 0.0261],
+    "certificate_violations_on_feasible_runs": 0,
+    "certified_naive_bayes_or_max_entropy_deployments": 0,
+    "GCMR_deployments_out_of_100_shifted": 90,
+    "label_flip_harmed_runs_out_of_100": 25,
+    "label_shift_scenarios_present": false
+  },
+  "dropped_claims": ["GCMR improves Brier over simple baselines"],
+  "surviving_claim": "Certified no-harm improvement over a fixed source predictor under class-conditional moment invariance",
+  "seeds": {"original": "0..11", "untouched": "1000..1099"}
+}

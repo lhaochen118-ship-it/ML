@@ -1,0 +1,7 @@
+{
+  "job": "M0",
+  "status": "COMPLETED",
+  "gate_decision": "CONDITIONAL_CONTINUE",
+  "next_job": "M1 (exact discrete toy, CPU only, kill criteria pre-registered in M0_gap_statement.md)",
+  "gpu_allowed": false
+}
