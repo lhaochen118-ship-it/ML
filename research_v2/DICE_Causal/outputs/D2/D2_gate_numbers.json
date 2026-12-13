@@ -24,5 +24,19 @@
   "null_linear": 0.22,
   "null_nonlinear": 0.23
  },
- "typeI_valid_all_regimes(<=0.05 nominal, wilson_lo<=0.05)": false
+ "typeI_oracle_dsi_flex_wilson_lo": {
+  "direct_linear": 0.0831,
+  "direct_nonlinear": 0.072,
+  "null_hetero": 0.054,
+  "null_linear": 0.0893,
+  "null_nonlinear": 0.1059
+ },
+ "typeI_valid_all_regimes(<=0.05 nominal, wilson_lo<=0.05)": false,
+ "prereg_rev2": {
+  "c1_typeI": false,
+  "c2_worst_pair": false,
+  "c3_power": true,
+  "max_excess_over_0.05": 0.075,
+  "decision": "FAIL"
+ }
 }

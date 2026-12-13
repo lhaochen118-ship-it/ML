@@ -18,6 +18,14 @@ gate = {"typeI_oracle_dsi_flex_by_regime": dict(zip(null.regime, null.rate.round
         "typeI_wilson_hi": dict(zip(null.regime, null.hi.round(4))),
         "power_oracle_dsi_flex": dict(zip(pw.regime, pw.rate.round(4))),
         "worst_single_null_pair_rate": worst.get("dsi_flex", pd.Series(dtype=float)).round(3).to_dict()}
+gate["typeI_oracle_dsi_flex_wilson_lo"] = dict(zip(null.regime, null.lo.round(4)))
 gate["typeI_valid_all_regimes(<=0.05 nominal, wilson_lo<=0.05)"] = bool((null.lo <= 0.05).all())
+# rev2 preregistered gate (outputs/D2_rev2/PREREGISTRATION.md)
+c1 = bool((null.lo <= 0.05).all() and (null.rate <= 0.07).all())
+wf = worst.get("dsi_flex", pd.Series(dtype=float)); c2 = bool((wf <= 0.12).all())
+c3 = bool(len(pw) > 0 and (pw.rate >= 0.8).all())
+excess = float((null.rate - 0.05).max())
+gate["prereg_rev2"] = {"c1_typeI": c1, "c2_worst_pair": c2, "c3_power": c3, "max_excess_over_0.05": round(excess, 4),
+                       "decision": "PASS" if (c1 and c2 and c3) else ("INCONCLUSIVE" if (c3 and excess <= 0.03) else "FAIL")}
 json.dump(gate, open(os.path.join(d, "D2_gate_numbers.json"), "w"), indent=1)
 print(g.round(3).to_string(index=False)); print(key.round(3).to_string()); print(worst.round(3).to_string()); print(json.dumps(gate, indent=1))
