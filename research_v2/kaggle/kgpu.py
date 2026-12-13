@@ -1,6 +1,6 @@
 """GPU-job launcher with the owner's queue rules (only for jobs that cannot run on CPU).
 
-Per account (in order): request L4 x4 (machine_shape NvidiaL4 + grant gemma-4-developer-agent; RTX PRO 6000 uses
+Per account (in order): RTX PRO 6000 only (owner 13/12 cancelled the L4 x4 rule; NvidiaL4 entry kept in GRANTS for reuse).
 grant generalist-gaming-agent; one grant per push, set by build_kernel.py). A push refused for unaccepted competition
 rules skips that shape on the account. If the session is not 4x L4 (the kernel's preflight
 exits with ACCEL_MISMATCH = account has no L4 x4), request RTX PRO 6000 (NvidiaRtxPro6000) on the same account.
@@ -11,7 +11,7 @@ Prints FINAL <status> <user/slug> on exit."""
 import argparse, os, re, shutil, subprocess, sys, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SHAPES = [("NvidiaL4", 20), ("NvidiaRtxPro6000", 40)]
+SHAPES = [("NvidiaRtxPro6000", 40)]  # owner 13/12: L4 rule cancelled, RTX PRO 6000 only
 
 
 def env(u):
