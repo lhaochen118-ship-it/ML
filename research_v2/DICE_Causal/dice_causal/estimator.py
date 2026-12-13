@@ -47,14 +47,18 @@ def _oof_additive(X, t, i, j, seed, k=2, learner="lgbm"):
 def _direction(m, Xfit, Xev, i, j, kind, seed, n_mc=8):
     if kind == "product":
         return (Xev[:, i] - Xfit[:, i].mean()) * (Xev[:, j] - Xfit[:, j].mean())
-    rng = np.random.default_rng(seed); h = np.zeros(len(Xev)); base = m.predict(Xev)
+    # Same RNG draw order as the original loop (ai, bj per Monte-Carlo step); all 3*n_mc+1 predictions are made in a
+    # single predict call on a stacked matrix (identical values, far fewer model calls - matters for GPU learners).
+    rng = np.random.default_rng(seed); n = len(Xev); blocks = [Xev]
     for _ in range(n_mc):
-        ai = Xfit[rng.integers(len(Xfit), size=len(Xev)), i]; bj = Xfit[rng.integers(len(Xfit), size=len(Xev)), j]
+        ai = Xfit[rng.integers(len(Xfit), size=n), i]; bj = Xfit[rng.integers(len(Xfit), size=n), j]
         Xi = Xev.copy(); Xi[:, i] = ai
         Xj = Xev.copy(); Xj[:, j] = bj
         Xij = Xi.copy(); Xij[:, j] = bj
-        h += base - m.predict(Xi) - m.predict(Xj) + m.predict(Xij)
-    return h / n_mc
+        blocks += [Xi, Xj, Xij]
+    pr = m.predict(np.vstack(blocks)).reshape(-1, n)
+    base, rest = pr[0], pr[1:].reshape(n_mc, 3, n)
+    return (base - rest[:, 0] - rest[:, 1] + rest[:, 2]).mean(0)
 
 
 class DSITester:

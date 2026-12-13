@@ -12,7 +12,17 @@ Account plan: see kaggle/README.md (one GPU job + at most 3 CPU jobs per account
 import argparse, base64, io, json, os, subprocess, tarfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-TEMPLATE = '''import base64, io, os, subprocess, sys, tarfile, time
+TEMPLATE = '''import base64, io, os, shutil, subprocess, sys, tarfile, time
+ACCEL = "{accel}"
+if ACCEL:  # preflight: Kaggle may silently give a different machine; fail fast so the launcher can react
+    smi = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], capture_output=True, text=True).stdout if shutil.which("nvidia-smi") else ""
+    names = [l for l in smi.strip().splitlines() if l.strip()]
+    print("PREFLIGHT", ACCEL, names, "cpus", os.cpu_count(), flush=True)
+    ok = (ACCEL == "NvidiaL4" and len(names) >= 4 and all("L4" in n for n in names)) or \\
+         (ACCEL == "NvidiaRtxPro6000" and len(names) >= 1 and all("RTX PRO 6000" in n.upper() for n in names)) or \\
+         (ACCEL not in ("NvidiaL4", "NvidiaRtxPro6000") and len(names) >= 1)
+    if not ok:
+        print("ACCEL_MISMATCH requested", ACCEL, "got", names, flush=True); sys.exit(3)
 PAYLOAD = "{payload}"
 os.makedirs("/kaggle/working/src", exist_ok=True)
 _t = tarfile.open(fileobj=io.BytesIO(base64.b64decode(PAYLOAD)), mode="r:gz")
@@ -49,16 +59,19 @@ def main():
     ap.add_argument("--cmd", required=True)
     ap.add_argument("--user", required=True)
     ap.add_argument("--gpu", action="store_true")
+    ap.add_argument("--accel", default="", help="Kaggle machine_shape, e.g. NvidiaL4 (L4 x4) or NvidiaRtxPro6000")
     ap.add_argument("--dest", default=os.path.join(os.path.dirname(__file__), "build"))
     a = ap.parse_args()
     slug = f"research-v2-{a.job.lower()}"
     out = os.path.join(a.dest, slug)
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "run.py"), "w") as f:
-        f.write(TEMPLATE.format(payload=bundle(), cmd=a.cmd, job=a.job, commit=subprocess.check_output(["git", "-C", ROOT, "rev-parse", "HEAD"], text=True).strip()))
+        f.write(TEMPLATE.format(accel=a.accel, payload=bundle(), cmd=a.cmd, job=a.job, commit=subprocess.check_output(["git", "-C", ROOT, "rev-parse", "HEAD"], text=True).strip()))
     meta = {"id": f"{a.user}/{slug}", "title": slug, "code_file": "run.py", "language": "python",
-            "kernel_type": "script", "is_private": True, "enable_gpu": a.gpu, "enable_internet": True,
+            "kernel_type": "script", "is_private": True, "enable_gpu": a.gpu or bool(a.accel), "enable_internet": True,
             "dataset_sources": [], "competition_sources": [], "kernel_sources": []}
+    if a.accel:
+        meta["machine_shape"] = a.accel
     with open(os.path.join(out, "kernel-metadata.json"), "w") as f:
         json.dump(meta, f, indent=1)
     print("built", out)

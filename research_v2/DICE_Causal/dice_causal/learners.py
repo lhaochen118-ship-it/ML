@@ -18,49 +18,73 @@ def fit_lgbm(X, y, seed, groups=None):
 
 
 class _MLPModel:
-    def __init__(self, net, groups, mu, sd, ymu, ysd, device):
-        self.net, self.groups, self.mu, self.sd, self.ymu, self.ysd, self.device = net, groups, mu, sd, ymu, ysd, device
+    def __init__(self, net, mu, sd, ymu, ysd, device):
+        self.net, self.mu, self.sd, self.ymu, self.ysd, self.device = net, mu, sd, ymu, ysd, device
 
     def predict(self, X):
         import torch
-        with torch.no_grad():
+        with torch.inference_mode():
             Xt = torch.as_tensor((X - self.mu) / self.sd, dtype=torch.float32, device=self.device)
-            return self.net(Xt).cpu().numpy() * self.ysd + self.ymu
+            return self.net(Xt).float().cpu().numpy() * self.ysd + self.ymu
+
+
+def _mlp_device():
+    """Device of this process. Multi-GPU runs pin each worker to one GPU via CUDA_VISIBLE_DEVICES before torch
+    is imported (see scripts/d3_run.py), so 'cuda' always means the worker's own GPU."""
+    import torch
+    return "cuda" if torch.cuda.is_available() else "cpu"
 
 
 def fit_mlp(X, y, seed, groups=None, epochs=80, hidden=64, lr=2e-3):
-    import torch, torch.nn as nn
+    """Group-additive MLP: f(x) = sum_g tower_g(x[group_g]). All towers are evaluated in ONE batched einsum
+    (block-structured weights, padded groups masked to zero) instead of a Python loop over towers.
+    Data live on the device; permutations are drawn on the device; AdamW uses the fused CUDA kernel."""
+    import torch
     from common.batchsize import fit_with_batch_fallback
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = _mlp_device()
+    if device == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True
     groups = groups or [list(range(X.shape[1]))]
+    G, D = len(groups), max(len(g) for g in groups)
+    idx = np.array([g + [g[0]] * (D - len(g)) for g in groups])          # (G, D) padded column ids
+    mask = np.array([[1.0] * len(g) + [0.0] * (D - len(g)) for g in groups], dtype=np.float32)
     mu, sd = X.mean(0), X.std(0) + 1e-8; ymu, ysd = y.mean(), y.std() + 1e-8
     Xs = torch.as_tensor((X - mu) / sd, dtype=torch.float32, device=device)
     ys = torch.as_tensor((y - ymu) / ysd, dtype=torch.float32, device=device)
 
-    class GroupAdditive(nn.Module):
+    class GroupAdditive(torch.nn.Module):
         def __init__(self):
             super().__init__()
-            self.idx = [torch.as_tensor(g, device=device) for g in groups]
-            self.towers = nn.ModuleList([nn.Sequential(nn.Linear(len(g), hidden), nn.SiLU(), nn.Linear(hidden, hidden),
-                                                       nn.SiLU(), nn.Linear(hidden, 1)) for g in groups])
+            self.register_buffer("idx", torch.as_tensor(idx, device=device))
+            self.register_buffer("mask", torch.as_tensor(mask, device=device).unsqueeze(-1))   # (G, D, 1)
+            def p(*shape, fan):
+                return torch.nn.Parameter((torch.rand(*shape, device=device) * 2 - 1) / fan ** 0.5)
+            self.W1, self.b1 = p(G, D, hidden, fan=D), p(G, hidden, fan=D)
+            self.W2, self.b2 = p(G, hidden, hidden, fan=hidden), p(G, hidden, fan=hidden)
+            self.W3, self.b3 = p(G, hidden, 1, fan=hidden), p(G, 1, fan=hidden)
 
         def forward(self, x):
-            return sum(t(x[:, i]).squeeze(-1) for t, i in zip(self.towers, self.idx))
+            xg = x[:, self.idx]                                                    # (B, G, D)
+            h = torch.nn.functional.silu(torch.einsum("bgd,gdh->bgh", xg, self.W1 * self.mask) + self.b1)
+            h = torch.nn.functional.silu(torch.einsum("bgh,ghk->bgk", h, self.W2) + self.b2)
+            return (torch.einsum("bgh,gho->bgo", h, self.W3) + self.b3).sum(dim=(1, 2))
 
     def train(bs):
         torch.manual_seed(seed)
-        net = GroupAdditive().to(device); opt = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=1e-4)
-        n = len(ys); g = torch.Generator(device="cpu").manual_seed(seed)
+        net = GroupAdditive()
+        opt = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=1e-4, fused=(device == "cuda"))
+        n = len(ys); gen = torch.Generator(device=device); gen.manual_seed(seed)
         for _ in range(epochs):
-            perm = torch.randperm(n, generator=g).to(device)
+            perm = torch.randperm(n, device=device, generator=gen)
             for k in range(0, n, bs):
-                b = perm[k:k + bs]; opt.zero_grad()
-                loss = ((net(Xs[b]) - ys[b]) ** 2).mean(); loss.backward(); opt.step()
+                b = perm[k:k + bs]
+                loss = torch.nn.functional.mse_loss(net(Xs[b]), ys[b])
+                opt.zero_grad(set_to_none=True); loss.backward(); opt.step()
         return net.eval()
 
     net, bs, tried = fit_with_batch_fallback(train, n_train=len(ys), log=lambda *_: None)
     BATCH_LOG.append(dict(n=len(ys), batch=bs, tried=tried, device=device))
-    return _MLPModel(net, groups, mu, sd, ymu, ysd, device)
+    return _MLPModel(net, mu, sd, ymu, ysd, device)
 
 
 class _LinPlus:

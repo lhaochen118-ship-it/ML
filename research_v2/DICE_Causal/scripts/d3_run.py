@@ -9,7 +9,7 @@ Modes per replicate:
 Usage: python DICE_Causal/scripts/d3_run.py --p 20 --regime sparse_direct --reps 50 --out DICE_Causal/outputs/D3"""
 import argparse, itertools, os, sys, time, json
 import numpy as np, pandas as pd
-from multiprocessing import Pool
+import multiprocessing as mp
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..")); sys.path.insert(0, os.path.join(HERE, "..", ".."))
 from dice_causal.estimator import DSITester, ols_pairwise_pvalues, configure
 from dice_causal.knockoff_pairs import knockoff_pairs
@@ -18,6 +18,31 @@ from dice_causal import scm_hd as H
 from common.runmeta import RunRecorder
 
 QS = (0.05, 0.10); BASE = 20261214
+
+
+def gpu_count():
+    """Count GPUs without initialising CUDA in the parent (nvidia-smi), so spawned workers start clean."""
+    import subprocess
+    try:
+        return len([l for l in subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout.splitlines() if l.startswith("GPU")])
+    except FileNotFoundError:
+        return 0
+
+
+def gpu_names():
+    import subprocess
+    return subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], capture_output=True, text=True).stdout.strip().splitlines()
+
+
+def _pin_worker(q):
+    k = q.get()
+    if k >= 0:
+        os.environ["CUDA_VISIBLE_DEVICES"] = str(k)  # before torch is imported in this worker
+    os.environ.setdefault("OMP_NUM_THREADS", "1")
+    try:
+        import torch; torch.set_num_threads(1)
+    except ImportError:
+        pass
 
 
 def bh(p, q, by=False):
@@ -31,6 +56,7 @@ def bh(p, q, by=False):
 
 def one(args):
     p, regime, rep, n, learner, modes, preset = args
+    BATCH_LOG.clear()  # per-job log; returned to the parent (worker-process globals are invisible there)
     kw = configure(preset)
     if learner:
         kw["learner"] = learner
@@ -69,7 +95,7 @@ def one(args):
             sel, pairs_loc, _ = knockoff_pairs(X, y, cols, QS, seed)
             pairs = [(cols[i], cols[j]) for i, j in pairs_loc]
             record(mode, "diamond_style_knockoff", pairs, rejsets=sel)
-    return rows
+    return rows, [dict(b, rep=rep) for b in BATCH_LOG]
 
 
 def main():
@@ -77,22 +103,32 @@ def main():
     ap.add_argument("--p", type=int, required=True); ap.add_argument("--regime", required=True, choices=["null_only", "sparse_direct"])
     ap.add_argument("--reps", type=int, default=50); ap.add_argument("--rep0", type=int, default=0); ap.add_argument("--n", type=int, default=2000)
     ap.add_argument("--learner", default=None); ap.add_argument("--preset", default="rev2", choices=["v1", "rev2"]); ap.add_argument("--modes", default="oracle,screened")  # knockoff mode: see outputs/D3/naive_knockoff_note.md
-    ap.add_argument("--procs", type=int, default=os.cpu_count()); ap.add_argument("--out", default=os.path.join(HERE, "..", "outputs", "D3"))
+    ap.add_argument("--procs", type=int, default=0, help="0 = auto (CPU: all cores; GPU: min(cores, max(8, 4*n_gpus)))")
+    ap.add_argument("--require-gpus", type=int, default=0, help="abort with ACCEL_MISMATCH if fewer GPUs are visible"); ap.add_argument("--out", default=os.path.join(HERE, "..", "outputs", "D3"))
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); tag = f"p{a.p}_{a.regime}_{a.learner or a.preset}_r{a.rep0}"
     with RunRecorder(f"D3_{tag}", a.out, seed=BASE, extra=dict(vars(a))) as rec:
         jobs = [(a.p, a.regime, r, a.n, a.learner, a.modes.split(","), a.preset) for r in range(a.rep0, a.rep0 + a.reps)]
-        rows = []; t0 = time.time()
-        if a.procs > 1:
-            with Pool(a.procs) as pool:
-                for i, rr in enumerate(pool.imap_unordered(one, jobs)):
-                    rows += rr; print(f"{i + 1}/{len(jobs)} {time.time() - t0:.0f}s", flush=True)
+        rows = []; blog = []; t0 = time.time()
+        ngpu = gpu_count() if a.learner == "mlp" else 0
+        if a.learner == "mlp" and a.require_gpus and ngpu < a.require_gpus:
+            raise SystemExit(f"ACCEL_MISMATCH: need {a.require_gpus} GPU(s), found {ngpu}")
+        procs = a.procs if a.procs else (min(os.cpu_count(), max(8, 4 * ngpu)) if ngpu else os.cpu_count())
+        rec.extra.update(n_gpus=ngpu, procs=procs, gpu_names=gpu_names() if ngpu else [])
+        if procs > 1:
+            # spawn: CUDA cannot be used in forked children. Worker k is pinned to GPU k % ngpu (round-robin).
+            ctx = mp.get_context("spawn" if ngpu else "fork"); q = ctx.Queue()
+            for k in range(procs):
+                q.put(k % ngpu if ngpu else -1)
+            with ctx.Pool(procs, initializer=_pin_worker, initargs=(q,)) as pool:
+                for i, (rr, bl) in enumerate(pool.imap_unordered(one, jobs)):
+                    rows += rr; blog += bl; print(f"{i + 1}/{len(jobs)} {time.time() - t0:.0f}s", flush=True)
         else:
             for i, j in enumerate(jobs):
-                rows += one(j); print(f"{i + 1}/{len(jobs)} {time.time() - t0:.0f}s", flush=True)
+                rr, bl = one(j); rows += rr; blog += bl; print(f"{i + 1}/{len(jobs)} {time.time() - t0:.0f}s", flush=True)
         pd.DataFrame(rows).to_csv(os.path.join(a.out, f"d3_raw_{tag}.csv"), index=False)
-        if BATCH_LOG:
-            rec.extra["batch_sizes_used"] = sorted({b["batch"] for b in BATCH_LOG}); rec.extra["batch_device"] = BATCH_LOG[0]["device"]
-            json.dump(BATCH_LOG, open(os.path.join(a.out, f"batch_log_{tag}.json"), "w"))
+        if blog:
+            rec.extra["batch_sizes_used"] = sorted({b["batch"] for b in blog}); rec.extra["batch_devices"] = sorted({b["device"] for b in blog})
+            rec.extra["n_fits"] = len(blog); json.dump(blog, open(os.path.join(a.out, f"batch_log_{tag}.json"), "w"))
 
 
 if __name__ == "__main__":
