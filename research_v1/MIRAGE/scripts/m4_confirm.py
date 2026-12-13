@@ -2,7 +2,7 @@
 Config: MIRAGE/configs_locked_M4.yaml (locked before running).
 Run: python m4_confirm.py --dataset credit_default|magic_telescope --out ../outputs/M4
 """
-import argparse, os, sys, warnings
+import argparse, os, re, sys, warnings
 import numpy as np
 import pandas as pd
 warnings.filterwarnings("ignore")
@@ -28,6 +28,8 @@ def load(name):
     t = df[tcol].astype(str)
     y = (t == t.value_counts().idxmin()).astype(int).values
     W = df.drop(columns=[tcol])
+    # technical fix (not a config change): LightGBM rejects special JSON characters in feature names (magic_telescope)
+    W.columns = [re.sub(r"[^0-9A-Za-z_]", "_", str(c)) for c in W.columns]
     for c in W.columns:
         if W[c].dtype == object or str(W[c].dtype) == "category":
             W[c] = W[c].astype("category")

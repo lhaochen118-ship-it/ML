@@ -1,0 +1,66 @@
+[{"stream_name":"stderr","time":19.253358548,"data":"[LightGBM] [Fatal] Do not support special JSON characters in feature name.\n"}
+,{"stream_name":"stderr","time":19.322709541,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":19.324854054,"data":"  File \"/kaggle/working/src/MIRAGE/scripts/m4_confirm.py\", line 117, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":19.324887705,"data":"    rows += run(a.dataset, W, y, scn, s)\n"}
+,{"stream_name":"stderr","time":19.324891587,"data":"            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19.324894448,"data":"  File \"/kaggle/working/src/MIRAGE/scripts/m4_confirm.py\", line 63, in run\n"}
+,{"stream_name":"stderr","time":19.324897466,"data":"    mref = lgb_clf(1).fit(with_x2(W.iloc[ref], x2[ref]), y[ref]); pref = lgb_clf(1).fit(W.iloc[ref], x2[ref])\n"}
+,{"stream_name":"stderr","time":19.324901218,"data":"  File \"/usr/local/lib/python3.13/dist-packages/lightgbm/sklearn.py\", line 1560, in fit\n"}
+,{"stream_name":"stderr","time":19.325001695,"data":"    super().fit(\n"}
+,{"stream_name":"stderr","time":19.325006299,"data":"    ~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":19.32500969,"data":"        X,\n"}
+,{"stream_name":"stderr","time":19.325013344,"data":"        ^^\n"}
+,{"stream_name":"stderr","time":19.325016924,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stderr","time":19.325020784,"data":"        init_model=init_model,\n"}
+,{"stream_name":"stderr","time":19.325025019999998,"data":"        ^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19.325028833,"data":"    )\n"}
+,{"stream_name":"stderr","time":19.325032474,"data":"    ^\n"}
+,{"stream_name":"stderr","time":19.3250361,"data":"  File \"/usr/local/lib/python3.13/dist-packages/lightgbm/sklearn.py\", line 1049, in fit\n"}
+,{"stream_name":"stderr","time":19.325040077,"data":"    self._Booster = train(\n"}
+,{"stream_name":"stderr","time":19.325043727,"data":"                    ~~~~~^\n"}
+,{"stream_name":"stderr","time":19.325047441,"data":"        params=params,\n"}
+,{"stream_name":"stderr","time":19.325051048,"data":"        ^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19.325054642,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":19.325058435,"data":"        callbacks=callbacks,\n"}
+,{"stream_name":"stderr","time":19.325062126,"data":"        ^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19.325065775,"data":"    )\n"}
+,{"stream_name":"stderr","time":19.325069261,"data":"    ^\n"}
+,{"stream_name":"stderr","time":19.325080426,"data":"  File \"/usr/local/lib/python3.13/dist-packages/lightgbm/engine.py\", line 297, in train\n"}
+,{"stream_name":"stderr","time":19.325083016,"data":"    booster = Booster(params=params, train_set=train_set)\n"}
+,{"stream_name":"stderr","time":19.325085457,"data":"  File \"/usr/local/lib/python3.13/dist-packages/lightgbm/basic.py\", line 3656, in __init__\n"}
+,{"stream_name":"stderr","time":19.325088014,"data":"    train_set.construct()\n"}
+,{"stream_name":"stderr","time":19.325090265,"data":"    ~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":19.325098231,"data":"  File \"/usr/local/lib/python3.13/dist-packages/lightgbm/basic.py\", line 2590, in construct\n"}
+,{"stream_name":"stderr","time":19.325102568,"data":"    self._lazy_init(\n"}
+,{"stream_name":"stderr","time":19.325106001,"data":"    ~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":19.325109906,"data":"        data=self.data,\n"}
+,{"stream_name":"stderr","time":19.325113579,"data":"        ^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19.325117281,"data":"    ...\u003c9 lines\u003e...\n"}
+,{"stream_name":"stderr","time":19.325139992,"data":"        position=self.position,\n"}
+,{"stream_name":"stderr","time":19.325144051,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19.325147703,"data":"    )\n"}
+,{"stream_name":"stderr","time":19.325151212,"data":"    ^\n"}
+,{"stream_name":"stderr","time":19.325154814,"data":"  File \"/usr/local/lib/python3.13/dist-packages/lightgbm/basic.py\", line 2227, in _lazy_init\n"}
+,{"stream_name":"stderr","time":19.325159512,"data":"    return self.set_feature_name(feature_name)\n"}
+,{"stream_name":"stderr","time":19.325163529,"data":"           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19.325167295,"data":"  File \"/usr/local/lib/python3.13/dist-packages/lightgbm/basic.py\", line 3046, in set_feature_name\n"}
+,{"stream_name":"stderr","time":19.325171285,"data":"    _safe_call(\n"}
+,{"stream_name":"stderr","time":19.325174752,"data":"    ~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":19.325178466,"data":"        _LIB.LGBM_DatasetSetFeatureNames(\n"}
+,{"stream_name":"stderr","time":19.325180939,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19.325183457,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":19.325187306,"data":"        )\n"}
+,{"stream_name":"stderr","time":19.325191018,"data":"        ^\n"}
+,{"stream_name":"stderr","time":19.325194365,"data":"    )\n"}
+,{"stream_name":"stderr","time":19.325197927,"data":"    ^\n"}
+,{"stream_name":"stderr","time":19.325201623,"data":"  File \"/usr/local/lib/python3.13/dist-packages/lightgbm/basic.py\", line 313, in _safe_call\n"}
+,{"stream_name":"stderr","time":19.325205716,"data":"    raise LightGBMError(_LIB.LGBM_GetLastError().decode(\"utf-8\"))\n"}
+,{"stream_name":"stderr","time":19.32521253,"data":"lightgbm.basic.LightGBMError: Do not support special JSON characters in feature name.\n"}
+,{"stream_name":"stdout","time":19.930853679,"data":"JOB M4-MAGIC exit code 1 runtime_sec 18.5\n"}
+,{"stream_name":"stderr","time":22.934167029,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":22.934208037,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":23.312872413,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":23.312905378,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":24.285213195,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":25.777109035,"data":"[NbConvertApp] Writing 316537 bytes to __results__.html\n"}
+]

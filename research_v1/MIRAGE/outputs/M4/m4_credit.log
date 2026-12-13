@@ -1,0 +1,11 @@
+[{"stream_name":"stdout","time":207.840674695,"data":"P_noshift_MNAR done\n"}
+,{"stream_name":"stdout","time":398.548968057,"data":"Q_shift_pattern done\n"}
+,{"stream_name":"stdout","time":592.112891873,"data":"R_MAR_to_MNAR done\n"}
+,{"stream_name":"stdout","time":592.858820489,"data":"JOB M4-CREDIT exit code 0 runtime_sec 591.3\n"}
+,{"stream_name":"stderr","time":595.83897254,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":595.839008622,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":596.201598361,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":596.20162954,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":597.269689858,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":598.77673981,"data":"[NbConvertApp] Writing 316537 bytes to __results__.html\n"}
+]
