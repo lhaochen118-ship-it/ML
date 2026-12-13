@@ -1,6 +1,8 @@
 """GPU-job launcher with the owner's queue rules (only for jobs that cannot run on CPU).
 
-Per account (in order): request L4 x4 (machine_shape NvidiaL4). If the session is not 4x L4 (the kernel's preflight
+Per account (in order): request L4 x4 (machine_shape NvidiaL4 + grant gemma-4-developer-agent; RTX PRO 6000 uses
+grant generalist-gaming-agent; one grant per push, set by build_kernel.py). A push refused for unaccepted competition
+rules skips that shape on the account. If the session is not 4x L4 (the kernel's preflight
 exits with ACCEL_MISMATCH = account has no L4 x4), request RTX PRO 6000 (NvidiaRtxPro6000) on the same account.
 Queue rule: QUEUED longer than 20 min (L4) / 40 min (RTX PRO 6000) -> delete the queued kernel and push again;
 after 3 such timeouts on one account, move to the next account. A real (non-mismatch) error stops the launcher.
@@ -41,10 +43,16 @@ def main():
             for attempt in range(3):  # a just-deleted slug can be briefly unavailable
                 out = subprocess.run(["bash", os.path.join(HERE, "kpush.sh"), u, a.job, shape, a.cmd], capture_output=True, text=True)
                 log("push", ref, shape, (out.stdout + out.stderr).strip().splitlines()[-1:])
-                if out.returncode == 0 and "error" not in (out.stdout + out.stderr).lower():
+                txt = (out.stdout + out.stderr).lower()
+                if out.returncode == 0 and "error" not in txt:
+                    break
+                if "rules" in txt or "accept" in txt:  # grant competition not accepted on this account
                     break
                 time.sleep(60)
-            if out.returncode != 0 or "error" in (out.stdout + out.stderr).lower():
+            txt = (out.stdout + out.stderr).lower()
+            if ("rules" in txt or "accept" in txt) and (out.returncode != 0 or "error" in txt):
+                log(f"{u}: grant for {shape} not accepted -> next shape"); shapes.pop(0); continue
+            if out.returncode != 0 or "error" in txt:
                 log("push failed -> next account"); break
             t0 = time.time(); st = "queued"
             while True:

@@ -12,6 +12,8 @@ Account plan: see kaggle/README.md (one GPU job + at most 3 CPU jobs per account
 import argparse, base64, io, json, os, subprocess, tarfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+GRANTS = {"NvidiaL4": "gemma-4-developer-agent", "NvidiaRtxPro6000": "generalist-gaming-agent"}
+
 TEMPLATE = '''import base64, io, os, shutil, subprocess, sys, tarfile, time
 ACCEL = "{accel}"
 if ACCEL:  # preflight: Kaggle may silently give a different machine; fail fast so the launcher can react
@@ -72,6 +74,9 @@ def main():
             "dataset_sources": [], "competition_sources": [], "kernel_sources": []}
     if a.accel:
         meta["machine_shape"] = a.accel
+        # Owner-approved grant (13/12): exactly ONE grant per push, matching the requested shape; without it Kaggle
+        # silently gives T4 or never schedules; two grants at once gave T4 x2 (HMM-Develop lesson A96).
+        meta["competition_sources"] = [GRANTS[a.accel]] if a.accel in GRANTS else []
     with open(os.path.join(out, "kernel-metadata.json"), "w") as f:
         json.dump(meta, f, indent=1)
     print("built", out)
