@@ -381,3 +381,48 @@ pmc, proceedings bị chặn). Ma trận prior art: DICE 26 dòng, LQSA 26, MIRA
 * Phản biện archive V3.1 (từ blueprint §3, vẫn đúng): pilot SRRG chỉ là probe synthetic; CISIR chọn cặp giả ở khoảng
   33% seed dưới null (không phải FDR control); GCMR thua Naive Bayes và max-entropy (Brier 0,1775 so với 0,1456 và
   0,1545), có gain âm ở 5/12 lần lật nhãn, và "max_entropy_brier" thực ra là phép chiếu bình phương có trọng số.
+
+## 15. Phụ lục số liệu và chi tiết bổ sung (trước đây chỉ có trong chat)
+* **Bảng tổng hợp mới được lưu:** `DICE/outputs/D2/fdr_power_report_all.csv`; `MIRAGE/outputs/M2/oracle_coverage_min_by_gamma.csv`;
+  `MIRAGE/outputs/M2/baseline_mse_to_mu_x1000.csv`; `MIRAGE/outputs/M3/m3_summary.csv`; `MIRAGE/outputs/M4/m4_summary.csv`.
+* **M2 — tipping point (độ phủ tối thiểu với nuisance oracle, theo Γ_decl):**
+  * B (Γ thật = 3): 0,649 ở Γ=2, tăng lên 1,0 ở Γ=3.
+  * C: 1,0 ngay từ Γ=2.
+  * D (đảo chiều): 0,997 ngay ở Γ=1,5, vì hai chiều bù trừ nhau.
+  * E (Γ thật = 4): 0,973 ở Γ=2, 1,0 ở Γ=3.
+
+  Suy luận: tập composite bảo thủ; tipping point thực nghiệm thường thấp hơn Γ thật.
+* **M2 — MSE-to-μ của baseline (×1000):**
+
+  | Kịch bản | MAR plug-in | pattern | LightGBM-NaN | MICE-LR | missForest |
+  |---|---|---|---|---|---|
+  | A | 0,13 | 9,30 | 3,23 | 1,87 | 2,54 |
+  | B | 7,67 | 6,88 | 2,84 | 2,49 | 3,78 |
+  | C | 4,44 | 7,01 | 3,10 | 1,74 | 2,69 |
+  | D | 0,56 | 17,06 | 13,59 | 7,26 | 7,15 |
+  | E | 3,76 | 13,85 | 7,81 | 6,15 | 6,57 |
+
+  Nhận xét: MICE-LR mạnh bất ngờ dưới MNAR không shift. Pattern model (Bayes-optimal về lý thuyết khi không shift)
+  bị nhiễu vì chỉ học trên các dòng missing.
+* **M3 — Brier ×1000 của baseline:**
+
+  | | LightGBM-NaN | MAR | MICE-LightGBM | pattern | REF μ |
+  |---|---|---|---|---|---|
+  | adult | 87–105 | 89–108 | 88–106 | 91–113 | 90–109 |
+  | bank | 162–183 | 163–185 | 163–183 | 164–187 | 116–128 |
+
+  Ở bank, khoảng cách lớn so với REF μ là bằng chứng của concept drift theo thời gian.
+* **M4 — độ rộng và tỉ lệ giữ lại (MIRAGE-boot):**
+  * credit: width 0,141 / 0,170 / 0,185 và keep 0,41 / 0,30 / 0,26 (Γ = 1 / 2,5 / 4).
+  * magic: width 0,142 / 0,274 / 0,341 và keep 0,45 / 0,24 / 0,19.
+  * Khi so ở cùng tỉ lệ giữ lại, MIRAGE cũng thua abstention theo độ tự tin của MICE-LightGBM (ví dụ credit P:
+    0,083 so với 0,073).
+  * Credit chọn X2 = `x6` (PAY_0, trạng thái trả nợ tháng gần nhất).
+* **D2 — thời gian chạy thử tại chỗ:** khoảng 15–20 giây mỗi seed-run (n=2000, 45 cặp, 4 lõi). Bước tốn thời gian nhất
+  là oracle propensity với pool 400k và các LR 4 lớp.
+* **Token Hugging Face** đã được cung cấp nhưng **không cần dùng** cho job nào. Dữ liệu lấy từ OpenML/sklearn trên
+  Kaggle, nơi có internet. Token không được lưu ở đâu.
+* **Kaggle dùng chung với dự án khác:** trên các tài khoản có kernel của dự án khác (`qsa-cpu-w1r-*`,
+  `qtri-asset-qmoe-*`, `cdq-e05-*`, `req-r0x-*`). Chúng chiếm slot và có thể làm job xếp hàng.
+* **Quyết định không chạy lại 26 legacy job** (blueprint §3): không có pilot nào trong archive V3.1 được chạy lại trong
+  phiên này.

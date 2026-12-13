@@ -1,0 +1,6 @@
+scenario,lgbm_native_nan,mar_plugin,mice_lr,missforest_lr,pattern_lgbm
+A_noshift_MAR,3.23,0.13,1.87,2.54,9.3
+B_noshift_MNAR,2.84,7.67,2.49,3.78,6.88
+C_shift_rate,3.1,4.44,1.74,2.69,7.01
+D_shift_reversed,13.59,0.56,7.26,7.15,17.06
+E_shift_MAR_to_MNAR,7.81,3.76,6.15,6.57,13.85
